@@ -40,6 +40,19 @@ jobs:
         with:
           python-version: "3.11"
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 浏览器体检依赖（health_check 最后两道要真开页面量）
+        run: |
+          wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+          sudo apt-get install -y ./google-chrome-stable_current_amd64.deb
+          mkdir -p /tmp/kg-test && cd /tmp/kg-test
+          npm init -y >/dev/null && npm i puppeteer-core --no-audit --no-fund
+          echo "CHROME=/usr/bin/google-chrome" >> "$GITHUB_ENV"
+          echo "NODE_PATH=/tmp/kg-test/node_modules" >> "$GITHUB_ENV"
+
       - name: 拉取上游原件（SHA-256 校验，官方源失败自动回退镜像）
         run: ./fetch.sh
 
