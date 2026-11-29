@@ -197,6 +197,16 @@ Skill 的每一个动词都建立在 Concept 之上。概念在先，技能在�
 **当前处置**：`validate.py` 已补 `IS_A_CYCLE` 检查，归入硬错误。
 已并入上游 [#8](https://github.com/haolpku/K12-KGraph/issues/8) 上报。
 
+**处置更新（2026-11-29，外部评审指出的 P0）**：光检测不够 —— 环此前**原样进了
+成品 payload**（`build_viz` 只对 is_a 去重不剪枝，`health_check` 也只环检先修边），
+任何人在 `index.html` 上跑一遍环检测都能检出这个环。现在：
+① `build_viz` 对 is_a 与先修边同纪律 —— 迭代剪环（每轮每环按 (from id, to id)
+字典序稳定剪 1 条，本环剪掉「元素周期表 is_a 元素周期律」）、逐条记进
+`prereq-conflicts.json`（`reason: isa_cycle`）；② `health_check` 新增
+「成品的 is_a 边无环」门禁 —— 构建期剪枝若回退，这里必须红。
+上游另两条边（周期律 is_a 周期系、周期系 is_a 周期表）不是环，是否该删
+属上游数据语义问题，不在本仓库代改范围。
+
 ---
 
 ## ISSUE-05　`global_KG/` 从未被读入，静默丢掉 187 条跨学科边

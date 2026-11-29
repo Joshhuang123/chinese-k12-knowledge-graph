@@ -384,8 +384,16 @@ def main():
 
 
     # is_a 的方向：具体 → 一般（「二次函数 y=a(x-h)²+k」is_a「二次函数」）。
-    # 数据里有 3 个 is_a 环（已记 ISSUE 并上报上游），展示前先去重，
-    # 否则同一个关系会在卡片里出现两遍。
+    # 数据里有 3 个 is_a 环（ISSUE-04，已上报上游 issue #8）。
+    # ★ 2026-11-29 修（外部评审 P0）：is_a 环此前只去重、不剪 ——
+    #   「元素周期表→元素周期律→元素周期系→回环」原样进 payload，
+    #   任何人在成品上跑一遍环检测都能检出（实测检出）。
+    #   prereq 环走「检出→剪枝→记账」（见上面环剪枝段），
+    #   is_a 环却没有 —— 与「页面不能带着环上线」直接矛盾。
+    #   现在 is_a 与 prereq 同纪律：去重 → 迭代剪环（每轮每个环剪 1 条，
+    #   按 (from id, to id) 字典序稳定选边，同样输入永远同样结果）→
+    #   每条剪掉的边记进 pair_log（reason: isa_cycle）。
+    #   成品层由 health_check 兜底（成品的 is_a 边必须无环）。
     isa_pairs = []
     for e in raw_edges:
         if e["type"] != "is_a":
@@ -393,8 +401,75 @@ def main():
         a, b = idx.get(e["from"]), idx.get(e["to"])
         if a is not None and b is not None and a != b:
             isa_pairs.append([a, b])
-    isa_pairs = sorted({tuple(p) for p in isa_pairs})
-    isa_pairs = [list(p) for p in isa_pairs]
+    isa_set = {tuple(p) for p in isa_pairs}
+
+    def isa_cycle_sets():
+        """在 is_a 边集上找环（只读，不改 isa_set）。返回每个环的边集合。"""
+        adj = {}
+        for a, b in isa_set:
+            adj.setdefault(a, []).append(b)
+        out, color = [], {}
+        for start in adj:
+            if color.get(start):
+                continue
+            stack = [(start, iter(adj[start]))]
+            color[start] = 1
+            path_edges, path_nodes = [], [start]
+            while stack:
+                u, it = stack[-1]
+                adv = next((v for v in it if color.get(v) != 2), None)
+                if adv is None:
+                    color[u] = 2
+                    stack.pop()
+                    if path_edges:
+                        path_edges.pop()
+                    if path_nodes:
+                        path_nodes.pop()
+                elif color.get(adv) == 1:
+                    i = path_nodes.index(adv)
+                    out.append(set(path_edges[i:]) | {(u, adv)})
+                else:
+                    color[adv] = 1
+                    stack.append((adv, iter(adj.get(adv, ()))))
+                    path_edges.append((u, adv))
+                    path_nodes.append(adv)
+        return out
+
+    isa_dropped = set()
+    isa_rounds = 0
+    while True:
+        cycs = isa_cycle_sets()
+        uniq, seen = [], set()
+        for c in cycs:
+            f = frozenset(c)
+            if f not in seen:
+                seen.add(f)
+                uniq.append(c)
+        if not uniq:
+            break
+        isa_rounds += 1
+        if isa_rounds > 100:
+            raise SystemExit("构建中止：is_a 环剪了 100 轮还没收敛，算法有问题")
+        for c in uniq:
+            e = min(c, key=lambda p: (nodes[p[0]]["id"], nodes[p[1]]["id"]))
+            isa_set.discard(e)
+            isa_dropped.add(e)
+    if isa_dropped:
+        # 剪掉的边也要记账 —— 「不能默默剪掉」对 is_a 同样适用。
+        for u, v in sorted(isa_dropped):
+            pair_log.append({
+                "kept": None,
+                "dropped": [nodes[u]["id"], nodes[v]["id"]],
+                "keptSrc": None,
+                "droppedSrc": "upstream",
+                "keptNames": None,
+                "droppedNames": [nodes[u]["name"], nodes[v]["name"]],
+                "reason": "isa_cycle",
+            })
+        byname = "、".join(f"{nodes[u]['name']}⇄{nodes[v]['name']}"
+                           for u, v in sorted(isa_dropped)[:3])
+        print(f"  is_a 环剪掉 {len(isa_dropped)} 条（{isa_rounds} 轮收敛）：{byname}")
+    isa_pairs = [list(p) for p in sorted(isa_set)]
 
     payload_nodes = []
     for i, n in enumerate(nodes):
@@ -917,7 +992,8 @@ def main():
     CONFL.write_text(json.dumps({
         "_comment": ("先修边从素材到成品图的完整账本。每一条没进最终图的边都在 "
                      "resolved 里，标明 reason：conflict=方向冲突按优先级裁决、"
-                     "cycle=成环剪掉、adjudicated=M3 裁决删除。"
+                     "cycle=成环剪掉、adjudicated=M3 裁决删除、"
+                     "isa_cycle=is_a 属种环剪掉（ISSUE-04，上游 issue #8）。"
                      "上游数据本身没动（data/raw/ 只读），这里记的是"
                      "**页面上用的派生边集**的取舍。"),
         "priority": PRIORITY,
