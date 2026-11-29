@@ -44,10 +44,10 @@ jobs:
         with:
           node-version: "20"
 
-      - name: 浏览器体检依赖（health_check 最后两道要真开页面量）
+      - name: 体检依赖（Chrome 跑页面实测 · puppeteer-core · ffmpeg 验课视频可解码）
         run: |
           wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
-          sudo apt-get install -y ./google-chrome-stable_current_amd64.deb
+          sudo apt-get install -y ./google-chrome-stable_current_amd64.deb ffmpeg
           mkdir -p /tmp/kg-test && cd /tmp/kg-test
           npm init -y >/dev/null && npm i puppeteer-core --no-audit --no-fund
           echo "CHROME=/usr/bin/google-chrome" >> "$GITHUB_ENV"
