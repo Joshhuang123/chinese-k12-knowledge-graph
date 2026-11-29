@@ -27,6 +27,8 @@ K12-KGraph 用的是**旧版章号**（它的 Chapter 节点写的是「第五�
 ```bash
 python3 src/check_edition.py
 ```
+
+退出码：有「版本不同」的册 → 1（要拦）；全一致 → 0；「读不出」的册（PDF 缺失）不影响退出码。
 """
 import json
 import pathlib
@@ -119,7 +121,11 @@ def main():
             same += 1
     print("-" * 66)
     print(f"版本一致 {same} 册，版本不同 {diff} 册，读不出 {unknown} 册")
-    return 0
+    # ★ 2026-11-29 修（外部评审 P0）：此前打出「✗ 版本不同」后仍然 return 0
+    #   —— 打印是红、退出码是绿，接进任何 `&&` 链都静默放行（假门禁）。
+    #   版本不同 = 图谱章号跟现行教材对不上（ISSUE 里在册的已知差异），
+    #   是要拦的事 → 退出码非 0。「读不出」的册只是 PDF 缺失，不算失败。
+    return 1 if diff else 0
 
 
 if __name__ == "__main__":

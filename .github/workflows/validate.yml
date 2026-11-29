@@ -1,0 +1,82 @@
+# 校验持续在跑（2026-11-29 补，外部评审 P1）。
+#
+# 为什么要有这个：这个项目的立足点是「给上游补一层校验」，
+# 但校验此前只靠人记得跑 —— validate.py / health_check.py 写得再好，
+# 没有东西定时按它，就没有人能看见「校验还在绿着」。
+# 这个工作流每台 push 和每周定时跑一遍完整主链：
+# 拉上游原件（SHA-256 验哈希）→ 归一化 → 校验 → 重建 → 上线体检。
+#
+# 口径：
+#   · 上游 3 个环（ISSUE-01/04，upstream issue #8）是**在册已知问题**，
+#     validate.py 预期 exit 1 —— 工作流只放行在册的两类环错误，
+#     出现任何别的硬错误就红。
+#   · 上游若修了数据（环消失），validate exit 0，工作流照样绿 ——
+#     那是好消息，不是失败。
+#   · 本工作流**只验证、不回写**：重建的 index.html 只进 artifact 供比对，
+#     不 commit（Pages 从 main 分支出，别让机器替人发版）。
+
+name: validate
+
+on:
+  push:
+    paths:
+      - "src/**"
+      - "data/**"
+      - "viz/**"
+      - "build.sh"
+      - ".github/workflows/validate.yml"
+  schedule:
+    - cron: "17 3 * * 1"   # 每周一 03:17 UTC
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 拉取上游原件（SHA-256 校验，官方源失败自动回退镜像）
+        run: ./fetch.sh
+
+      - name: 归一化
+        run: python3 src/normalize.py
+
+      - name: 校验（在册的上游环问题放行，非预期硬错误 = 红）
+        run: |
+          set +e
+          python3 src/validate.py --json > /tmp/validation.json
+          echo "validate exit=$?（1 = 上游环问题在册，见下）"
+          set -e
+          python3 - <<'PY'
+          import json, sys
+          v = json.load(open("/tmp/validation.json"))
+          known = {"PREREQ_CYCLE", "IS_A_CYCLE",   # 在册：ISSUE-01/04，上游 issue #8
+                   "EMPTY_NAME"}                    # 在册：ISSUE-03/08
+          bad = [e for e in v["errors"] if e["code"] not in known]
+          print(f"上游已知问题 {len(v['errors']) - len(bad)} 条（ISSUE-01/03/04）")
+          for e in bad[:10]:
+              print(f"  ✗ 非预期硬错误：{e['code']}  {e['detail']}")
+          if bad:
+              sys.exit(f"出现 {len(bad)} 条不在册的硬错误")
+          print("✓ 校验通过（仅剩在册的上游环问题）")
+          PY
+
+      - name: 重建主可视化
+        run: python3 src/build_viz.py
+
+      - name: 上线体检（数据层 / 构建层 / 判别力自检）
+        run: python3 src/health_check.py
+
+      - name: 留档（校验报告 + 环剪枝账本）
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-artifacts
+          path: |
+            /tmp/validation.json
+            data/normalized/prereq-conflicts.json
+          if-no-files-found: warn

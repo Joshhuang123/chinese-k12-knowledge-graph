@@ -165,6 +165,17 @@ def layer1(g, sb, payload):
     ok(not cyc, f"成品图的先修边无环（{len(cyc)} 个环）",
        "\n      ".join(" → ".join(x) for x in cyc[:3]))
 
+    # 成品 is_a 边：严格层级，必须无环。
+    # ★ 2026-11-29 补（外部评审 P0）：此前只查先修边 —— is_a 的三元环
+    #   （元素周期表→元素周期律→元素周期系→回环）检测到了、上报了，
+    #   却原样进了 payload（任何人在成品上跑环检测都能检出）。
+    #   build_viz 现在在构建期剪枝+记账（reason: isa_cycle），
+    #   这道门禁验的是**成品**确实无环 —— 构建期的剪枝若回退，这里必须红。
+    isa_pairs = [(pname[e[0]], pname[e[1]]) for e in (payload.get("isa") or [])]
+    isa_cyc = find_cycles(pname, isa_pairs)
+    ok(not isa_cyc, f"成品的 is_a 边无环（{len(isa_cyc)} 个环）",
+       "\n      ".join(" → ".join(x) for x in isa_cyc[:3]))
+
     # 1c. 来源档位
     tiers = Counter(e[2] for e in payload["edges"])
     bad = {k for k in tiers if k not in TIER_ZH}

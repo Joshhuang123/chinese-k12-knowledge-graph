@@ -24,6 +24,12 @@
 跑法：
     python3 src/check_definitions.py              # 全部已就绪的册
     python3 src/check_definitions.py --books 7a,9a
+
+退出码：**report-only** —— 正常跑完恒 0，发现条数（MISSING/THIN/MISMATCH）
+就是报告的内容本身：数千条的既有基线在册（ISSUE-10：小学 782 个知识点
+全书只有 15 处定义句），拿「有发现」当失败会让这道检查永远红、等于没有。
+非 0 只代表脚本自己崩了。不要把它接进「失败要拦」的链 —— 要拦的口径
+（比如 MISMATCH 新增）请基于 OUT 落盘的 JSON 自己做基线对比。
 """
 import argparse
 import json
@@ -303,7 +309,8 @@ def main():
             if r.get("textbook"):
                 print(f"  教材：{r['textbook'][:80]}")
     print(f"\n→ {OUT.relative_to(BASE)}")
+    return 0    # report-only：见 docstring 的退出码语义
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

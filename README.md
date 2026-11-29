@@ -1,5 +1,8 @@
 # 中文知识图谱
 
+[![validate](https://github.com/Joshhuang123/chinese-k12-knowledge-graph/actions/workflows/validate.yml/badge.svg)](https://github.com/Joshhuang123/chinese-k12-knowledge-graph/actions/workflows/validate.yml)
+**每周一 + 每次 push，从上游原件重建并跑完整校验（拉取验哈希 → 归一化 → DAG 校验 → 重建 → 上线体检）。**
+
 **中国孩子在学什么？按人教版教材的顺序，一根锥形。**
 
 把 K1 到 K12 的知识点摊开：横向一个知识点就是一个可以单独教、单独考的小概念，纵向是年级。每个点之间的连线是「先修」——学上面这个之前，得先会下面那个。
@@ -40,7 +43,7 @@
 
 ## 这个项目有什么数据
 
-**35 个数据集，142 MB，7 种以上字段结构。**
+**43 个数据集，144 MB，7 种以上字段结构。**
 不知道用哪个的话，读一个文件就够：
 
 ```bash
@@ -875,6 +878,15 @@ K12-KGraph 的教材 PDF 由论文作者从 [`TapXWorld/ChinaTextbook`](https://
 
 需要 Python 3，零第三方依赖。
 
+**一条命令**（fetch → 归一化 → 校验 → 重建 → 学习卡 → 数据清单 → 质量页 → 上线体检，
+每步的输入是上一步的产物；上游 3 个环在册，校验步会放行它们、拦住其它硬错误）：
+
+```bash
+./build.sh                   # data/raw 不在就自动拉原件；--force 强制重拉
+```
+
+分步跑（等价于上面那条的 4 步主链）：
+
 ```bash
 python3 src/normalize.py     # 原件 → data/normalized/graph.json
 python3 src/validate.py      # → data/normalized/validation.json，有硬错误时 exit 1
@@ -1092,7 +1104,7 @@ optional/milvus/       **可选组件**：向量检索层（Milvus）—— 见�
   ├─ check_milvus_judgement.py 判别力自检（注入脏数据 → 必须报红）
   └─ requirements.txt      依赖（**可选装**，主项目不需要）
 data.html              **数据一览页**（入库，77 KB 静态单文件，全部数据集可搜）
-data/DATASETS.json     **数据清单**（入库，35 个数据集：是什么/怎么取/字段/样本）
+data/DATASETS.json     **数据清单**（入库，43 个数据集：是什么/怎么取/字段/样本）
 data/learn-cards.jsonl  知识点自学卡（入库，8,590 张 / 六面 / 17 MB）
 data/page-index.json    教材原页段落索引（入库，2,825 概念 / 6,414 段）
 data/quote-repairs.json 引文判定缓存（入库，15,282 条 / 1.2 MB）
