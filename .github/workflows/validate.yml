@@ -46,6 +46,7 @@ jobs:
 
       - name: 体检依赖（Chrome 跑页面实测 · puppeteer-core · ffmpeg 验课视频可解码）
         run: |
+          sudo apt-get update
           wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
           sudo apt-get install -y ./google-chrome-stable_current_amd64.deb ffmpeg
           mkdir -p /tmp/kg-test && cd /tmp/kg-test
