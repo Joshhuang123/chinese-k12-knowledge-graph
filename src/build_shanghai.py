@@ -30,6 +30,8 @@
 """
 from __future__ import annotations
 
+from shanghai_scope import locate
+from quote_quality import quote_ok
 import collections
 import json
 import pathlib
@@ -43,18 +45,12 @@ OUT = BASE / "shanghai.html"
 
 # **按「学科 × 版别」分色**。
 #
-# 为什么不再按学科分：上海的教材是**两套并行**的 ——
-# 沪教版（上海教育出版社，五四学制）和沪科版（上海科学技术出版社，六三制）。
-# 同一个「数学七上」，两边的章号和内容都不一样，
-# 画成同一个颜色就看不出「这是哪套教材的树」。
-#
+# 只显示上海本地选用的学科和版本组合。沪科技版也有五四学制。
 # 「前置补充」是灰的 —— 那些概念上海教材页面上没单独出现，
 # 它们只是沪教概念的前置，标成灰色才不冒充「上海教材里学的」。
 SUBJECTS = [
     ("math-hj", "数学·沪教版", "#7fd3ff"),
-    ("math-hk", "数学·沪科版", "#6bb7ff"),
     ("physics-hk", "物理·沪科版", "#ff9d6b"),
-    ("chemistry-hj", "化学·沪教版", "#7fd3a0"),
     ("chemistry-hk", "化学·沪科版", "#b9d67f"),
     ("biology-hj", "生物·沪教版", "#c9a0ff"),
     ("biology-hk", "生物·沪科版", "#a0c8ff"),
@@ -281,6 +277,8 @@ def main() -> int:
         hn, hstem = 0, ""
         cv = cvis.get(n["id"]) or {}
         for bid, b in (n.get("books") or {}).items():
+            if bid != n["mainBook"]:
+                continue
             cb = (cv.get("books") or {}).get(bid) or {}
             for f in (cb.get("formulas") or []):
                 p = to_plain(f)
@@ -325,7 +323,10 @@ def main() -> int:
             j = idx_of.get(r.get("id", ""))
             if j is None:
                 continue
-            q = r.get("quotes") or []
+            node = node_units[r["id"]][0]
+            bid = node['mainBook']
+            q = [x for x in r.get("quotes", []) if bid and len(x)<=180 and quote_ok(x)[0]
+                 and locate(x, bid, r.get("pages", [])) is not None]
             if not q:
                 continue
             # 定义句排最前
@@ -414,11 +415,20 @@ def main() -> int:
                  # **挂到 window** —— 学习路径面板在 IIFE 外面，够不着 IIFE 里的常量。
                  "window.GRADE_ZH=GRADE_ZH;\n")
     COPY = [
+        ("  const k = list.indexOf(gi) + delta;\n  return (k >= 0 && k < list.length) ? list[k] : -1;",
+         """  for(let k=list.indexOf(gi)+delta;k>=0 && k<list.length;k+=delta){
+    if(CNS[list[k]][3]>=0) return list[k];
+  }
+  return -1;"""),
+        ("「上一/下一单元」是教材排列顺序，不是先修", "按教材顺序跳至相邻的有知识点单元，跳过未定位的节"),
+
         # 「去学习页」链接指向哪个版本的学习页 ——
         # 人教版主站 → rjb · 上海站 → sh · 小学站 → kx。
         # 模板里写 __LEARN_VER__，这里替换掉（失配即中止，这道守卫仍然有效）。
         ("__LEARN_VER__", "sh"),
-        ("美英课程标准 · ", "按上海教材排序 · "),
+        ('href="__LEARN_BASE_SH__" target="_blank" rel="noopener">上海版</a>',
+         'href="__LEARN_BASE_SH__" target="_blank" rel="noopener">选教材</a>'),
+        ("美英课程标准 · ", "宝山 2026 学年 · "),
         # **GRADE_ZH 要在全局** —— 卡片眉标和轴标签两处都要用它，
         # 塞进画轴的函数里的话卡片那边就 ReferenceError。
         ("const SUBJ = D.subjects, ACC = D.acc;",
@@ -438,12 +448,12 @@ def main() -> int:
         #    给 innerHTML 插值补了转义，但**漏改了这里的 COPY 列表**，
         #    于是这个构建脚本从那次提交起就构建不出来（实测：文案未命中 → 构建中止）。
         ("'<span>' + kgEsc(n.evn) + ' 条掌握证据</span><span>重要度 '",
-         "'<span>课程要求：' + n.evn + '</span><span>被依赖度 '"),
+         "'<span>课程要求：' + kgEsc(n.evn) + '</span><span>被依赖度 '"),
         ("ctx.fillText('age ' + age, sx, sy);",
          "ctx.fillText(GRADE_ZH[age] || age, sx, sy);"),
         # **出处**：人教版那一页写的是「人教版教材排序」，上海版得说清楚是沪教版。
         ("K12-KGraph 本身是跨国的知识点集，这里按<b>人教版</b>教材排序 —— 两套是分开的，留着做对照。",
-         "K12-KGraph 本身是跨国的知识点集，这里按<b>沪教版/沪科版</b>教材排序 —— 节点、页码、公式全部来自上海教材本身。"),
+         "本图以宝山区 2026 学年公示为样本，按<b>沪教版/沪科版</b>教材排序。义务教育采用五四学制，其他区请核对学校发书。"),
         # 卡片眉标：原来拼的是「· 3–3 岁」
         # 教材按年级分，不按岁数。
         ("s.zh + ' · ' + n.dz + ' · ' + n.a1 + '–' + n.a2 + ' 岁'",
@@ -486,9 +496,9 @@ def main() -> int:
             raise SystemExit(f"构建中止：模板里没有 {ph} 占位符")
     out = html
     for ph, page in (("__LEARN_BASE__", "learn.html"),
-                     ("__LEARN_BASE_QUALITY__", "quality.html"),
+                     ("__LEARN_BASE_QUALITY__", "shanghai-quality.html"),
                      ("__LEARN_BASE_DATA__", "data.html"),
-                     ("__LEARN_BASE_SH__", "shanghai.html"),
+                     ("__LEARN_BASE_SH__", "shanghai-books.html"),
                      ("__LEARN_BASE_KX__", "kx.html")):
         out = out.replace(ph, "./" + page)
     OUT.write_text(out, encoding="utf-8")

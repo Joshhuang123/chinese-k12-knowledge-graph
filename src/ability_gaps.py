@@ -109,6 +109,9 @@ def main():
     mis = [r for r in rows if r["kind"] == "knowledge-mislabel"]
     l0ok = [r for r in rows if r["kind"] == "l0"]
     tot = sum(cnt.values())
+    if not tot:
+        print("未找到能力类前置数据，跳过缺口统计并保留已有结果。")
+        return 0
 
     print("=" * 62)
     print("模型能力类输出 → 落位情况")

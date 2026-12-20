@@ -234,7 +234,7 @@ footer a{color:var(--muted)}
 
 <header>
   <div class="hwrap">
-    <div class="brand"><a href="./" class="back" title="回到图谱">学习页</a><span>·</span>知识图谱</div>
+    <div class="brand"><a href="./index.html" class="back" title="回到图谱">学习页</a><span>·</span>知识图谱</div>
     <div class="vtabs" id="vtabs"></div>
     <div class="hsearch">
       <input id="q" type="search" placeholder="搜知识点（支持拼音首字母、别称）" autocomplete="off">
@@ -270,7 +270,7 @@ const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c =>
 
 const VERSIONS = [
   {id:'sh',  label:'沪教版 / 沪科版', file:'data/learn-sh.js',  site:'shanghai.html',
-   desc:'上海的孩子按沪教版教材学'},
+   desc:'上海五四学制及高中教材，按宝山区选用公示核对'},
   {id:'rjb', label:'人教版 · 初中高中', file:'data/learn-rjb.js', site:'index.html',
    desc:'全国通用的初中高中'},
   {id:'kx',  label:'小学科学',        file:'data/learn-kx.js',  site:'kx.html',
@@ -540,6 +540,7 @@ function heroHTML(v, chips){
     <h1>一个知识点，<em>一页。</em></h1>
     <p class="lede">${esc(v.desc)}。每个知识点一页，把<b>看懂</b>（讲解视频 · 教材原页 · 教材原话 · 公式图）和<b>会做</b>（教材例题）放在一起，
     再给出它的<b>前置链</b> —— 往前追，就能看出卡在哪一环。</p>
+    <p><a href="shanghai-books.html">按年级查上海教材与教参 ↗</a></p>
     ${chips === null
       ? '<div class="loading">正在加载知识点数据…</div>'
       : `<div class="chips">${chips}</div>`}
@@ -600,6 +601,7 @@ function bookOf(n){
     const m = b.match(/^(.+?)·(概念|技能|习题|练习|实验)?$/);
     return {book: m ? m[1] : b, chap:''};
   }
+  if (DATA.version==='sh' && n.subject) return {book:b+' · '+n.subject, chap:''};
   return {book:b, chap:''};
 }
 
@@ -615,7 +617,7 @@ function isRealBook(name, g){
 /** 学段分组：小学 / 初中 / 高中 */
 function stageOf(g){
   if (!g) return '其他';
-  if (g<=6) return '小学';
+  if (g<=(DATA.version==='sh'?5:6)) return '小学';
   if (g<=9) return '初中';
   return '高中';
 }
@@ -695,7 +697,8 @@ function nodeHTML(n){
   const chips = [];
   if (n.b) chips.push(`<span class="chip">${esc(n.b)}</span>`);
   if (n.g) chips.push(`<span class="chip">${esc(n.g)} 年级</span>`);
-  if (n.core) chips.push(`<span class="chip core">9–10 岁核心</span>`);
+  if (n.core && CURRENT==='sh') chips.push('<span class="chip core">初中</span>');
+  if (n.subject) chips.push(`<span class="chip">${esc(n.subject)} · ${n.g<=9?'五四学制':'高中排图年级仅供参考'}</span>`);
   if (n.src && n.src !== '—') chips.push(`<span class="chip">来源 ${esc(n.src)}</span>`);
 
   // 教材位置
@@ -755,7 +758,7 @@ function nodeHTML(n){
   if (n.rd && n.rd.length){
     readHTML = `<div class="card"><h2>教材原话<span class="n">${n.rd.length} 段</span></h2>` +
       n.rd.map(r=>`<div class="quote"><div class="tx">${esc(r.t)}</div>
-        <div class="meta"><span>${esc(r.b||'')}</span>${r.p?`<span>第 ${esc(r.p)} 页</span>`:''}${r.def?'<span style="color:var(--amber)">定义句</span>':''}</div></div>`).join('') +
+        <div class="meta"><span>${esc(r.b||'')}</span>${r.p?`<span>${CURRENT==="sh"?"扫描第":"第"} ${esc(r.p)} 页</span>`:''}${r.def?'<span style="color:var(--amber)">定义句</span>':''}</div></div>`).join('') +
       `</div>`;
   }
 
@@ -789,7 +792,8 @@ function nodeHTML(n){
   const vHit = VIDEOS && Object.keys(VIDEOS).filter(k=>!k.startsWith('_')).length
     ? (VIDEOS[CURRENT + ':' + n.id] || VIDEOS[CURRENT + ':' + norm(n.n)]
        || VIDEOS[n.id] || VIDEOS[norm(n.n)]) : null;
-  const vv = vHit || n.v;
+  const mediaOK = CURRENT!=='sh' || n.mediaVerified===true;
+  const vv = mediaOK && (vHit || n.v);
   if (vv && (vv.mp4 || vv.url || vv.bv || vv.yt || vv.id)){
     if (vv.mp4){
       // ⚠️ 本地 mp4 走 <video>，不走 <iframe> ——
@@ -809,8 +813,7 @@ function nodeHTML(n){
          ${vv.title?` · ${esc(vv.title)}`:''}${vv.dur?` · ${esc(vv.dur)}`:''}</p></div></div>`;
     }
   } else {
-    vidHTML = `<div class="card"><h2>讲解视频</h2><div class="vidnone">这个知识点还没有讲解视频。<br>
-      <span style="color:var(--dim)">视频按知识点挂载，索引在 <code>data/learn-videos.json</code>。</span></div></div>`;
+    vidHTML = `<div class="card"><h2>讲解视频</h2><div class="vidnone">${n.mediaVerified===false?'已有讲解对应另一版教材，暂不在本册展示。':'这个知识点还没有讲解视频。'}</div></div>`;
   }
 
   // 讲解稿（**文字版**）——
@@ -821,7 +824,7 @@ function nodeHTML(n){
   // 同上：讲解稿也是**按版本分**的（引用的教材原话和页码逐版不同）
   const ex = LEARN_EXPLAINS[CURRENT + ':' + n.id] || LEARN_EXPLAINS[CURRENT + ':' + norm(n.n)]
           || LEARN_EXPLAINS[n.id] || LEARN_EXPLAINS[norm(n.n)];
-  if (ex && ex.lines && ex.lines.length){
+  if (mediaOK && ex && ex.lines && ex.lines.length){
     expHTML = `<div class="card"><h2>讲解<span class="n">${ex.lines.length} 段 · 文字版</span></h2>
       ${ex.lines.map((t,i)=>`<p class="expl">${esc(t)}</p>`).join('')}
       ${ex.from?`<div class="empty">${esc(ex.from)}</div>`:''}</div>`;
@@ -829,7 +832,7 @@ function nodeHTML(n){
 
   // 练习：① 自动判分的题 ② 教材例题原文
   let pracHTML = '';
-  const myQs = QUESTIONS.filter(q=>q.concept===n.n && q.edition===DATA.version);
+  const myQs = QUESTIONS.filter(q=>q.nodeId===n.id && q.edition===DATA.version);
   // 题号 → 题。**必须是每次渲染独立的** ——
   // 用全局索引的话，翻到下一个知识点就会读到上一个的题。
   myQs.forEach((q,i)=>{ QUIZ_BY_IDX[RENDER_ID + ':' + i] = q; });
@@ -859,6 +862,9 @@ function nodeHTML(n){
     <div class="chips">${chips.join('')}</div>
     ${n.d?`<div class="def">${esc(n.d)}<span class="src">图谱定义</span></div>`:''}
   </div>
+  ${CURRENT==='sh' && loc.bk ? `<p><a href="shanghai-books.html?book=${encodeURIComponent(loc.bk)}">核对本册 · 教参准用号与选用依据 ↗</a></p>`:''}
+  ${CURRENT==='rjb' && n.g<=9 ? '<p class="empty">本页沿用项目旧版资料，章号和页码可能与新课标教材不同。</p>':''}
+  ${n.id==='math_7b_rjb_cpt4'? `<p><a href="angles.html?v=${CURRENT}">动手试一试 · 同位角三步诊断与教师观察 →</a></p>`:''}
   ${vidHTML}
   ${expHTML}
   ${imgHTML}
@@ -909,7 +915,7 @@ document.addEventListener('click', e=>{
 function footHTML(){
   const v = VERSIONS.find(x=>x.id===CURRENT);
   return `数据来自本项目的 K12 知识图谱（教材原文、页图、公式图、例题都取自教材原书）。<br>
-  视频按知识点挂载，索引在 <code>data/learn-videos.json</code>。题库与诊断在后续版本。<br>
+  <a href="shanghai-books.html">上海教材与教参</a> · 练习按站点和知识点 ID 匹配。<br>
   <a href="${v.site}">回${esc(v.label)}图谱站 →</a> ·
   <a href="data.html">数据一览 →</a> ·
   <a href="https://github.com/Joshhuang123/chinese-k12-knowledge-graph">仓库 →</a>`;

@@ -1,16 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-从**教材原话**确定性地生成可自动判分的练习题。
-
-为什么是确定性的
-----------------
-LLM 通道（`MINIMAX_API_KEY` → llm_call.py）现在 401 —— 那个 key 对
-`agent.minimax.cn` 端点无效。所以这一轮不做模型出题。
-
-而且确定性出题有个模型出题没有的好处：**每一道题都逐字来自教材**。
-选项、答案、解析全都是教材原句的重新排列 ——
-不存在「模型自己补的知识混进来」的风险。
+按站点和稳定节点 ID 生成题库。原句和图谱定义单独标注。
+干扰项限同学科，优先同册，不足时跳过。
 
 ⚠️ 第一版做过，两处都是**设计缺陷**（不是实现 bug）：
   ① 选项重复 —— 同一本书同一概念被重复选中
@@ -203,10 +195,12 @@ def leaks(quote: str, concept: str) -> bool:
 def build(tag):
     D = load(tag)
     nodes = D["nodes"]
-    by_name = {n["n"]: n for n in nodes}
+    by_id = {n["id"]: n for n in nodes}
+    if len(by_id) != len(nodes):
+        raise ValueError("节点 ID 重复")
 
     defs, mentions = {}, {}
-    gdef_names = set()      # 定义来自「图谱定义」而不是「教材原话」的概念
+    graph_ids = set()      # 定义来自「图谱定义」而不是「教材原话」的概念
     for n in nodes:
         for r in (n.get("rd") or []):
             t = clean_quote(r["t"])
@@ -233,13 +227,13 @@ def build(tag):
                 # 那种题填回去也不知道填哪个
                 if mask_name(t, n["n"]).count(MASK) != 1:
                     continue
-                if n["n"] not in defs:
-                    defs[n["n"]] = t
+                if n["id"] not in defs:
+                    defs[n["id"]] = t
             else:
                 if leaks(t, n["n"]):
                     continue
-                if n["n"] not in mentions:
-                    mentions[n["n"]] = t
+                if n["id"] not in mentions:
+                    mentions[n["id"]] = t
 
     # ── 图谱定义（第二个来源）────────────────────────────────
     # 教材原话层大量句子是**截断的**（OCR 从页面切出来的段落不完整，
@@ -248,7 +242,7 @@ def build(tag):
     # 所以题目来源必须标「图谱定义」，不能混进「教材定义句」。
     for n in nodes:
         d = n.get("d")
-        if not d or n["n"] in defs:
+        if not d or n["id"] in defs:
             continue
         c = core_name(n["n"])
         if c not in d or not def_anchor(d, c):
@@ -257,61 +251,42 @@ def build(tag):
             continue
         if is_broken(d):
             continue
-        defs[n["n"]] = d
-        gdef_names.add(n["n"])
+        defs[n["id"]] = d
+        graph_ids.add(n["id"])
 
     pool_def = sorted(defs.items())
     pool_men = sorted(mentions.items())
     if len(pool_def) < 8:
         return [], 0, 0, 0
 
-    # 同册次优先的干扰项池
-    by_book = collections.defaultdict(list)
-    for nm, q in pool_def:
-        n = by_name.get(nm)
-        if n:
-            by_book[(n.get("b"), n.get("s"))].append((nm, q))
-    # 去重（同一句话只留一次）
-    seen = set()
-    for k in list(by_book):
-        uniq = []
-        for nm, q in by_book[k]:
-            if q in seen:
-                continue
-            seen.add(q)
-            uniq.append((nm, q))
-        by_book[k] = uniq
-
     rng = random.Random(20261027)
     out = []
     stats = collections.Counter()
 
-    def distractors(tgt_nm, tgt_q, k=3):
-        n = by_name.get(tgt_nm)
-        key = (n.get("b"), n.get("s")) if n else None
-        cand = list(by_book.get(key, []))
-        if len(cand) < k + 1:
-            cand = [x for x in pool_def if x[0] != tgt_nm]
-        rng.shuffle(cand)
-        picked, used = [], set()
-        for nm, q in cand:
-            if nm == tgt_nm or q == tgt_q or q in used:
+    def distractors(target, text, k=3):
+        same, others = [], []
+        for uid, quote in pool_def:
+            other = by_id[uid]
+            if other['s'] != target['s'] or other['n'] == target['n']:
                 continue
-            # 干扰项的定义里不能出现目标概念名
-            if leaks(q, tgt_nm):
+            if quote == text or leaks(quote, target['n']) or leaks(text, other['n']):
                 continue
-            # 目标定义里不能出现干扰项概念名
-            if leaks(tgt_q, nm):
-                continue
-            used.add(q)
-            picked.append((nm, q))
-            if len(picked) >= k:
+            (same if other['b']==target['b'] else others).append((other['n'],quote))
+        rng.shuffle(same)
+        rng.shuffle(others)
+        result = []
+        for name, quote in same+others:
+            if all(name!=old and quote!=q for old,q in result):
+                result.append((name, quote))
+            if len(result)==k:
                 break
-        return picked
+        return result
 
     # ── 题型 A：定义配对（正→反）──
-    for nm, q in pool_def:
-        ds = distractors(nm, q, 3)
+    for uid, q in pool_def:
+        n = by_id[uid]
+        nm = n["n"]
+        ds = distractors(n, q, 3)
         if len(ds) < 3:
             stats["A 干扰项不够"] += 1
             continue
@@ -330,25 +305,26 @@ def build(tag):
         out.append({
             "id": f"{tag}_a_{len(out)}",
             "type": "choice",
-            "edition": tag,
+            "edition": tag, "nodeId": uid,
             "concept": nm,
-            "grade": by_name.get(nm, {}).get("g"),
-            "book": by_name.get(nm, {}).get("b", ""),
-            "stem": f"下面哪一句是教材给「{nm}」下的定义？（{MASK} 是教材里被挖掉的部分）",
+            "grade": n.get("g"),
+            "book": n.get("b", ""),
+            "stem": f"哪一句解释了「{nm}」？（{MASK} 表示被隐去的概念）",
             "options": [opts[i] for i in order],
             "answer": letters[order.index(0)],
-            "explanation": (f"教材原话：「{q}」" if nm not in gdef_names
+            "explanation": (f"教材原话：「{q}」" if uid not in graph_ids
                             else f"图谱定义：「{q}」"),
-            "from": "图谱定义" if nm in gdef_names else "教材定义句",
+            "from": "图谱定义" if uid in graph_ids else "教材定义句",
         })
         stats["A 定义配对"] += 1
 
     # ── 题型 B：概念配对（反→正）──
-    for nm, q in pool_men:
-        n = by_name.get(nm)
-        if not n:
-            continue
+    for uid, q in pool_men:
+        n = by_id[uid]
+        nm = n["n"]
         masked_q = mask_name(q, nm)
+        if masked_q.count(MASK) != 1:
+            continue
         key = (n.get("b"), n.get("s"))
         cands = [x["n"] for x in nodes
                  if (x.get("b"), x.get("s")) == key and x["n"] != nm]
@@ -377,7 +353,7 @@ def build(tag):
         out.append({
             "id": f"{tag}_b_{len(out)}",
             "type": "choice",
-            "edition": tag,
+            "edition": tag, "nodeId": uid,
             "concept": nm,
             "grade": n.get("g"),
             "book": n.get("b", ""),
@@ -400,6 +376,9 @@ def main() -> int:
         allq += qs
 
     OUT.write_text("".join(json.dumps(q, ensure_ascii=False) + "\n" for q in allq), encoding="utf-8")
+    OUT.with_suffix(".js").write_text(
+        "window.LEARN_QUESTIONS=" + json.dumps(allq, ensure_ascii=False, separators=(",",":")) + ";\n",
+        encoding="utf-8")
     print(f"\n{len(allq)} 道题 → {OUT.relative_to(BASE)}")
     for k, v in sorted(collections.Counter((q["edition"], q["from"]) for q in allq).items()):
         print(f"  {k[0]:4s} {k[1]:8s} {v:5d}")

@@ -95,15 +95,15 @@ footer a { color:var(--muted); }
 
 <h1>这个项目有什么数据</h1>
 <p class="lede">
-43 个数据集，共 143 MB。
+45 个数据集，共 142 MB。
 每个都是<strong>结构化事实</strong>（不是教材原件 —— 教材 PDF 有版权，不随仓库分发）。
 不知道用哪个？先看下面的「按需求查」，或者直接搜。
 </p>
 
 <div class="stats">
-  <div class="stat"><b>43</b><span>数据集</span></div>
-  <div class="stat"><b>143 MB</b><span>总体积</span></div>
-  <div class="stat"><b>109,552</b><span>总条数</span></div>
+  <div class="stat"><b>45</b><span>数据集</span></div>
+  <div class="stat"><b>142 MB</b><span>总体积</span></div>
+  <div class="stat"><b>109,010</b><span>总条数</span></div>
   <div class="stat"><b>0</b><span>第三方依赖（主项目）</span></div>
 </div>
 
@@ -114,7 +114,7 @@ footer a { color:var(--muted); }
 
 <h2>全部数据集</h2>
 <input id="q" type="search" placeholder="搜「浮力」「先修边」「公式」「沪教」…" autocomplete="off">
-<div id="cnt">43 个数据集</div>
+<div id="cnt">45 个数据集</div>
 <div id="list">
 
 <article class="ds" data-kind="data">
@@ -124,13 +124,13 @@ footer a { color:var(--muted); }
       <span class="m rec">3,453 行</span>
       <span class="m">20 MB</span>
       <span class="m fmt">jsonl（每行一条）</span>
-      
+
     </div>
   </header>
   <p class="what">概念的<strong>公式 / 图形语义 / 例题</strong>（沪教版）</p>
   <p class="use"><b>能回答什么</b>：同上，沪教那套</p>
   <p class="how"><b>怎么取</b>：按 id 取；字段同上</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">id</span><span class="chip">name</span><span class="chip">subject</span><span class="chip">books</span></div><pre class="sample">{
  <span class="k">&quot;id&quot;</span>: &quot;math_8b_rjb_cpt3&quot;,
  <span class="k">&quot;name&quot;</span>: &quot;(√a)^2 = a&quot;,
@@ -236,13 +236,13 @@ footer a { color:var(--muted); }
       <span class="m rec">8,590 行</span>
       <span class="m">17 MB</span>
       <span class="m fmt">jsonl（每行一条）</span>
-      
+
     </div>
   </header>
   <p class="what">知识点<strong>自学卡</strong>，<strong>一个概念一张</strong></p>
   <p class="use"><b>能回答什么</b>：<strong>给「我要自学这个概念」用的</strong> —— 六个面一次给全，每段带来源标记</p>
   <p class="how"><b>怎么取</b>：按 id 或 name 取；what/how/practice/prereq/where/read 六个面</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">id</span><span class="chip">name</span><span class="chip">subjectZh</span><span class="chip">bookZh</span><span class="chip">label</span><span class="chip">what</span><span class="chip">how</span><span class="chip">practice</span><span class="chip">prereq</span><span class="chip">where</span><span class="chip">read</span><span class="chip">layers</span></div><pre class="sample">{
  <span class="k">&quot;id&quot;</span>: &quot;math_1a_rjb_cpt48&quot;,
  <span class="k">&quot;name&quot;</span>: &quot;10以内的减法&quot;,
@@ -308,13 +308,13 @@ footer a { color:var(--muted); }
       <span class="m rec">7,784 行</span>
       <span class="m">16 MB</span>
       <span class="m fmt">jsonl（每行一条）</span>
-      
+
     </div>
   </header>
   <p class="what">页面的<strong>视觉层</strong>（其他出版社版本）</p>
   <p class="use"><b>能回答什么</b>：沪教/冀教/北京/华东师大等版本教材的公式图形</p>
   <p class="how"><b>怎么取</b>：按 id 取，id 里的出版社前缀要分清</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">id</span><span class="chip">book</span><span class="chip">subject</span><span class="chip">bookZh</span><span class="chip">publisher</span><span class="chip">page</span><span class="chip">pdf</span><span class="chip">ok</span><span class="chip">data</span></div><pre class="sample">{
  <span class="k">&quot;id&quot;</span>: &quot;alt:初中数学冀教版:七上-p1&quot;,
  <span class="k">&quot;book&quot;</span>: &quot;alt:初中数学冀教版:七上&quot;,
@@ -368,13 +368,13 @@ footer a { color:var(--muted); }
       <span class="m rec">9,009 行</span>
       <span class="m">15 MB</span>
       <span class="m fmt">jsonl（每行一条）</span>
-      
+
     </div>
   </header>
   <p class="what">页面的<strong>视觉层</strong>（沪教版）</p>
   <p class="use"><b>能回答什么</b>：同上</p>
   <p class="how"><b>怎么取</b>：按 id 取</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">id</span><span class="chip">book</span><span class="chip">subject</span><span class="chip">bookZh</span><span class="chip">edition</span><span class="chip">graphBook</span><span class="chip">page</span><span class="chip">source</span><span class="chip">ok</span><span class="chip">data</span></div><pre class="sample">{
  <span class="k">&quot;id&quot;</span>: &quot;sh-hj-数学-w-1b-p1&quot;,
  <span class="k">&quot;book&quot;</span>: &quot;sh-hj-数学-w-1b&quot;,
@@ -406,13 +406,13 @@ footer a { color:var(--muted); }
       <span class="m rec">2,012 行</span>
       <span class="m">14 MB</span>
       <span class="m fmt">jsonl（每行一条）</span>
-      
+
     </div>
   </header>
   <p class="what">概念的<strong>公式 / 图形语义 / 例题</strong>（人教版）</p>
   <p class="use"><b>能回答什么</b>：OCR 丢掉的公式和图形，这一层用多模态模型捞回来了</p>
   <p class="how"><b>怎么取</b>：按 id 取；formulas 是 LaTeX，figureDescriptions 是据图转述，exercises 是题干</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">id</span><span class="chip">name</span><span class="chip">subject</span><span class="chip">book</span><span class="chip">bookZh</span><span class="chip">match</span><span class="chip">pages</span><span class="chip">broadPages</span><span class="chip">bySource</span><span class="chip">formulas</span><span class="chip">formulaContexts</span><span class="chip">figureDescriptions</span><span class="chip">altFormulas</span><span class="chip">altFormulaContexts</span><span class="chip">altFigures</span><span class="chip">altPages</span><span class="chip">exercises</span><span class="chip">tables</span><span class="chip">counts</span></div><pre class="sample">{
  <span class="k">&quot;id&quot;</span>: &quot;biology_7a_rjb_cpt1&quot;,
  <span class="k">&quot;name&quot;</span>: &quot;生物&quot;,
@@ -474,13 +474,13 @@ footer a { color:var(--muted); }
       <span class="m rec">12,939 行</span>
       <span class="m">14 MB</span>
       <span class="m fmt">jsonl（每行一条）</span>
-      
+
     </div>
   </header>
   <p class="what">教材正文，<strong>一页一条</strong>（人教版）</p>
   <p class="use"><b>能回答什么</b>：agent 想读「第 22 章第 2 节这一课到底讲了什么」，读一条就行</p>
   <p class="how"><b>怎么取</b>：按 id 直接取：math-9a-p102</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">id</span><span class="chip">book</span><span class="chip">subject</span><span class="chip">page</span><span class="chip">chapter</span><span class="chip">text</span><span class="chip">sentences</span><span class="chip">concepts</span><span class="chip">quality</span><span class="chip">cjkRatio</span><span class="chip">isToc</span><span class="chip">source</span></div><pre class="sample">{
  <span class="k">&quot;id&quot;</span>: &quot;biology-7a-p1&quot;,
  <span class="k">&quot;book&quot;</span>: &quot;7a&quot;,
@@ -503,13 +503,13 @@ footer a { color:var(--muted); }
       <span class="m rec">9,009 行</span>
       <span class="m">12 MB</span>
       <span class="m fmt">jsonl（每行一条）</span>
-      
+
     </div>
   </header>
   <p class="what">教材正文，<strong>一页一条</strong>（沪教版/沪科版）</p>
   <p class="use"><b>能回答什么</b>：上海的孩子按沪教版教材看，正文层是这一份</p>
   <p class="how"><b>怎么取</b>：按 id 直接取：sh-hk-物理-w-8b-p52</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">id</span><span class="chip">book</span><span class="chip">subject</span><span class="chip">page</span><span class="chip">text</span><span class="chip">sentences</span><span class="chip">cjkRatio</span><span class="chip">isToc</span><span class="chip">source</span></div><pre class="sample">{
  <span class="k">&quot;id&quot;</span>: &quot;sh-hk-科学-w-2b-p1&quot;,
  <span class="k">&quot;book&quot;</span>: &quot;sh-hk-科学-w-2b&quot;,
@@ -529,13 +529,13 @@ footer a { color:var(--muted); }
       <span class="m rec">4,390 行</span>
       <span class="m">8 MB</span>
       <span class="m fmt">jsonl（每行一条）</span>
-      
+
     </div>
   </header>
   <p class="what">页面的<strong>视觉层</strong>（人教版）—— 一页一条</p>
   <p class="use"><b>能回答什么</b>：公式和图形的<strong>页面级</strong>原始记录（概念层是从这里聚合出来的）</p>
   <p class="how"><b>怎么取</b>：按 id 取</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">id</span><span class="chip">book</span><span class="chip">subject</span><span class="chip">bookZh</span><span class="chip">publisher</span><span class="chip">page</span><span class="chip">pdf</span><span class="chip">ok</span><span class="chip">data</span><span class="chip">graphBook</span></div><pre class="sample">{
  <span class="k">&quot;id&quot;</span>: &quot;math-7a-p1&quot;,
  <span class="k">&quot;book&quot;</span>: &quot;math-7a&quot;,
@@ -575,119 +575,18 @@ footer a { color:var(--muted); }
 </article>
 <article class="ds" data-kind="data">
   <header>
-    <h3><code>data/shanghai-graph.json</code></h3>
-    <div class="meta">
-      <span class="m rec">5,552 条</span>
-      <span class="m">8 MB</span>
-      <span class="m fmt">json</span>
-      
-    </div>
-  </header>
-  <p class="what">上海版<strong>图谱</strong>（节点 / 单元链 / 先修边）</p>
-  <p class="use"><b>能回答什么</b>：上海教材的版本（沪教版/沪科版），跟主站同一套前置关系</p>
-  <p class="how"><b>怎么取</b>：nodes / edges / units 三段</p>
-  
-  <details><summary>字段与样本</summary><div class="fields"><span class="chip">_source</span><span class="chip">_note</span><span class="chip">_gradeRule</span><span class="chip">nodes</span><span class="chip">units</span><span class="chip">edges</span><span class="chip">isa</span></div><pre class="sample">{
- <span class="k">&quot;nodes&quot;</span>: {
-  <span class="k">&quot;id&quot;</span>: &quot;math_8b_rjb_cpt3&quot;,
-  <span class="k">&quot;name&quot;</span>: &quot;(√a)^2 = a&quot;,
-  <span class="k">&quot;subject&quot;</span>: &quot;math&quot;,
-  <span class="k">&quot;bookSubject&quot;</span>: &quot;数学&quot;,
-  <span class="k">&quot;kind&quot;</span>: &quot;sh&quot;,
-  <span class="k">&quot;def&quot;</span>: &quot;对于所有 a ≥ 0，有 (√a)^2 = a。&quot;,
-  <span class="k">&quot;rjbBook&quot;</span>: &quot;八下&quot;,
-  <span class="k">&quot;grade&quot;</span>: 7,
-  <span class="k">&quot;stage&quot;</span>: 1,
-  <span class="k">&quot;mainBook&quot;</span>: &quot;sh-hk-数学-s-7b&quot;,
-  <span class="k">&quot;books&quot;</span>: {
-   <span class="k">&quot;sh-hk-数学-s-7b&quot;</span>: {
-    <span class="k">&quot;bookId&quot;</span>: &quot;sh-hk-数学-s-7b&quot;,
-    <span class="k">&quot;title&quot;</span>: &quot;（根据2022年版课程标准修订）义务教育教科书·数学七年级下册&quot;,
-    <span class="k">&quot;edition&quot;</span>: &quot;沪科版&quot;,
-    <span class="k">&quot;system&quot;</span>: &quot;s&quot;,
-    <span class="k">&quot;graphBook&quot;</span>: &quot;7b&quot;,
-    <span class="k">&quot;volName&quot;</span>: &quot;七下&quot;,
-    <span class="k">&quot;grade&quot;</span>: 7,
-    <span class="k">&quot;stage&quot;</span>: 1,
-    <span class="k">&quot;evidence&quot;</span>: [
-     &quot;集中&quot;
-    ],
-    <span class="k">&quot;pages&quot;</span>: [
-     64,
-     65,
-     70
-    ],
-    <span class="k">&quot;sections&quot;</span>: [
-     {
-      <span class="k">&quot;chapter&quot;</span>: &quot;第8章&quot;,
-      <span class="k">&quot;chapterName&quot;</span>: &quot;整式乘法与因式分解&quot;,
-      <span class="k">&quot;section&quot;</span>: &quot;8.1&quot;,
-      <span class="k">&quot;sectionName&quot;</span>: &quot;幂的运算&quot;,
-      <span class="k">&quot;page&quot;</span>: 51
-     },
-     {
-      <span class="k">&quot;chapter&quot;</span>: &quot;第8章&quot;,
-      <span class="k">&quot;chapterName&quot;</span>: &quot;整式乘法与因式分解&quot;,
-      <span class="k">&quot;section&quot;</span>: &quot;8.2&quot;,
-      <span class="k">&quot;sectionName&quot;</span>: &quot;整式乘法&quot;,
-      <span class="k">&quot;page&quot;</span>: 65
-     },
-     {
-      <span class="k">&quot;chapter&quot;</span>: &quot;第8章&quot;,
-      <span class="k">&quot;chapterName&quot;</span>: &quot;整式乘法与因式分解&quot;,
-      <span class="k">&quot;section&quot;</span>: &quot;8.3&quot;,
-      <span class="k">&quot;sectionName&quot;</span>: &quot;完全平方公式与平方差公式&quot;,
-      <span class="k">&quot;page&quot;</span>: 74
-     }
-    ]
-   }
-  },
-  <span class="k">&quot;bookTitles&quot;</span>: [
-   &quot;（根据2022年版课程标准修订）义务教育教科书·数学七年级下册&quot;
-  ],
-  <span class="k">&quot;editions&quot;</span>: [
-   &quot;沪科版&quot;
-  ],
-  <span class="k">&quot;sections&quot;</span>: [
-   {
-    <span class="k">&quot;chapter&quot;</span>: &quot;第8章&quot;,
-    <span class="k">&quot;chapterName&quot;</span>: &quot;整式乘法与因式分解&quot;,
-    <span class="k">&quot;section&quot;</span>: &quot;8.1&quot;,
-    <span class="k">&quot;sectionName&quot;</span>: &quot;幂的运算&quot;,
-    <span class="k">&quot;page&quot;</span>: 51
-   },
-   {
-    <span class="k">&quot;chapter&quot;</span>: &quot;第8章&quot;,
-    <span class="k">&quot;chapterName&quot;</span>: &quot;整式乘法与因式分解&quot;,
-    <span class="k">&quot;section&quot;</span>: &quot;8.2&quot;,
-    <span class="k">&quot;sectionName&quot;</span>: &quot;整式乘法&quot;,
-    <span class="k">&quot;page&quot;</span>: 65
-   },
-   {
-    <span class="k">&quot;chapter&quot;</span>: &quot;第8章&quot;,
-    <span class="k">&quot;chapterName&quot;</span>: &quot;整式乘法与因式分解&quot;,
-    <span class="k">&quot;section&quot;</span>: &quot;8.3&quot;,
-    <span class="k">&quot;sectionName&quot;</span>: &quot;完全平方公式与平方差公式&quot;,
-    <span class="k">&quot;page&quot;</span>: 74
-   }
-  ]
- }
-}</pre></details>
-</article>
-<article class="ds" data-kind="data">
-  <header>
     <h3><code>data/page-index.json</code></h3>
     <div class="meta">
       <span class="m rec">11,052 条</span>
       <span class="m">7 MB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what"><strong>概念 → 教材页</strong>反查表</p>
   <p class="use"><b>能回答什么</b>：想知道「这个概念在哪几页」时用；页文本已经切好了</p>
   <p class="how"><b>怎么取</b>：_byConcept[概念id] → [{book,page,pageId,text}]</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">_pages</span><span class="chip">_byConcept</span></div><pre class="sample">{
  <span class="k">&quot;_pages&quot;</span>: &quot;&lt;dict&gt;&quot;,
  <span class="k">&quot;_byConcept&quot;</span>: &quot;&lt;dict&gt;&quot;
@@ -695,35 +594,73 @@ footer a { color:var(--muted); }
 </article>
 <article class="ds" data-kind="data">
   <header>
+    <h3><code>data/shanghai-graph.json</code></h3>
+    <div class="meta">
+      <span class="m rec">4,437 条</span>
+      <span class="m">6 MB</span>
+      <span class="m fmt">json</span>
+
+    </div>
+  </header>
+  <p class="what">上海版<strong>图谱</strong>（节点 / 单元链 / 先修边）</p>
+  <p class="use"><b>能回答什么</b>：上海教材的版本（沪教版/沪科版），跟主站同一套前置关系</p>
+  <p class="how"><b>怎么取</b>：nodes / edges / units 三段</p>
+
+  <details><summary>字段与样本</summary><div class="fields"><span class="chip">_source</span><span class="chip">_note</span><span class="chip">_gradeRule</span><span class="chip">nodes</span><span class="chip">units</span><span class="chip">edges</span><span class="chip">isa</span></div><pre class="sample">{
+ <span class="k">&quot;nodes&quot;</span>: {
+  <span class="k">&quot;id&quot;</span>: &quot;dv_05&quot;,
+  <span class="k">&quot;name&quot;</span>: &quot;20以内的减法&quot;,
+  <span class="k">&quot;subject&quot;</span>: &quot;math&quot;,
+  <span class="k">&quot;bookSubject&quot;</span>: &quot;&quot;,
+  <span class="k">&quot;kind&quot;</span>: &quot;pre&quot;,
+  <span class="k">&quot;def&quot;</span>: &quot;&quot;,
+  <span class="k">&quot;rjbBook&quot;</span>: &quot;—&quot;,
+  <span class="k">&quot;grade&quot;</span>: 0,
+  <span class="k">&quot;stage&quot;</span>: 0,
+  <span class="k">&quot;mainBook&quot;</span>: &quot;&quot;,
+  <span class="k">&quot;books&quot;</span>: {},
+  <span class="k">&quot;bookTitles&quot;</span>: [],
+  <span class="k">&quot;editions&quot;</span>: [],
+  <span class="k">&quot;sections&quot;</span>: []
+ }
+}</pre></details>
+</article>
+<article class="ds" data-kind="data">
+  <header>
     <h3><code>data/concept-text-sh.jsonl</code></h3>
     <div class="meta">
-      <span class="m rec">2,114 行</span>
-      <span class="m">1 MB</span>
+      <span class="m rec">2,432 行</span>
+      <span class="m">3 MB</span>
       <span class="m fmt">jsonl（每行一条）</span>
-      
+
     </div>
   </header>
   <p class="what">概念的<strong>教材原话</strong>，<strong>一个概念一条</strong>（沪教版）</p>
   <p class="use"><b>能回答什么</b>：同上，沪教那套</p>
   <p class="how"><b>怎么取</b>：按 id 取；这层用 books + pages 记位置（<strong>印刷页码</strong>，不是扫描页码）</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">id</span><span class="chip">name</span><span class="chip">subject</span><span class="chip">books</span><span class="chip">pages</span><span class="chip">quotes</span><span class="chip">quoteKinds</span><span class="chip">hasDefinition</span><span class="chip">match</span><span class="chip">source</span></div><pre class="sample">{
- <span class="k">&quot;id&quot;</span>: &quot;math_2a_rjb_cpt23&quot;,
- <span class="k">&quot;name&quot;</span>: &quot;7的乘法口诀&quot;,
- <span class="k">&quot;subject&quot;</span>: &quot;math&quot;,
+ <span class="k">&quot;id&quot;</span>: &quot;biology_bx1_rjb_cpt164&quot;,
+ <span class="k">&quot;name&quot;</span>: &quot;ADP（腺苷二磷酸）&quot;,
+ <span class="k">&quot;subject&quot;</span>: &quot;biology&quot;,
  <span class="k">&quot;books&quot;</span>: [
-  &quot;sh-hj-数学-w-2a&quot;
+  &quot;sh-hk-生物-s-bx1&quot;
  ],
  <span class="k">&quot;pages&quot;</span>: [
-  59
+  91,
+  109
  ],
  <span class="k">&quot;quotes&quot;</span>: [
-  &quot;编7的乘法口诀。&quot;
+  &quot;A国+四图4-19ATP与ADP相互转换示意图有机物氧化分解一AIE形提供能量ATP水解用于细胞〈释能)”生命活动2有和氧呼吸产生大量ATP细胞通过氧化分解有机物，将有机物中的能量转换成可供生命活动直接使用的ATP，这个过程称为细胞呼吸(cellularrespiration)。&quot;,
+  &quot;ATP与ADP的相互转换，可源源不断地为生命活动提供直接能源。&quot;,
+  &quot;(3)NADPH携带的高能电子是在光下活化并释放的。&quot;
  ],
  <span class="k">&quot;quoteKinds&quot;</span>: [
+  &quot;definition&quot;,
+  &quot;text&quot;,
   &quot;text&quot;
  ],
- <span class="k">&quot;hasDefinition&quot;</span>: false,
+ <span class="k">&quot;hasDefinition&quot;</span>: true,
  <span class="k">&quot;match&quot;</span>: &quot;exact&quot;,
  <span class="k">&quot;source&quot;</span>: &quot;国家中小学智慧教育平台（页图 OCR）&quot;
 }</pre></details>
@@ -735,13 +672,13 @@ footer a { color:var(--muted); }
       <span class="m rec">1,036 行</span>
       <span class="m">1 MB</span>
       <span class="m fmt">jsonl（每行一条）</span>
-      
+
     </div>
   </header>
   <p class="what">页面的<strong>视觉层</strong>（小学科学）</p>
   <p class="use"><b>能回答什么</b>：人教版《小学科学》12 本的视觉层</p>
   <p class="how"><b>怎么取</b>：按 id 取</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">id</span><span class="chip">book</span><span class="chip">subject</span><span class="chip">bookZh</span><span class="chip">edition</span><span class="chip">graphBook</span><span class="chip">page</span><span class="chip">source</span><span class="chip">ok</span><span class="chip">data</span></div><pre class="sample">{
  <span class="k">&quot;id&quot;</span>: &quot;rjb-science-s6-1a-p1&quot;,
  <span class="k">&quot;book&quot;</span>: &quot;rjb-science-s6-1a&quot;,
@@ -773,13 +710,13 @@ footer a { color:var(--muted); }
       <span class="m rec">15,282 条</span>
       <span class="m">1 MB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what">引文的<strong>最终判定缓存</strong></p>
   <p class="use"><b>能回答什么</b>：教材 PDF 抽取时把词切断了（“有机物”→“机物中的…”），这一份是回原文补全后的结果</p>
   <p class="how"><b>怎么取</b>：顶层是 {缓存键: {q, kind, ev}}；缓存键 = “版本#概念id#引文序号”</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">q</span><span class="chip">kind</span></div><pre class="sample">{
  <span class="k">&quot;人教版#math_1a_rjb_cpt4#1&quot;</span>: &quot;&lt;dict&gt;&quot;,
  <span class="k">&quot;人教版#math_1a_rjb_cpt4#2&quot;</span>: &quot;&lt;dict&gt;&quot;,
@@ -804,13 +741,13 @@ footer a { color:var(--muted); }
       <span class="m rec">1,361 行</span>
       <span class="m">1 MB</span>
       <span class="m fmt">jsonl（每行一条）</span>
-      
+
     </div>
   </header>
   <p class="what">概念的<strong>教材原话</strong>，<strong>一个概念一条</strong>（人教版）</p>
   <p class="use"><b>能回答什么</b>：写视频稿要「教材原话 + 页码 + 第几节」，直接拿这条</p>
   <p class="how"><b>怎么取</b>：按 id 或 name 取；quotes 里有原话，quoteKinds 标了哪句是定义句</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">id</span><span class="chip">name</span><span class="chip">subject</span><span class="chip">book</span><span class="chip">bookZh</span><span class="chip">chapter</span><span class="chip">pages</span><span class="chip">mentions</span><span class="chip">quotes</span><span class="chip">quoteKinds</span><span class="chip">hasDefinition</span><span class="chip">quality</span><span class="chip">match</span><span class="chip">source</span><span class="chip">otherEditions</span></div><pre class="sample">{
  <span class="k">&quot;id&quot;</span>: &quot;biology_7a_rjb_cpt15&quot;,
  <span class="k">&quot;name&quot;</span>: &quot;生物与环境的关系&quot;,
@@ -844,13 +781,13 @@ footer a { color:var(--muted); }
       <span class="m rec">1,036 行</span>
       <span class="m">646 KB</span>
       <span class="m fmt">jsonl（每行一条）</span>
-      
+
     </div>
   </header>
   <p class="what">小学科学教材的<strong>OCR 正文</strong></p>
   <p class="use"><b>能回答什么</b>：人教版《小学科学》1上~6下，1,036 页</p>
   <p class="how"><b>怎么取</b>：按 id 取</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">book</span><span class="chip">page</span><span class="chip">text</span></div><pre class="sample">{
  <span class="k">&quot;book&quot;</span>: &quot;s6-1a&quot;,
  <span class="k">&quot;page&quot;</span>: 1,
@@ -861,31 +798,32 @@ footer a { color:var(--muted); }
   <header>
     <h3><code>data/learn-questions.jsonl</code></h3>
     <div class="meta">
-      <span class="m rec">397 行</span>
-      <span class="m">275 KB</span>
+      <span class="m rec">415 行</span>
+      <span class="m">302 KB</span>
       <span class="m fmt">jsonl（每行一条）</span>
-      
+
     </div>
   </header>
   <p class="what"><strong>可自动判分的练习题</strong>（从教材原话 / 图谱定义反推）</p>
-  <p class="use"><b>能回答什么</b>：学习页「练一练」的题库。每道题都逐字来自教材，可以自己回教材对</p>
-  <p class="how"><b>怎么取</b>：按 concept 字段取概念名；type=choice 时 options + answer 是可判分的选项</p>
-  
-  <details><summary>字段与样本</summary><div class="fields"><span class="chip">id</span><span class="chip">type</span><span class="chip">edition</span><span class="chip">concept</span><span class="chip">grade</span><span class="chip">book</span><span class="chip">stem</span><span class="chip">options</span><span class="chip">answer</span><span class="chip">explanation</span><span class="chip">from</span></div><pre class="sample">{
+  <p class="use"><b>能回答什么</b>：学习页「练一练」的题库。题源区分图谱定义和教材原句</p>
+  <p class="how"><b>怎么取</b>：按 edition 和 nodeId 绑定，同名概念不可混用；type=choice 时 options + answer 是可判分的选项</p>
+
+  <details><summary>字段与样本</summary><div class="fields"><span class="chip">id</span><span class="chip">type</span><span class="chip">edition</span><span class="chip">nodeId</span><span class="chip">concept</span><span class="chip">grade</span><span class="chip">book</span><span class="chip">stem</span><span class="chip">options</span><span class="chip">answer</span><span class="chip">explanation</span><span class="chip">from</span></div><pre class="sample">{
  <span class="k">&quot;id&quot;</span>: &quot;sh_a_0&quot;,
  <span class="k">&quot;type&quot;</span>: &quot;choice&quot;,
  <span class="k">&quot;edition&quot;</span>: &quot;sh&quot;,
- <span class="k">&quot;concept&quot;</span>: &quot;万有引力&quot;,
- <span class="k">&quot;grade&quot;</span>: 11,
- <span class="k">&quot;book&quot;</span>: &quot;沪科版·必修二&quot;,
- <span class="k">&quot;stem&quot;</span>: &quot;下面哪一句是教材给「万有引力」下的定义？（＿＿ 是教材里被挖掉的部分）&quot;,
+ <span class="k">&quot;nodeId&quot;</span>: &quot;biology_7a_rjb_cpt17&quot;,
+ <span class="k">&quot;concept&quot;</span>: &quot;生态因素&quot;,
+ <span class="k">&quot;grade&quot;</span>: 7,
+ <span class="k">&quot;book&quot;</span>: &quot;沪教版·七下&quot;,
+ <span class="k">&quot;stem&quot;</span>: &quot;哪一句解释了「生态因素」？（＿＿ 表示被隐去的概念）&quot;,
  <span class="k">&quot;options&quot;</span>: [
-  &quot;宇宙间所有物体之间都存在互相吸引的力，称为＿＿。&quot;,
-  &quot;性别比例(genderratio)则是指＿＿中雌雄个体数量的比例。&quot;,
-  &quot;由两种元素组成的化合物中，其中一种元素是氧元素的化合物叫做＿＿。&quot;
+  &quot;自口腔开始,经咽、食道、胃、小肠、大肠,最后到达肛门,食物经过的这个管道称为＿＿道。&quot;,
+  &quot;带有附属结构的一类感受器，通常称为＿＿，如眼和耳等。&quot;,
+  &quot;环境中影响生物的生活和分布的因素叫做＿＿。&quot;
  ],
- <span class="k">&quot;answer&quot;</span>: &quot;A&quot;,
- <span class="k">&quot;explanation&quot;</span>: &quot;图谱定义：「宇宙间所有物体之间都存在互相吸引的力，称为万有引力。」&quot;,
+ <span class="k">&quot;answer&quot;</span>: &quot;C&quot;,
+ <span class="k">&quot;explanation&quot;</span>: &quot;图谱定义：「环境中影响生物的生活和分布的因素叫做生态因素。」&quot;,
  <span class="k">&quot;from&quot;</span>: &quot;图谱定义&quot;
 }</pre></details>
 </article>
@@ -896,13 +834,13 @@ footer a { color:var(--muted); }
       <span class="m rec">146 行</span>
       <span class="m">252 KB</span>
       <span class="m fmt">jsonl（每行一条）</span>
-      
+
     </div>
   </header>
   <p class="what">小学科学概念的<strong>公式 / 图形 / 例题</strong></p>
   <p class="use"><b>能回答什么</b>：146 个概念定位到小学科学的书/节/页</p>
   <p class="how"><b>怎么取</b>：按 id 取</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">id</span><span class="chip">name</span><span class="chip">subject</span><span class="chip">books</span><span class="chip">graphBooks</span><span class="chip">upBook</span><span class="chip">upBookZh</span><span class="chip">match</span><span class="chip">hitPages</span><span class="chip">nHits</span><span class="chip">perBook</span><span class="chip">units</span><span class="chip">sections</span><span class="chip">pageSections</span><span class="chip">def</span></div><pre class="sample">{
  <span class="k">&quot;id&quot;</span>: &quot;biology_7b_rjb_cpt134&quot;,
  <span class="k">&quot;name&quot;</span>: &quot;感觉器官&quot;,
@@ -990,16 +928,16 @@ footer a { color:var(--muted); }
   <header>
     <h3><code>data/shanghai-toc.json</code></h3>
     <div class="meta">
-      <span class="m rec">2 条</span>
+      <span class="m rec">67 册</span>
       <span class="m">192 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
-  <p class="what">上海教材的<strong>目录</strong>（26 本 / 521 节）</p>
+  <p class="what">上海教材的<strong>目录</strong>（原始 67 本 / 1,350 节）</p>
   <p class="use"><b>能回答什么</b>：教材自己的章节顺序，用来核对图谱的章序对不对</p>
   <p class="how"><b>怎么取</b>：按 book 取</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">_source</span><span class="chip">books</span></div><pre class="sample">{
  <span class="k">&quot;_source&quot;</span>: &quot;上海教材目录页 —— 视觉模型读版式（不是 OCR，tesseract 在彩色目录上太脏）&quot;,
  <span class="k">&quot;books&quot;</span>: &quot;&lt;dict&gt;&quot;
@@ -1012,13 +950,13 @@ footer a { color:var(--muted); }
       <span class="m rec">4 条</span>
       <span class="m">140 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what"><strong>跨版本对照</strong>（人教节 ↔ 其他版本节）</p>
   <p class="use"><b>能回答什么</b>：同一节在不同出版社教材里叫什么</p>
   <p class="how"><b>怎么取</b>：byConcept[概念id] → [{label, alt, chapter}]</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">_comment</span><span class="chip">minSim</span><span class="chip">align</span><span class="chip">byConcept</span></div><pre class="sample">{
  <span class="k">&quot;_comment&quot;</span>: &quot;人教节 → 其他出版社节的对应。匹配靠 difflib 相似度（编号相同直接算 1.0），低于阈值的标 unmatched，不硬凑。&quot;,
  <span class="k">&quot;minSim&quot;</span>: 0.55,
@@ -1033,13 +971,13 @@ footer a { color:var(--muted); }
       <span class="m rec">8 条</span>
       <span class="m">101 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what">其他版本教材的<strong>视觉层</strong></p>
   <p class="use"><b>能回答什么</b>：沪教/冀教/北京等的公式图形</p>
   <p class="how"><b>怎么取</b>：顶层是数组</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">七上</span><span class="chip">七下</span><span class="chip">九上</span><span class="chip">九下</span><span class="chip">八上</span><span class="chip">八下</span></div><pre class="sample">{
  <span class="k">&quot;初中数学冀教版&quot;</span>: &quot;&lt;dict&gt;&quot;,
  <span class="k">&quot;初中数学北京版&quot;</span>: &quot;&lt;dict&gt;&quot;,
@@ -1058,13 +996,13 @@ footer a { color:var(--muted); }
       <span class="m rec">4 条</span>
       <span class="m">100 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what">教材<strong>封面</strong>图（其他版本）</p>
   <p class="use"><b>能回答什么</b>：同上</p>
   <p class="how"><b>怎么取</b>：顶层是数组</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">_total</span><span class="chip">_ok</span><span class="chip">_failed</span><span class="chip">books</span></div><pre class="sample">{
  <span class="k">&quot;_total&quot;</span>: 7784,
  <span class="k">&quot;_ok&quot;</span>: 7784,
@@ -1079,13 +1017,13 @@ footer a { color:var(--muted); }
       <span class="m rec">23 条</span>
       <span class="m">86 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what">平台上<strong>同名教材的候选清单</strong>（人教版 31 册）</p>
   <p class="use"><b>能回答什么</b>：平台目录里同名书一堆（数学一上 9 个、必修 38 个，含盲校/聋校/培智/其他出版社）。这是「按标题匹配 = 按出版社赌运气」的证据</p>
   <p class="how"><b>怎么取</b>：按册次取：{册次: {ours: 本地 PDF, candidates: 平台候选}}</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">ours</span><span class="chip">candidates</span></div><pre class="sample">{
  <span class="k">&quot;math-1a&quot;</span>: &quot;&lt;dict&gt;&quot;,
  <span class="k">&quot;math-1b&quot;</span>: &quot;&lt;dict&gt;&quot;,
@@ -1110,13 +1048,13 @@ footer a { color:var(--muted); }
       <span class="m rec">298 条</span>
       <span class="m">85 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what">上海教材<strong>清单</strong></p>
   <p class="use"><b>能回答什么</b>：哪些版本、哪几册</p>
   <p class="how"><b>怎么取</b>：顶层是数组</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">_source</span><span class="chip">_url</span><span class="chip">_pdf</span><span class="chip">_editionCodes</span><span class="chip">entries</span></div><pre class="sample">{
  <span class="k">&quot;entries&quot;</span>: {
   <span class="k">&quot;num&quot;</span>: &quot;Ⅱ－XB－2019027&quot;,
@@ -1137,13 +1075,13 @@ footer a { color:var(--muted); }
       <span class="m rec">4 条</span>
       <span class="m">57 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what">教材<strong>封面</strong>图（人教版）</p>
   <p class="use"><b>能回答什么</b>：封面不在库里（教材 PDF 有版权），这里存的是提取出来的封面信息</p>
   <p class="how"><b>怎么取</b>：顶层是数组</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">_total</span><span class="chip">_ok</span><span class="chip">_failed</span><span class="chip">books</span></div><pre class="sample">{
  <span class="k">&quot;_total&quot;</span>: 4390,
  <span class="k">&quot;_ok&quot;</span>: 4390,
@@ -1158,13 +1096,13 @@ footer a { color:var(--muted); }
       <span class="m rec">67 条</span>
       <span class="m">48 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what">小学科学<strong>独立图谱</strong>（67 节点 / 25 边）</p>
   <p class="use"><b>能回答什么</b>：小学科学站的图谱 —— <strong>节点不来自上游</strong>，是自己从教材目录+正文建的</p>
   <p class="how"><b>怎么取</b>：nodes / edges</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">_source</span><span class="chip">srczh</span><span class="chip">nodes</span><span class="chip">edges</span><span class="chip">books</span></div><pre class="sample">{
  <span class="k">&quot;srczh&quot;</span>: &quot;上游&quot;
 }</pre></details>
@@ -1174,15 +1112,15 @@ footer a { color:var(--muted); }
     <h3><code>data/page-images-rjb.json</code></h3>
     <div class="meta">
       <span class="m rec">31 条</span>
-      <span class="m">45 KB</span>
+      <span class="m">48 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what"><strong>人教版教材原页图索引</strong>（31 册 / 1,128 页）</p>
   <p class="use"><b>能回答什么</b>：页图是<strong>从本地教材 PDF 渲染</strong>的（WebP）。页码就是 PDF 的扫描页，与我们的数据源天然对齐</p>
   <p class="how"><b>怎么取</b>：按册次取：{[册次]: {扫描页: &#x27;data/pages/…/N.webp&#x27;}}；本体在 data/pages/（<strong>入库</strong>，82.1 MB）</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">1</span><span class="chip">10</span><span class="chip">11</span><span class="chip">13</span><span class="chip">14</span><span class="chip">17</span><span class="chip">19</span><span class="chip">20</span><span class="chip">23</span><span class="chip">24</span><span class="chip">25</span><span class="chip">26</span><span class="chip">27</span><span class="chip">28</span><span class="chip">29</span><span class="chip">32</span><span class="chip">34</span><span class="chip">38</span><span class="chip">41</span><span class="chip">44</span><span class="chip">50</span><span class="chip">51</span><span class="chip">52</span><span class="chip">53</span><span class="chip">54</span><span class="chip">56</span><span class="chip">57</span><span class="chip">58</span><span class="chip">59</span><span class="chip">64</span><span class="chip">66</span><span class="chip">67</span><span class="chip">68</span><span class="chip">70</span><span class="chip">71</span><span class="chip">72</span><span class="chip">73</span><span class="chip">74</span><span class="chip">75</span><span class="chip">76</span><span class="chip more">还有 40 个</span></div><pre class="sample">{
  <span class="k">&quot;biology-7a&quot;</span>: &quot;&lt;dict&gt;&quot;,
  <span class="k">&quot;biology-7b&quot;</span>: &quot;&lt;dict&gt;&quot;,
@@ -1207,13 +1145,13 @@ footer a { color:var(--muted); }
       <span class="m rec">67 条</span>
       <span class="m">33 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what"><strong>教材原页图的直链基址</strong>（67 本沪教教材）</p>
   <p class="use"><b>能回答什么</b>：学习页「教材原页」板块的图片地址。页码是<strong>扫描序号</strong></p>
   <p class="how"><b>怎么取</b>：按 bookId 取；拼图地址 = base + &#x27;/&#x27; + 扫描页码 + &#x27;.jpg&#x27;</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">base</span><span class="chip">maxPreview</span><span class="chip">contentId</span><span class="chip">title</span><span class="chip">edition</span><span class="chip">subject</span><span class="chip">pages</span><span class="chip">bookZh</span></div><pre class="sample">{
  <span class="k">&quot;sh-hk-数学-s-7a&quot;</span>: &quot;&lt;dict&gt;&quot;,
  <span class="k">&quot;sh-hk-数学-s-7b&quot;</span>: &quot;&lt;dict&gt;&quot;,
@@ -1238,13 +1176,13 @@ footer a { color:var(--muted); }
       <span class="m rec">67 条</span>
       <span class="m">33 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what">上海教材的<strong>元信息</strong></p>
   <p class="use"><b>能回答什么</b>：册次、出版社、版本</p>
   <p class="how"><b>怎么取</b>：顶层是数组</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">_source</span><span class="chip">_indexUrls</span><span class="chip">_detailTpl</span><span class="chip">books</span></div><pre class="sample">{
  <span class="k">&quot;books&quot;</span>: {
   <span class="k">&quot;contentId&quot;</span>: &quot;b2041c8b-e20d-48a0-891a-fe164f8a5757&quot;,
@@ -1267,13 +1205,13 @@ footer a { color:var(--muted); }
       <span class="m rec">105 条</span>
       <span class="m">31 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what">小学科学的<strong>节判定</strong>（105 节）</p>
   <p class="use"><b>能回答什么</b>：哪一节是概念、哪一节是活动 —— 视觉模型逐节读的</p>
   <p class="how"><b>怎么取</b>：顶层是数组</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">book</span><span class="chip">unit</span><span class="chip">section</span><span class="chip">page</span><span class="chip">scanPage</span><span class="chip">bookZh</span><span class="chip">isConcept</span><span class="chip">concept</span><span class="chip">summary</span><span class="chip">type</span><span class="chip">vocab</span></div><pre class="sample">{
  <span class="k">&quot;book&quot;</span>: &quot;s6-1a&quot;,
  <span class="k">&quot;unit&quot;</span>: &quot;走近科学&quot;,
@@ -1295,13 +1233,13 @@ footer a { color:var(--muted); }
       <span class="m rec">12 条</span>
       <span class="m">27 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what">小学科学的<strong>目录</strong>（含页码偏移实测值）</p>
   <p class="use"><b>能回答什么</b>：12 本的目录，_offset 字段是印刷页码→扫描页码的实测偏移</p>
   <p class="how"><b>怎么取</b>：按 book 取</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">units</span><span class="chip">_sections</span><span class="chip">_offset</span></div><pre class="sample">{
  <span class="k">&quot;s6-2a&quot;</span>: &quot;&lt;dict&gt;&quot;,
  <span class="k">&quot;s6-1b&quot;</span>: &quot;&lt;dict&gt;&quot;,
@@ -1319,18 +1257,39 @@ footer a { color:var(--muted); }
 </article>
 <article class="ds" data-kind="data">
   <header>
+    <h3><code>data/shanghai-2026.json</code></h3>
+    <div class="meta">
+      <span class="m rec">55 册匹配教参</span>
+      <span class="m">26 KB</span>
+      <span class="m fmt">json</span>
+
+    </div>
+  </header>
+  <p class="what">上海教材平台记录和市级配套教参</p>
+  <p class="use"><b>能回答什么</b>：核对学制、版本、准用号和待审状态</p>
+  <p class="how"><b>怎么取</b>：按 bookId 关联 platform 与 references，学期按自然年</p>
+
+  <details><summary>字段与样本</summary><div class="fields"><span class="chip">fall</span><span class="chip">spring</span><span class="chip">notice</span><span class="chip">catalog</span><span class="chip">platform</span></div><pre class="sample">{
+ <span class="k">&quot;asOf&quot;</span>: &quot;2026-12-20&quot;,
+ <span class="k">&quot;sources&quot;</span>: &quot;&lt;dict&gt;&quot;,
+ <span class="k">&quot;platform&quot;</span>: &quot;&lt;dict&gt;&quot;,
+ <span class="k">&quot;references&quot;</span>: &quot;&lt;dict&gt;&quot;
+}</pre></details>
+</article>
+<article class="ds" data-kind="data">
+  <header>
     <h3><code>data/alt-editions-manifest.json</code></h3>
     <div class="meta">
       <span class="m rec">1 条</span>
       <span class="m">20 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what">其他版本教材的<strong>清单</strong></p>
   <p class="use"><b>能回答什么</b>：版本、来源、覆盖情况</p>
   <p class="how"><b>怎么取</b>：顶层是数组</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">初中数学人教版</span><span class="chip">初中数学冀教版</span><span class="chip">初中数学北京版</span><span class="chip">初中数学华东师大版</span><span class="chip">初中数学沪科技版</span><span class="chip">初中数学浙教版</span><span class="chip">初中数学湘教版</span><span class="chip">初中数学苏科版</span><span class="chip">初中数学青岛版</span></div><pre class="sample">{
  <span class="k">&quot;editions&quot;</span>: &quot;&lt;dict&gt;&quot;
 }</pre></details>
@@ -1342,13 +1301,13 @@ footer a { color:var(--muted); }
       <span class="m rec">8 条</span>
       <span class="m">17 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what">教材<strong>版本指纹</strong></p>
   <p class="use"><b>能回答什么</b>：我们引用的到底是哪一代教材</p>
   <p class="how"><b>怎么取</b>：顶层是数组</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">_comment</span><span class="chip">generated</span><span class="chip">books</span><span class="chip">_generation</span></div><pre class="sample">{
  <span class="k">&quot;_comment&quot;</span>: &quot;每本教材的版本指纹。**引用「第几章第几节」必须钉在这个版本上** —— 人教版初中 2024 秋起换新版，章号全变了。由 src/book_editions.py 从 PDF 版权页生成。&quot;,
  <span class="k">&quot;generated&quot;</span>: &quot;2026-10-20 19:49&quot;,
@@ -1358,18 +1317,37 @@ footer a { color:var(--muted); }
 </article>
 <article class="ds" data-kind="data">
   <header>
+    <h3><code>data/baoshan-2026.json</code></h3>
+    <div class="meta">
+      <span class="m rec">82 条选用记录</span>
+      <span class="m">14 KB</span>
+      <span class="m fmt">json</span>
+
+    </div>
+  </header>
+  <p class="what">宝山区两学期教材选用公示</p>
+  <p class="use"><b>能回答什么</b>：区分正常用书和补订，核查2026学年选用</p>
+  <p class="how"><b>怎么取</b>：按学期取 rows，table 和 row 从 1 开始，含表头</p>
+
+  <details><summary>字段与样本</summary><div class="fields"><span class="chip">url</span><span class="chip">sha256</span><span class="chip">rows</span></div><pre class="sample">{
+ <span class="k">&quot;2026秋&quot;</span>: &quot;&lt;dict&gt;&quot;,
+ <span class="k">&quot;2027春&quot;</span>: &quot;&lt;dict&gt;&quot;
+}</pre></details>
+</article>
+<article class="ds" data-kind="data">
+  <header>
     <h3><code>data/l0-abilities.json</code></h3>
     <div class="meta">
       <span class="m rec">20 条</span>
       <span class="m">12 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what"><strong>能力底座</strong>（L0 层）</p>
   <p class="use"><b>能回答什么</b>：跨学科的基础能力（注意力、读图、计算…），先修图谱里最底层那一层</p>
   <p class="how"><b>怎么取</b>：顶层是数组</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">_about</span><span class="chip">_why</span><span class="chip">_rules</span><span class="chip">abilities</span></div><pre class="sample">{
  <span class="k">&quot;_rules&quot;</span>: &quot;aliases 必须来自模型真实产出（src/merge_prereq.py 的 ability 类），不能凭空造&quot;
 }</pre></details>
@@ -1381,13 +1359,13 @@ footer a { color:var(--muted); }
       <span class="m rec">25 条</span>
       <span class="m">11 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what">教材的<strong>引入路径</strong>（概念 → 首次出现的那一课）</p>
   <p class="use"><b>能回答什么</b>：「这个概念是从哪节课冒出来的」</p>
   <p class="how"><b>怎么取</b>：顶层是数组</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">_comment</span><span class="chip">links</span></div><pre class="sample">{
  <span class="k">&quot;links&quot;</span>: {
   <span class="k">&quot;from&quot;</span>: &quot;math_7a_rjb_cpt1&quot;,
@@ -1406,13 +1384,13 @@ footer a { color:var(--muted); }
       <span class="m rec">17 条</span>
       <span class="m">10 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what"><strong>封面缺口</strong>清单</p>
   <p class="use"><b>能回答什么</b>：哪些书的封面图没拿到（不影响正文）</p>
   <p class="how"><b>怎么取</b>：顶层是数组</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">_comment</span><span class="chip">nodes</span><span class="chip">edges</span></div><pre class="sample">{
  <span class="k">&quot;nodes&quot;</span>: {
   <span class="k">&quot;id&quot;</span>: &quot;textbook_math_7b_cpt_zhui_xian&quot;,
@@ -1435,13 +1413,13 @@ footer a { color:var(--muted); }
       <span class="m rec">34 条</span>
       <span class="m">9 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what">人教版前置节点在<strong>沪教教材里的真实位置</strong></p>
   <p class="use"><b>能回答什么</b>：上海站要挡住人教版节点，就得先知道这些概念沪教教材到底在哪儿教的</p>
   <p class="how"><b>怎么取</b>：按上游概念 id 取：给出沪教版别、册次、证据档</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">id</span><span class="chip">name</span><span class="chip">subject</span><span class="chip">edition</span><span class="chip">volName</span><span class="chip">book</span><span class="chip">evidence</span><span class="chip">score</span><span class="chip">tocHit</span><span class="chip">hits</span><span class="chip">share</span></div><pre class="sample">{
  <span class="k">&quot;chemistry_9a_rjb_cpt401&quot;</span>: &quot;&lt;dict&gt;&quot;,
  <span class="k">&quot;math_3a_rjb_cpt33&quot;</span>: &quot;&lt;dict&gt;&quot;,
@@ -1461,18 +1439,49 @@ footer a { color:var(--muted); }
 </article>
 <article class="ds" data-kind="data">
   <header>
+    <h3><code>data/learn-videos.json</code></h3>
+    <div class="meta">
+      <span class="m rec">43 条</span>
+      <span class="m">7 KB</span>
+      <span class="m fmt">json</span>
+
+    </div>
+  </header>
+  <p class="what"><strong>讲解视频索引</strong>（按知识点挂载外部视频）</p>
+  <p class="use"><b>能回答什么</b>：学生自学时的讲解视频。键是概念 id 或概念名，值是 {yt}/{bv}/{url}</p>
+  <p class="how"><b>怎么取</b>：改完不用重建数据层 —— 学习页运行时读这个文件</p>
+
+  <details><summary>字段与样本</summary><div class="fields"><span class="chip">mp4</span><span class="chip">title</span><span class="chip">dur</span><span class="chip">poster</span></div><pre class="sample">{
+ <span class="k">&quot;rjb:math_9b_rjb_cpt1&quot;</span>: &quot;&lt;dict&gt;&quot;,
+ <span class="k">&quot;rjb:math_7a_rjb_cpt58&quot;</span>: &quot;&lt;dict&gt;&quot;,
+ <span class="k">&quot;sh:biology_7b_rjb_cpt80&quot;</span>: &quot;&lt;dict&gt;&quot;,
+ <span class="k">&quot;sh:math_7a_rjb_cpt58&quot;</span>: &quot;&lt;dict&gt;&quot;,
+ <span class="k">&quot;rjb:math_9a_rjb_cpt16&quot;</span>: &quot;&lt;dict&gt;&quot;,
+ <span class="k">&quot;sh:math_9a_rjb_cpt41&quot;</span>: &quot;&lt;dict&gt;&quot;,
+ <span class="k">&quot;sh:math_9b_rjb_cpt37&quot;</span>: &quot;&lt;dict&gt;&quot;,
+ <span class="k">&quot;sh:math_9a_rjb_cpt16&quot;</span>: &quot;&lt;dict&gt;&quot;,
+ <span class="k">&quot;rjb:math_9a_rjb_cpt1&quot;</span>: &quot;&lt;dict&gt;&quot;,
+ <span class="k">&quot;sh:math_8b_rjb_cpt43&quot;</span>: &quot;&lt;dict&gt;&quot;,
+ <span class="k">&quot;rjb:math_7b_rjb_cpt4&quot;</span>: &quot;&lt;dict&gt;&quot;,
+ <span class="k">&quot;sh:math_7b_rjb_cpt4&quot;</span>: &quot;&lt;dict&gt;&quot;,
+ <span class="k">&quot;rjb:biology_7a_rjb_cpt101&quot;</span>: &quot;&lt;dict&gt;&quot;,
+ <span class="k">&quot;rjb:biology_7a_rjb_cpt109&quot;</span>: &quot;&lt;dict&gt;&quot;
+}</pre></details>
+</article>
+<article class="ds" data-kind="data">
+  <header>
     <h3><code>data/kx-visual-books.json</code></h3>
     <div class="meta">
       <span class="m rec">12 条</span>
       <span class="m">6 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what">小学科学<strong>视觉层用到的书</strong></p>
   <p class="use"><b>能回答什么</b>：哪些书跑了视觉层</p>
   <p class="how"><b>怎么取</b>：顶层是数组</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">books</span></div><pre class="sample">{
  <span class="k">&quot;books&quot;</span>: {
   <span class="k">&quot;contentId&quot;</span>: &quot;64e96b25-9c23-498a-91da-c63e1ef531c7&quot;,
@@ -1496,13 +1505,13 @@ footer a { color:var(--muted); }
       <span class="m rec">12 条</span>
       <span class="m">6 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what">小学科学<strong>教材清单</strong>（12 本）</p>
   <p class="use"><b>能回答什么</b>：出版社、版本、册次</p>
   <p class="how"><b>怎么取</b>：顶层是数组</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">book</span><span class="chip">subject</span><span class="chip">bookZh</span><span class="chip">title</span><span class="chip">edition</span><span class="chip">publisher</span><span class="chip">std</span><span class="chip">contentId</span><span class="chip">pages</span><span class="chip">imgBase</span><span class="chip">system</span></div><pre class="sample">{
  <span class="k">&quot;book&quot;</span>: &quot;1a&quot;,
  <span class="k">&quot;subject&quot;</span>: &quot;science&quot;,
@@ -1519,36 +1528,18 @@ footer a { color:var(--muted); }
 </article>
 <article class="ds" data-kind="data">
   <header>
-    <h3><code>data/learn-videos.json</code></h3>
-    <div class="meta">
-      <span class="m rec">8 条</span>
-      <span class="m">1 KB</span>
-      <span class="m fmt">json</span>
-      
-    </div>
-  </header>
-  <p class="what"><strong>讲解视频索引</strong>（按知识点挂载外部视频）</p>
-  <p class="use"><b>能回答什么</b>：学生自学时的讲解视频。键是概念 id 或概念名，值是 {yt}/{bv}/{url}</p>
-  <p class="how"><b>怎么取</b>：改完不用重建数据层 —— 学习页运行时读这个文件</p>
-  
-  <details><summary>字段与样本</summary><div class="fields"><span class="chip">_说明</span><span class="chip">_示例</span><span class="chip">rjb:physics_8b_rjb_cpt51</span></div><pre class="sample">{
- <span class="k">&quot;_说明&quot;</span>: &quot;讲解视频索引：按知识点挂载视频。&quot;
-}</pre></details>
-</article>
-<article class="ds" data-kind="data">
-  <header>
     <h3><code>data/page-offsets-sh.json</code></h3>
     <div class="meta">
       <span class="m rec">44 个键</span>
       <span class="m">1 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what">沪教版每册的<strong>印刷页码偏移</strong></p>
   <p class="use"><b>能回答什么</b>：同上。平台的扫描本扫描序号 ≠ 书上印的页码，差 4–7 页 —— 写错的话学生按页码翻书翻到的是下一节</p>
   <p class="how"><b>怎么取</b>：按沪教书号取：{sh-hj-数学-w-7b: -7}。从平台 OCR 的页脚行取页码，并用「印刷页码随扫描页单调递增」兜底（src/build_page_offsets_sh.py）</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">sh-hj-化学-s-9a</span><span class="chip">sh-hj-化学-s-9b</span><span class="chip">sh-hj-数学-s-bx1</span><span class="chip">sh-hj-数学-s-bx2</span><span class="chip">sh-hj-数学-s-bx3</span><span class="chip">sh-hj-数学-s-xzxbx1</span><span class="chip">sh-hj-数学-s-xzxbx2</span><span class="chip">sh-hj-数学-s-xzxbx3</span><span class="chip">sh-hj-数学-w-1a</span><span class="chip">sh-hj-数学-w-1b</span><span class="chip">sh-hj-数学-w-2a</span><span class="chip">sh-hj-数学-w-2b</span><span class="chip">sh-hj-数学-w-3a</span><span class="chip">sh-hj-数学-w-4a</span><span class="chip">sh-hj-数学-w-5a</span><span class="chip">sh-hj-数学-w-6a</span><span class="chip">sh-hj-数学-w-6b</span><span class="chip">sh-hj-数学-w-7a</span><span class="chip">sh-hj-数学-w-7b</span><span class="chip">sh-hj-数学-w-8a</span><span class="chip">sh-hj-数学-w-9a</span><span class="chip">sh-hj-生物-w-7a</span><span class="chip">sh-hj-生物-w-7b</span><span class="chip">sh-hj-生物-w-8a</span><span class="chip">sh-hj-生物-w-8b</span><span class="chip">sh-hk-化学-s-bx1</span><span class="chip">sh-hk-化学-s-bx2</span><span class="chip">sh-hk-化学-s-xzxbx1</span><span class="chip">sh-hk-化学-s-xzxbx2</span><span class="chip">sh-hk-化学-s-xzxbx3</span><span class="chip">sh-hk-化学-w-8</span><span class="chip">sh-hk-化学-w-9</span><span class="chip">sh-hk-数学-s-7a</span><span class="chip">sh-hk-数学-s-7b</span><span class="chip">sh-hk-数学-s-8a</span><span class="chip">sh-hk-数学-s-8b</span><span class="chip">sh-hk-数学-s-9b</span><span class="chip">sh-hk-生物-s-bx1</span><span class="chip">sh-hk-生物-s-bx2</span><span class="chip">sh-hk-生物-s-xzxbx1</span><span class="chip more">还有 4 个</span></div><pre class="sample">{
  <span class="k">&quot;sh-hj-化学-s-9a&quot;</span>: -7,
  <span class="k">&quot;sh-hj-化学-s-9b&quot;</span>: -7,
@@ -1573,13 +1564,13 @@ footer a { color:var(--muted); }
       <span class="m rec">31 个键</span>
       <span class="m">1 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what">人教版每册的<strong>印刷页码偏移</strong></p>
   <p class="use"><b>能回答什么</b>：书上印的页码 = PDF 扫描页 + offset。学生手里是纸书，面板必须写纸上那个页号才翻得到</p>
   <p class="how"><b>怎么取</b>：按册次取：{册次: 负数}。矢量册从 PDF 页脚取页码，扫描件走 OCR（脚本 src/build_page_offsets.py）</p>
-  
+
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">biology-7a</span><span class="chip">biology-7b</span><span class="chip">biology-8a</span><span class="chip">biology-8b</span><span class="chip">chemistry-9a</span><span class="chip">chemistry-9b</span><span class="chip">math-1a</span><span class="chip">math-1b</span><span class="chip">math-2a</span><span class="chip">math-2b</span><span class="chip">math-3a</span><span class="chip">math-3b</span><span class="chip">math-4a</span><span class="chip">math-4b</span><span class="chip">math-5a</span><span class="chip">math-5b</span><span class="chip">math-6a</span><span class="chip">math-6b</span><span class="chip">math-7a</span><span class="chip">math-7b</span><span class="chip">math-8a</span><span class="chip">math-8b</span><span class="chip">math-9a</span><span class="chip">math-9b</span><span class="chip">math-bx1</span><span class="chip">math-bx2</span><span class="chip">math-xzxbx1</span><span class="chip">math-xzxbx2</span><span class="chip">math-xzxbx3</span><span class="chip">physics-8a</span><span class="chip">physics-8b</span></div><pre class="sample">{
  <span class="k">&quot;biology-7a&quot;</span>: -7,
  <span class="k">&quot;biology-7b&quot;</span>: -4,
@@ -1604,7 +1595,7 @@ footer a { color:var(--muted); }
       <span class="m rec">13,461 条</span>
       <span class="m">4 MB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what"><strong>自建先修边</strong>（13,461 条，模型重建）</p>
@@ -1641,7 +1632,7 @@ footer a { color:var(--muted); }
       <span class="m rec">25 条</span>
       <span class="m">8 KB</span>
       <span class="m fmt">json</span>
-      
+
     </div>
   </header>
   <p class="what"><strong>人工逐条裁决的账本</strong></p>

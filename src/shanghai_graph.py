@@ -32,17 +32,8 @@
 
 年级 / 学段
 ------------
-**册次码不能直接当年级用** —— 上海有两套学制：
-
-| 版别 | 学制 | 小学 | 初中 |
-|---|---|---|---|
-| 沪教版 | 五四学制 | 一~五年级 | 六~九年级 |
-| 沪科版 | 六三制 | 一~六年级 | 七~九年级 |
-
-「五四学制」= 小学五年 + 初中四年，所以**沪教版六年级已经是初中一年级**
-（沪教版六上第一课是「有理数」，初中内容）。
-同样的册次码在两套学制里指向不同的学段 ——
-所以 `stage` 必须**逐节点**算，不能拿年级号去比大小。
+上海义务教育只收经区选用公示、国家平台和市级配套书目交叉核对的五四学制记录。
+小学一至五，初中六至九。高中按公示年级排图，补订不改变常规坐标。
 
 产出 data/shanghai-graph.json
 """
@@ -55,14 +46,15 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from shanghai_taught import taught_in_shanghai      # noqa: E402
+from shanghai_scope import ACTIVE, OFFSETS, layout_grade, pages, compact
+from build_learn_site import site_payload
 
 BASE = pathlib.Path(__file__).resolve().parent.parent
 TOC = BASE / "data" / "shanghai-toc.json"
 CVIS = BASE / "data" / "concept-vision-sh.jsonl"
 GRAPH = BASE / "data" / "normalized" / "graph.json"
 OUT = BASE / "data" / "shanghai-graph.json"
-RJB_POS = BASE / "data" / "shanghai-rjb-positions.json"
+
 
 STAGE_ZH = ["小学", "初中", "高中"]
 
@@ -101,7 +93,7 @@ def book_subj(bookId: str) -> str:
 def grade_of_vol(vol: str, system: str):
     """册次码 → (年级层, 显示名, 学段)。
 
-    **学段必须看学制** —— 沪教版五四制六年级是初中，沪科版六三制六年级是小学。
+    **学段必须看学制** —— 上海五四学制六年级是初中。
     """
     if vol in VOL_HIGH:
         g, nm = VOL_HIGH[vol]
@@ -122,6 +114,9 @@ def main() -> int:
         print(f"没有 {CVIS}，先跑 src/vision_to_concepts_sh.py")
         return 1
     toc = json.load(open(TOC, encoding="utf-8"))["books"] if TOC.exists() else {}
+    toc = {bid:b for bid,b in toc.items() if bid in ACTIVE}
+    if set(toc) != ACTIVE:
+        raise ValueError("上海目录缺册")
     # **上游图谱要先读** —— 节点要带上它的定义和人教版册次。
     g = json.load(open(GRAPH, encoding="utf-8"))
     info = {n["id"]: n for n in g["nodes"]}
@@ -184,27 +179,65 @@ def main() -> int:
         recs[c["id"]] = c
     print(f"沪教概念 {len(recs)} 个")
 
+    # 单字「力」「圆」无法靠词频可靠识别。对照具体正文和目录，逐条锁定。
+    reviewed = [
+        ("math_7b_rjb_cpt65", "移项（不等式）", "sh-hj-数学-w-7b", 12, "不等式中的移项", "不等式及其性质"),
+        ("physics_8b_rjb_cpt1", "力", "sh-hk-物理-w-8a", 125, "物体对物体的作用", "力"),
+        ("physics_8b_rjb_cpt32", "受力面积", "sh-hk-物理-w-8b", 20, "受力面积相同", "压力与压强"),
+        ("math_6a_rjb_cpt19", "圆", "sh-hj-数学-w-6b", 37, "圆上任意一点", "圆的周长与弧长"),
+        ("math_9a_rjb_cpt41", "圆心", "sh-hj-数学-w-6b", 37, "该点即为圆心", "圆的周长与弧长"),
+    ]
+    for cid, name, bid, scan, marker, section in reviewed:
+        if info[cid]["name"] != name or marker not in pages()[bid,scan]:
+            raise ValueError("教材锚点不符：" + cid)
+        unit, = [u for u in book_units[bid] if u["sectionName"] == section]
+        book = toc[bid]
+        row = recs.setdefault(cid, dict(id=cid, name=name, subject=info[cid]["subject"], books={}))
+        # 不等式的移项不能借用六上解方程时的同名术语。
+        if cid == "math_7b_rjb_cpt65":
+            row["books"].clear()
+        row["books"][bid] = dict(graphBook=book["graphBook"], edition=book["edition"],
+                                  bookZh=book["title"], pages=[scan], tocHit=unit,
+                                  evidence=["正文复核", "目录定位"])
+    body = collections.defaultdict(dict)
+    for (bid, scan), text in pages().items():
+        body[bid][scan] = text
     nodes = {}
     for cid, c in recs.items():
         books = {}
         for bid, b in (c.get("books") or {}).items():
+            if bid not in ACTIVE:
+                continue
+            # “一元一次方程”和“一元二次方程”只差一字。近似目录不能独立定册。
+            evidence = b.get("evidence", [])
+            literal = compact(c["name"])
+            if set(evidence) <= {"目录近似", "同册"}:
+                hits = [p for p,text in body[bid].items() if literal and literal in text]
+                if not hits:
+                    continue
+                b = dict(b, pages=hits, evidence=["正文复核"])
             gvol = b.get("graphBook", "")
             system = "w" if "-w-" in bid else "s"
             grade, volnm, stage = grade_of_vol(gvol, system)
+            if stage == 2:
+                grade = layout_grade(bid, grade)
             secs = []
+            # 目录给印刷页，正文给扫描序号。无可靠偏移只保留直接目录命中。
             for p in (b.get("pages") or []):
-                s = page_section.get((bid, p))
+                s = page_section.get((bid, p + OFFSETS[bid])) if bid in OFFSETS else None
                 if s and s not in secs:
                     secs.append(s)
             th = b.get("tocHit")
-            if th and th not in secs:
-                secs.insert(0, {
-                    "chapter": th.get("chapter", ""),
-                    "chapterName": th.get("chapterName", ""),
-                    "section": th.get("section", ""),
-                    "sectionName": th.get("sectionName", ""),
-                    "page": th.get("page"),
-                })
+            if th:
+                # 一个章名会在每一节前重复。优先匹配节名，不默认全章第一节。
+                core = re.sub(r"[（(][^）)]*[）)]", "", literal) or literal
+                choices = [u for u in book_units[bid] if core in compact(u["sectionName"])]
+                if "目录定位" in evidence:
+                    choices = [th]
+                if choices:
+                    best = min(choices, key=lambda u: (compact(u["sectionName"]) != core,
+                                                        u not in secs, u["page"]))
+                    secs = [best] + [u for u in secs if u != best]
             books[bid] = {
                 "bookId": bid, "title": b.get("bookZh", ""),
                 "edition": b.get("edition", ""), "system": system,
@@ -220,19 +253,17 @@ def main() -> int:
             }
         if not books:
             continue
-        # 一个概念可能在多本书里（沪教版 + 沪科版）→ 取**年级最早**的那本当主位置；
-        # 同年级时**沪教版优先** —— 上海的主教材是沪教版（上海教育出版社，五四学制），
-        # 沪科版（六三制）只在部分学校用。
-        #
+        # 同学科内，明确的目录和人工核对优先于正文提及。
         # **先按学科筛** —— 小学科学和初中物理都在讲「浮力」，
         # 不筛的话一个物理概念可能被挂到科学书上，颜色也就串了。
         csubj = c.get("subject") or "math"
         same = [b for b in books if SUBJ_EN.get(book_subj(b), "") == csubj]
         pool = same or list(books)
         main_bid = min(pool, key=lambda b: (
+            not bool(set(books[b]["evidence"]) & {"目录", "目录定位"}),
             books[b]["grade"],
             0 if books[b]["edition"] == "沪教版" else 1,
-            books[b]["system"]))
+            books[b]["graphBook"], b))
         mb = books[main_bid]
         nodes[cid] = {
             "id": cid, "name": c["name"], "subject": c.get("subject") or "math",
@@ -256,51 +287,26 @@ def main() -> int:
     print(f"入图概念 {len(nodes)} 个")
 
     # ── 3. 先修边（人教版图谱 + 自建层，限制在子集内）─────────
-    # 来源码必须跟 build_viz.py 的 SRC 一致，页面上才能显示对徽标
-    SRC = {"dataset": 0, "model": 1, "l0": 2, "derived": 3, "intro": 4,
-           "fix": 5, "structmap": 6}
-    pre = collections.defaultdict(set)
+    # 主站已经裁决方向冲突、去重、剪环。必须在裁决后的边上取诱导子图。
+    main_graph = site_payload(BASE / "index.html")
+    keys = [n[5] for n in main_graph["nodes"]]
     adj = collections.defaultdict(set)
-    for e in g["edges"]:
-        if e.get("type") != "prerequisites_for":
-            continue
-        pre[e["to"]].add(e["from"])
-        adj[e["to"]].add(e["from"])
-
-    # **自建层**：上游图谱里「二次函数」一条前置都没有，
-    # 它的前置全是自建层补的。不接这一层，核心问题没法回答。
-    SELF = BASE / "data" / "normalized" / "selfbuilt-edges.json"
-    self_nodes = {}
-    self_edges = []
-    if SELF.exists():
-        sb = json.load(open(SELF, encoding="utf-8"))
-        self_nodes = {n["id"]: n for n in sb["nodes"]}
-        for e in sb["edges"]:
-            if e.get("type") != "prerequisites_for":
-                continue
-            self_edges.append(e)
-            adj[e["to"]].add(e["from"])
-    print(f"上游先修边 + 自建边 {len(self_edges)} 条")
+    for suc, pre, *_ in main_graph["edges"]:
+        adj[keys[suc]].add(keys[pre])
+    sb = json.loads((BASE/"data/normalized/selfbuilt-edges.json").read_text(encoding="utf-8"))
+    self_nodes = {n["id"]: n for n in sb["nodes"]}
 
     # ── 4. 先修闭包（补进来，标成「前置补充」）─────────────────
     closure, q = set(), list(nodes)
     while q:
         x = q.pop()
         for p in adj.get(x, ()):
-            if p not in closure:
+            if p in self_nodes and p not in closure:
                 closure.add(p)
                 q.append(p)
     added = 0
-    skipped_rjb = 0        # 因「沪教教材不教」而剔除的人教版节点
-    # 沪教教材位置表（src/shanghai_relocate_rjb.py 产出）
-    # —— 人教版前置节点在沪教教材里的真实位置。
-    # 没有位置的，说明沪教教材**没把它当知识点教** → 剔除。
-    rjb_positions = {}
-    if RJB_POS.exists():
-        rjb_positions = json.load(open(RJB_POS, encoding="utf-8"))
-    print(f"沪教位置表 {len(rjb_positions)} 条"
-          + ("" if rjb_positions else "（先跑 src/shanghai_relocate_rjb.py）"))
-    for cid in closure:
+    # 无独立书号的旧版重定位记录不作上海教材依据。仅沿可达的自建节点扩展。
+    for cid in sorted(closure):
         if cid in nodes:
             continue
         if cid in self_nodes:
@@ -324,121 +330,19 @@ def main() -> int:
             }
             added += 1
             continue
-        n = info.get(cid)
-        if not n:
-            continue
-        grade = n.get("grade") or 0
-        stage = {"小学": 0, "初中": 1, "高中": 2}.get(n.get("stage"), 1)
-        vol = n.get("book") or ""
-        # ── 上海教材边界：沪教不教的概念，不进这个站 ──────────
-        #
-        # 这个站叫「上海的孩子学什么」。
-        # 先修闭包会一路拉回上游人教版图谱 —— 实测 975 个人教版节点，
-        # 占全站 28.8%，其中 549 个是高中概念
-        # （ATP、DNA 双螺旋、σ键、sp²杂化轨道…），
-        # **这些在沪教版教材里根本不存在**。
-        #
-        # 后果不是「多了几个点」：
-        #   · 搜「ATP」同时出「ATP（腺苷三磷酸）沪科版·必修一」和
-        #     「ATP水解供能 人教版·必修一」—— 同一知识点被拆成两个节点
-        #   · 学习路径面板里「单项式的次数 · 人教版·七上」跟
-        #     「沪教版·六上」并排，用户分不出哪个是上海教材
-        #   · 73 条边年级倒挂：八年级学「中枢神经系统」要先会高一的「脑」
-        #
-        # 判据：概念名（含名称变体）是否出现在**同学科**的沪教教材原文里。
-        # 详见 src/shanghai_taught.py（含判据选型过程）。
-        # 实测：975 → 保留 314（沪教真教）· 剔除 661（沪教不教）。
-        if not taught_in_shanghai(n.get("subject") or "math", n["name"]):
-            skipped_rjb += 1
-            continue
-        # ── 更严的一道：沪教教材**真的把它当知识点教**吗？────────
-        #
-        # 「出现在教材里」≠「是教材的知识点」。
-        # 「DNA复制」在沪科版必修二出现过，但沪教节点集里没有它单列 ——
-        # 保留它，页面上就会出现「DNA复制 · 人教版·必修二」，
-        # 用户还是分不清哪个是上海教材。
-        #
-        # 所以用跟沪教节点集**同一套判据**（「目录」/「集中」档，
-        # 见 src/shanghai_relocate_rjb.py）再筛一遍：
-        # 实测 314 → 34。
-        # 这 34 个能拿到**沪教教材的真实位置**，
-        # 标签改成「沪科版·必修二 …」而不是「人教版·必修二」。
-        rjb_pos = rjb_positions.get(cid)
-        if not rjb_pos:
-            skipped_rjb += 1
-            continue
-        nodes[cid] = {
-            "id": cid, "name": n["name"], "subject": n.get("subject") or "math",
-            "kind": "pre",
-            "bookSubject": "",
-            "grade": grade, "stage": stage,
-            "mainBook": "", "books": {},
-            "bookTitles": [n.get("bookZh") or ""],
-            # **版别改成沪教** —— 这个节点在沪教教材里确实教，
-            # 位置也按沪教教材算（src/shanghai_relocate_rjb.py）。
-            # 留着「人教版·必修二」会让人以为上海的孩子在学人教版。
-            "editions": [rjb_pos.get("edition") or "沪教版"],
-            "sections": [], "pages": [], "evidence": rjb_pos.get("evidence", []),
-            "preNote": "人教版图谱里的对应概念（沪教版教材里也教，但没单列成节点）",
-            "volName": rjb_pos.get("volName") or VOL_CN.get(vol, vol),
-            "rjbVolName": VOL_CN.get(vol, vol),
-            # **dz = 页面上显示的册次标签** ——
-            # 必须是沪教的版别（「沪科版·必修二」），
-            # 不能是人教版的（「人教版·必修二」）——
-            # 这是用户一眼判断「这是不是上海教材」的依据。
-            "dz": f"{rjb_pos.get('edition') or '沪教版'}·{rjb_pos.get('volName') or VOL_CN.get(vol, vol)}",
-            "def": ((n.get("props") or {}).get("definition") or "")[:200],
-            "rjbBook": n.get("bookZh") or "",
-            "desc": (n.get("props") or {}).get("definition") or "",
-        }
-        added += 1
-    print(f"先修闭包补充 {added} 个（灰点）"
-          + (f"；其中 {skipped_rjb} 个人教版节点因沪教教材不教而剔除"
-             if skipped_rjb else ""))
-
     ids = set(nodes)
-    edges = []
-    for a in ids:
-        for b in pre.get(a, ()):
-            if b in ids:
-                edges.append([a, b, 0])
-    for e in self_edges:
-        if e["from"] in ids and e["to"] in ids:
-            edges.append([e["from"], e["to"], SRC.get(e.get("source"), 1)])
-    edges.sort()
-    print(f"子集内先修边 {len(edges)} 条")
-
-    # ── 上下位（is_a）─────────────────────────────────────────
-    # 图谱里有 1,895 对 is_a，其中 855 对落在上海节点集内。
-    # 不接的话，上海站卡片上「更一般的概念」那一栏**永远是空的**。
-    isa = []
-    for e in g["edges"]:
-        if e.get("type") != "is_a":
-            continue
-        if e["from"] in ids and e["to"] in ids:
-            isa.append([e["from"], e["to"]])
-    isa.sort()
-    print(f"子集内上下位 {len(isa)} 对")
+    if ids - set(keys):
+        raise ValueError("上海节点与主站的 ID 不一致")
+    edges = sorted([keys[pre],keys[suc],source]
+                   for suc,pre,source,*_ in main_graph["edges"]
+                   if keys[suc] in ids and keys[pre] in ids)
+    isa = sorted([keys[a],keys[b]] for a,b in main_graph["isa"]
+                 if keys[a] in ids and keys[b] in ids)
 
     # ── 5. 单元（节）链 ────────────────────────────────────────
     # **必须按教学顺序排，不能按 bookId 字典序排** ——
     # 字典序会把「必修四」排在「小学一年级」前面（s- 开头 vs w- 开头），
     # 于是「上一单元」会从「整式」（七上）跳到「中国的能源生产与消费」（必修四）。
-    def book_order_key(bid):
-        b = toc.get(bid) or {}
-        gvol = b.get("graphBook", "") or ""
-        system = "w" if "-w-" in bid else "s"
-        if gvol.startswith("bx") or gvol.startswith("xzxbx"):
-            return (2, HIGH_ORDER.get(gvol, 99))
-        m = re.match(r"^(\d)([ab]?)$", gvol)
-        if not m:
-            return (1, 99, 0)
-        g = int(m.group(1))
-        sem = 0 if m.group(2) in ("a", "") else 1
-        # 学段：沪教版五四制小学 1-5、初中 6-9；沪科版六三制小学 1-6、初中 7-9
-        max_pri = 5 if system == "w" else 6
-        return (0 if g <= max_pri else 1, g, sem)
-
     # **册序要按学段排** —— 小学(1~5) 必须在 初中(6~9) 前面，
     # 初中必须在 高中 前面。少了学段这一维，
     # 必修一（s- 开头）会排到小学一年级（w- 开头）前面。
@@ -477,8 +381,8 @@ def main() -> int:
         "_source": "上海教材（沪教版/沪科版）页图 → 概念/节链/先修边",
         "_note": "节点集=沪教教材页面上出现的概念（目录+集中度判别）+ 它们的先修闭包；"
                  "先修边继承自人教版图谱（教材不写「这个要先学那个」）",
-        "_gradeRule": "学段按学制算：沪教版五四制小学1-5/初中6-9，沪科版六三制小学1-6/初中7-9",
-        "nodes": [nodes[k] for k in sorted(nodes, key=lambda k: nodes[k]["name"])],
+        "_gradeRule": "义务教育五四学制，小学1-5、初中6-9。高中按宝山区2026学年最早非补订年级排图。",
+        "nodes": [nodes[k] for k in sorted(nodes, key=lambda k: (nodes[k]["name"],k))],
         "units": units, "edges": edges, "isa": isa,
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     n_sh = sum(1 for v in nodes.values() if v["kind"] == "sh")

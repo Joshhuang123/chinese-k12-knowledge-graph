@@ -21,6 +21,7 @@
 """
 from __future__ import annotations
 
+from shanghai_scope import ACTIVE, OFFSETS
 import collections
 import html
 import json
@@ -75,7 +76,9 @@ def main() -> int:
             if not line.strip():
                 continue
             c = json.loads(line)
-            cvis[c["id"]] = c
+            c["books"] = {k:b for k,b in c["books"].items() if k in ACTIVE}
+            if c["id"] in ids:
+                cvis[c["id"]] = c
     for cid, c in cvis.items():
         for bid, b in (c.get("books") or {}).items():
             if b.get("formulas"):
@@ -85,28 +88,12 @@ def main() -> int:
             if any(any(k in (e.get("type") or "") for k in HARD_KINDS)
                    for e in (b.get("exercises") or [])):
                 n_hard += 1
-    quotes = set()
-    if CTXT.exists():
-        for line in CTXT.open(encoding="utf-8"):
-            if not line.strip():
-                continue
-            r = json.loads(line)
-            if r.get("hasDefinition"):
-                quotes.add(r["id"])
-    n_quote = len(quotes & ids)
-
-    # ── 2. 图谱的先修覆盖 ─────────────────────────────────────
-    g = json.load(open(GRAPH, encoding="utf-8"))
+    js = (BASE / "data/learn-sh.js").read_text(encoding="utf-8")
+    learned = json.loads(js.split("=",1)[1].strip().rstrip(";"))["nodes"]
+    n_quote = sum(any(q["def"] for q in node.get("rd",[])) for node in learned)
     pre = collections.defaultdict(set)
-    for e in g["edges"]:
-        if e.get("type") == "prerequisites_for":
-            pre[e["to"]].add(e["from"])
-    # 自建层也接上（上海站的边就是两层的并）
-    sb = BASE / "data" / "normalized" / "selfbuilt-edges.json"
-    if sb.exists():
-        for e in json.load(open(sb, encoding="utf-8"))["edges"]:
-            if e.get("type") == "prerequisites_for":
-                pre[e["to"]].add(e["from"])
+    for a,b,*_ in sg["edges"]:
+        pre[b].add(a)
 
     def closure(seed):
         seen, q = set(), list(seed)
@@ -123,10 +110,15 @@ def main() -> int:
     unit_pages = collections.defaultdict(set)
     for u in units:
         unit_pages[u["bookId"]].add(u["page"])
-    # 页 → 单元
+    # 仅对可靠偏移的书做页到节的推断。目录起始页至下一节前均属本节。
     page_unit = {}
     for u in units:
-        page_unit[(u["bookId"], u["page"])] = u
+        bid = u["bookId"]
+        if bid not in OFFSETS:
+            continue
+        end = min((p for p in unit_pages[bid] if p>u["page"]), default=u["page"]+1)
+        for printed in range(u["page"],end):
+            page_unit[bid,printed-OFFSETS[bid]] = u
 
     hard_by_unit = collections.Counter()
     concept_pages = collections.defaultdict(set)
@@ -177,7 +169,7 @@ def main() -> int:
         cids = []
         for cid, c in cvis.items():
             b = (c.get("books") or {}).get(u["bookId"])
-            if b and u["page"] in (b.get("pages") or []):
+            if b and any(page_unit.get((u["bookId"],p)) is u for p in b.get("pages", [])):
                 cids.append(cid)
         nm = u["sectionName"] or u["chapterName"]
         if any(k in nm for k in NON_CONTENT):
@@ -215,6 +207,8 @@ def main() -> int:
     books = json.load(open(STJ, encoding="utf-8"))["books"]
     thin = []
     for b in books:
+        if b["bookId"] not in ACTIVE:
+            continue
         n = per_book.get(b["bookId"], 0)
         if n < 20:
             thin.append((b["title"], b["edition"], b["subject"], n, b.get("pages")))
@@ -256,7 +250,7 @@ def main() -> int:
         ("带教材公式", f"{n_formula:,}", "书-概念对"),
         ("带教材原话", f"{n_quote:,}", "教材自己写的定义句"),
         ("带教材难点", f"{n_hard:,}", "书-概念对"),
-        ("图谱 0 前置", f"{len(rows):,}", "有教材难点的单元"),
+        ("含思考题等的单元", f"{len(rows):,}", "可定位且已有概念"),
     ]
     chtml = "".join(
         f'<div class="c"><div class="lab">{esc(l)}</div>'
@@ -318,8 +312,9 @@ code{{background:#191d25;padding:1px 5px;border-radius:4px;font-size:11.5px}}
 <body><div class="wrap">
 <h1>上海版 · 数据质量</h1>
 <p class="sub">这个站的数据是<b>从上海教材本身长出来的</b>（国家中小学智慧教育平台的页图 +
-视觉模型 + 视觉层读的目录）。这一页把它的账摊开。</p>
+视觉模型 + 视觉层读的目录）。仅对已校准页码的书归集单元难点。未校准或没有命中不代表没有难点。</p>
 <div class="nav">
+  <a href="./shanghai-books.html">按册查证</a>
   <a href="./shanghai.html">← 上海版站点</a>
   <a href="./index.html">主站</a>
   <a href="./quality.html">主站数据质量</a>

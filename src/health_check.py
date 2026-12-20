@@ -853,12 +853,11 @@ def layer2(g, sb, payload, html):
         ok(".sg8" in kh,
            "来源码 8（教材序）有专门的样式，跟上游先修区分开")
         # 跑它自己的体检
-        import subprocess
         r = subprocess.run([sys.executable, str(BASE / "src" / "check_kx.py")],
                            capture_output=True, text=True, cwd=str(BASE))
         kx_ok = r.stdout.count("  ✓ ")
         kx_bad = r.stdout.count("  ✗ ")
-        ok(kx_bad == 0, f"小学科学站数据体检 {kx_ok} 项全过"
+        ok(r.returncode == 0 and kx_ok > 0 and kx_bad == 0, f"小学科学站数据体检 {kx_ok} 项全过"
            + (f"（{kx_bad} 项失败）" if kx_bad else ""),
            r.stdout[-300:] if kx_bad else "")
     else:
