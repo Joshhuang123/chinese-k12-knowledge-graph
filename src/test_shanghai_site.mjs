@@ -2,7 +2,7 @@
 import { createRequire } from 'node:module';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 
 const require = createRequire(import.meta.url);
 const puppeteer = require('puppeteer-core');
@@ -25,6 +25,7 @@ page.on('pageerror', e => errs.push(String(e)));
 page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
 await page.goto(PAGE, { waitUntil: 'load' });
 await sleep(2200);
+ok(await page.$eval('a[href="./shanghai-books.html"]', a => a.textContent.includes('选教材')), '上海站可以进入选书页');
 
 const KG = await page.evaluate(() => {
   const K = window.__kg;
@@ -147,11 +148,11 @@ if (pos.ordRows.length) {
 console.log('\n[5] 五四学制：沪教版六年级已经是初中');
 const stages = await page.evaluate(() => {
   const K = window.__kg;
-  const out = { six: null, seven: null, hk7: null, rjb: 0 };
+  const out = { six: null, seven: null, hk6: null, rjb: 0 };
   for (const n of K.NODES) {
     if (n.a1 === 6 && n.dz.startsWith('沪教版') && !out.six) out.six = { dz: n.dz, stg: n.stg, name: n.zh };
     if (n.a1 === 7 && n.dz.startsWith('沪教版') && !out.seven) out.seven = { dz: n.dz, stg: n.stg, name: n.zh };
-    if (n.dz.startsWith('沪科版') && !out.hk7) out.hk7 = { dz: n.dz, stg: n.stg, name: n.zh };
+    if (n.a1===6 && n.dz.startsWith('沪科版') && !out.hk6) out.hk6 = { dz: n.dz, stg: n.stg, name: n.zh };
     if (n.dz.startsWith('人教版')) out.rjb++;
   }
   return out;
@@ -159,7 +160,7 @@ const stages = await page.evaluate(() => {
 ok(stages.six !== null, `找到了沪教版六年级的点（${stages.six?.name}）`);
 ok(stages.six?.stg === 1, `沪教版六年级算「初中」而不是「小学」（${stages.six?.name}）`);
 ok(stages.seven?.stg === 1, `沪教版七年级是「初中」（${stages.seven?.name}）`);
-ok(stages.hk7?.stg === 1, `沪科版七年级是「初中」（${stages.hk7?.name}）`);
+ok(stages.hk6?.stg === 1, `沪科版六年级科学是「初中」（${stages.hk6?.name}）`);
 /* ⚠️ 这条断言改过两次，每次都是**语义变了**：
  *
  * 原来：`人教版前置补充节点 > 0` —— 断言站里**有**人教版节点。
@@ -207,7 +208,7 @@ const subj = await page.evaluate(() => {
   // 判据不能靠「义务教育」四个字 —— 短的册次标签（沪教版·七上）
   // 里没有那四个字，会把义务教育误判成高中。
   const mixed = Object.entries(groups).filter(([, titles]) =>
-    new Set(titles.map(t => t.includes('普通高中') ? '高中' : '义务')).size > 1).length;
+    new Set(titles.map(t => t.includes('必修') || t.includes('选必') ? '高中' : '义务')).size > 1).length;
   return { byS, groups: Object.keys(groups).length, mixed };
 });
 const names = Object.keys(subj.byS);
@@ -302,6 +303,7 @@ if (isaPick) {
   ok(rd.includes(want), `README 里的 上海版 测试项数是 45（${rd.includes(want) ? '一致' : '不一致'}）`);
 }
 
+mkdirSync(resolve(BASE,'data/pdf-cache/work'),{recursive:true});
 await page.screenshot({ path: resolve(BASE, 'data/pdf-cache/work/shanghai-site.png') });
 await browser.close();
 console.log(`\n通过 ${pass}，失败 ${fail}`);

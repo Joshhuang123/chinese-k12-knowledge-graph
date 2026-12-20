@@ -287,7 +287,7 @@ console.log('\n[3] 练一练能判分');
   const hasQ = await page.evaluate(() => {
     const q = (window.LEARN_QUESTIONS || []).find(x => x.edition === 'sh');
     if (!q) return null;
-    const n = window.LEARN_DATA.nodes.find(x => x.n === q.concept);
+    const n = window.LEARN_DATA.nodes.find(x => x.id === q.nodeId);
     return n ? n.i : null;
   });
   ok(hasQ !== null, '沪教版有题');
@@ -618,7 +618,7 @@ console.log('\n[9] 站点入口链得到学习页');
     ok(/href="\.\/learn\.html"/.test(src), `${f} 链得到学习页`);
   }
   const learnSrc = readFileSync(resolve(BASE, 'learn.html'), 'utf8');
-  ok(/href="\.\/"/.test(learnSrc), '学习页能链回主站');
+  ok(/href="\.\/index\.html"/.test(learnSrc), '学习页能链回主站');
   const { page, errs } = await open('');
   const back = await page.evaluate(() => !!document.querySelector('.brand a.back'));
   ok(back, '学习页顶部有回主站的链接');
@@ -690,11 +690,11 @@ console.log('\n[10] 讲解视频 + 文字讲解');
   const rd = readFileSync(resolve(BASE, 'README.md'), 'utf8');
   const want = '| `src/test_learn_site.mjs` | 111 |';
   if (!rd.includes(want)) {
-    console.log(`  \u2717 README 里的 学习页 测试项数不是 96`);
+    console.log(`  \u2717 README 里的 学习页 测试项数不是 111`);
     console.log(`      README 里没找到「${want}」`);
     fail++;
   } else {
-    console.log(`  \u2713 README 里的 学习页 测试项数是 96（与本次实跑一致）`);
+    console.log(`  \u2713 README 里的 学习页 测试项数是 111（与本次实跑一致）`);
     pass++;
   }
 }

@@ -1,0 +1,1044 @@
+{
+  "asOf": "2026-12-20",
+  "sources": {
+    "fall": "https://www.shanghai.gov.cn/cmsres/7a/7aed3909441a4c849d5d78b8d914f4fb/00e155989221056fb74efd6f967939f0.pdf",
+    "spring": "https://www.shpt.gov.cn/zhengwu/yywzgz-jyjzdgz/2026/79/202556/37350ebbc8464b6ab39ea543d723707a.pdf",
+    "notice": "https://edu.sh.gov.cn/xxgk2_zdgz_jcjy_04/20260810/339e915d906842caaf98736d562df96a.html",
+    "catalog": "https://bdcs-file-1.ykt.cbern.com.cn/zxx/ndrs/resources/tch_material/version/data_version.json",
+    "platform": "https://basic.smartedu.cn/tchMaterial"
+  },
+  "platform": {
+    "sh-hk-数学-s-7a": {
+      "id": "b2041c8b-e20d-48a0-891a-fe164f8a5757",
+      "edition": "沪科技版",
+      "stage": "初中",
+      "subject": "数学",
+      "volume": "上册",
+      "updated": "2026-08-18"
+    },
+    "sh-hk-数学-s-7b": {
+      "id": "ad4e72e9-625e-4a51-8e7e-3f3839438070",
+      "edition": "沪科技版",
+      "stage": "初中",
+      "subject": "数学",
+      "volume": "下册",
+      "updated": "2026-03-03"
+    },
+    "sh-hk-数学-s-8a": {
+      "id": "863bca53-39ee-48e3-b28e-34d081352343",
+      "edition": "沪科技版",
+      "stage": "初中",
+      "subject": "数学",
+      "volume": "上册",
+      "updated": "2026-08-18"
+    },
+    "sh-hk-数学-s-8b": {
+      "id": "1593eff5-060a-4299-b1e8-9c218fada1bd",
+      "edition": "沪科技版",
+      "stage": "初中",
+      "subject": "数学",
+      "volume": "下册",
+      "updated": "2026-03-11"
+    },
+    "sh-hk-数学-s-9a": {
+      "id": "5fa8b6e0-1828-40e8-8fe2-c54570d091aa",
+      "edition": "沪科技版",
+      "stage": "初中",
+      "subject": "数学",
+      "volume": "上册",
+      "updated": "2026-08-21"
+    },
+    "sh-hk-数学-s-9b": {
+      "id": "cb01fcab-f57d-472f-aa22-e7d126dc4dda",
+      "edition": "沪科技版",
+      "stage": "初中",
+      "subject": "数学",
+      "volume": "下册",
+      "updated": "2026-09-04"
+    },
+    "sh-hk-物理-s-8b": {
+      "id": "3bd13b9e-89fd-4bd1-b718-ac501dae2f59",
+      "edition": "沪科技粤教版",
+      "stage": "初中",
+      "subject": "物理",
+      "volume": "下册",
+      "updated": "2026-03-02"
+    },
+    "sh-hk-物理-s-9a": {
+      "id": "86f78b0e-a02c-4230-9638-2e913512cbd7",
+      "edition": "沪科技粤教版",
+      "stage": "初中",
+      "subject": "物理",
+      "volume": "上册",
+      "updated": "2026-08-18"
+    },
+    "sh-hk-物理-s-9b": {
+      "id": "861080ae-1bb2-42a8-9725-b5a11b6ae2e9",
+      "edition": "沪科技粤教版",
+      "stage": "初中",
+      "subject": "物理",
+      "volume": "下册",
+      "updated": "2026-03-02"
+    },
+    "sh-hj-化学-s-9a": {
+      "id": "9b5f1f01-f928-4f5e-bc43-d5269d106e1d",
+      "edition": "沪教版",
+      "stage": "初中",
+      "subject": "化学",
+      "volume": "上册",
+      "updated": "2026-08-18"
+    },
+    "sh-hj-化学-s-9b": {
+      "id": "9de79cbd-e8e0-454d-a318-a5db99f2dcbe",
+      "edition": "沪教版",
+      "stage": "初中",
+      "subject": "化学",
+      "volume": "下册",
+      "updated": "2026-03-02"
+    },
+    "sh-hj-数学-s-bx1": {
+      "id": "71ede6e4-951d-43a5-ae62-58bd9ec0a2a0",
+      "edition": "沪教版",
+      "stage": "高中",
+      "subject": "数学",
+      "volume": "必修 第一册",
+      "updated": "2026-08-21"
+    },
+    "sh-hj-数学-s-bx2": {
+      "id": "5ac46cdf-5972-454f-b799-216329b8c2bc",
+      "edition": "沪教版",
+      "stage": "高中",
+      "subject": "数学",
+      "volume": "必修 第二册",
+      "updated": "2026-03-02"
+    },
+    "sh-hj-数学-s-bx3": {
+      "id": "dfa0f514-a260-4d5c-a00f-7e717ac1e63a",
+      "edition": "沪教版",
+      "stage": "高中",
+      "subject": "数学",
+      "volume": "必修 第三册",
+      "updated": "2026-08-21"
+    },
+    "sh-hj-数学-s-bx4": {
+      "id": "71b9d50c-aa99-4c34-859b-7aea35c0b11a",
+      "edition": "沪教版",
+      "stage": "高中",
+      "subject": "数学",
+      "volume": "必修 第四册",
+      "updated": "2026-09-04"
+    },
+    "sh-hj-数学-s-xzxbx1": {
+      "id": "c142386a-85de-4c44-bb42-29a70b50056e",
+      "edition": "沪教版",
+      "stage": "高中",
+      "subject": "数学",
+      "volume": "选择性必修 第一册",
+      "updated": "2026-03-02"
+    },
+    "sh-hj-数学-s-xzxbx3": {
+      "id": "24ca7cd7-8add-4661-85ac-5823dadf28e1",
+      "edition": "沪教版",
+      "stage": "高中",
+      "subject": "数学",
+      "volume": "选择性必修 第三册",
+      "updated": "2026-08-21"
+    },
+    "sh-hk-物理-s-bx1": {
+      "id": "81d864da-a6ea-464e-bde6-8e8e948b94d8",
+      "edition": "沪科技版",
+      "stage": "高中",
+      "subject": "物理",
+      "volume": "必修 第一册",
+      "updated": "2026-08-21"
+    },
+    "sh-hk-物理-s-bx2": {
+      "id": "4f56d43d-3f75-4253-aa15-176a1f8ab506",
+      "edition": "沪科技版",
+      "stage": "高中",
+      "subject": "物理",
+      "volume": "必修 第二册",
+      "updated": "2026-03-02"
+    },
+    "sh-hk-物理-s-bx3": {
+      "id": "bf372980-5beb-4ca3-9e5c-5145029d6f7c",
+      "edition": "沪科技版",
+      "stage": "高中",
+      "subject": "物理",
+      "volume": "必修 第三册",
+      "updated": "2026-08-21"
+    },
+    "sh-hk-物理-s-xzxbx1": {
+      "id": "49504557-319c-4a33-a584-7482aafb6cd8",
+      "edition": "沪科技版",
+      "stage": "高中",
+      "subject": "物理",
+      "volume": "选择性必修 第一册",
+      "updated": "2026-03-02"
+    },
+    "sh-hk-物理-s-xzxbx2": {
+      "id": "640f2aea-c9c5-4a2d-9e90-a56a9690f3ef",
+      "edition": "沪科技版",
+      "stage": "高中",
+      "subject": "物理",
+      "volume": "选择性必修 第二册",
+      "updated": "2026-08-21"
+    },
+    "sh-hk-物理-s-xzxbx3": {
+      "id": "b2774427-227a-496b-805e-59b510c87ebe",
+      "edition": "沪科技版",
+      "stage": "高中",
+      "subject": "物理",
+      "volume": "选择性必修 第三册",
+      "updated": "2026-08-21"
+    },
+    "sh-hk-化学-s-bx1": {
+      "id": "1982834a-3522-49d2-91b4-367ba2d9e5d0",
+      "edition": "沪科技版",
+      "stage": "高中",
+      "subject": "化学",
+      "volume": "必修 第一册",
+      "updated": "2026-08-21"
+    },
+    "sh-hk-化学-s-bx2": {
+      "id": "e4b37691-459d-46c2-8807-dd36b3199348",
+      "edition": "沪科技版",
+      "stage": "高中",
+      "subject": "化学",
+      "volume": "必修 第二册",
+      "updated": "2026-08-18"
+    },
+    "sh-hk-化学-s-xzxbx1": {
+      "id": "31313b43-2159-469c-9ee8-142b29ca1b7d",
+      "edition": "沪科技版",
+      "stage": "高中",
+      "subject": "化学",
+      "volume": "选择性必修1 化学反应原理",
+      "updated": "2026-03-02"
+    },
+    "sh-hk-化学-s-xzxbx2": {
+      "id": "4e2be9b1-793c-4b35-acb6-ae97fd50a93e",
+      "edition": "沪科技版",
+      "stage": "高中",
+      "subject": "化学",
+      "volume": "选择性必修2 物质结构与性质",
+      "updated": "2026-08-18"
+    },
+    "sh-hk-化学-s-xzxbx3": {
+      "id": "a630b839-ed1d-40cb-99a0-aabfab26ab20",
+      "edition": "沪科技版",
+      "stage": "高中",
+      "subject": "化学",
+      "volume": "选择性必修3 有机化学基础",
+      "updated": "2026-08-21"
+    },
+    "sh-hk-生物-s-bx1": {
+      "id": "449c3aba-0d7e-4620-81b0-82fb1d893bd3",
+      "edition": "沪科技版",
+      "stage": "高中",
+      "subject": "生物学",
+      "volume": "必修1 分子与细胞",
+      "updated": "2026-08-21"
+    },
+    "sh-hk-生物-s-bx2": {
+      "id": "3a133cab-78f3-4359-83e8-72aaf9dba364",
+      "edition": "沪科技版",
+      "stage": "高中",
+      "subject": "生物学",
+      "volume": "必修2 遗传与进化",
+      "updated": "2026-03-02"
+    },
+    "sh-hk-生物-s-xzxbx1": {
+      "id": "adc5c83a-40bb-41b1-8c90-aaafa49d5234",
+      "edition": "沪科技版",
+      "stage": "高中",
+      "subject": "生物学",
+      "volume": "选择性必修1 稳态与调节",
+      "updated": "2026-08-18"
+    },
+    "sh-hk-生物-s-xzxbx2": {
+      "id": "17df4d83-2991-4963-a827-f531089b5ecc",
+      "edition": "沪科技版",
+      "stage": "高中",
+      "subject": "生物学",
+      "volume": "选择性必修2 生物与环境",
+      "updated": "2026-08-21"
+    },
+    "sh-hk-生物-s-xzxbx3": {
+      "id": "72db80ff-063e-4afc-a027-f2e0d9ecc26d",
+      "edition": "沪科技版",
+      "stage": "高中",
+      "subject": "生物学",
+      "volume": "选择性必修3 生物技术与工程",
+      "updated": "2026-08-21"
+    },
+    "sh-hj-数学-s-xzxbx2": {
+      "id": "561c947a-b8b7-7b91-11d5-98dbb04e2e82",
+      "edition": "沪教版",
+      "stage": "高中",
+      "subject": "数学",
+      "volume": "选择性必修 第二册",
+      "updated": "2026-08-18"
+    },
+    "sh-hk-化学-w-8": {
+      "id": "ee731f50-1aea-cfe4-cfa1-df95c7b4fab0",
+      "edition": "沪科技版",
+      "stage": "初中（五•四学制）",
+      "subject": "化学",
+      "volume": "全一册",
+      "updated": "2026-08-18"
+    },
+    "sh-hk-科学-w-1a": {
+      "id": "71e4ee9c-3407-2e1a-9e3c-7627e360f3f1",
+      "edition": "沪科技版",
+      "stage": "小学（五•四学制）",
+      "subject": "科学",
+      "volume": "上册",
+      "updated": "2026-01-22"
+    },
+    "sh-hk-科学-w-6a": {
+      "id": "5c14f294-9b5f-a843-d40a-779fe009ea5c",
+      "edition": "沪科技版",
+      "stage": "初中（五•四学制）",
+      "subject": "科学",
+      "volume": "上册",
+      "updated": "2026-01-22"
+    },
+    "sh-hj-生物-w-7a": {
+      "id": "31dc29ef-e02f-4cf7-0837-40b8ceab2304",
+      "edition": "沪教版",
+      "stage": "初中（五•四学制）",
+      "subject": "生物学",
+      "volume": "上册",
+      "updated": "2026-08-18"
+    },
+    "sh-hj-数学-w-1a": {
+      "id": "18deb512-b4c0-54cf-6fc1-6974f55fa02e",
+      "edition": "沪教版",
+      "stage": "小学（五•四学制）",
+      "subject": "数学",
+      "volume": "上册",
+      "updated": "2026-08-18"
+    },
+    "sh-hj-数学-w-7a": {
+      "id": "35542837-2e8b-58a9-ed6f-b678bf81135a",
+      "edition": "沪教版",
+      "stage": "初中（五•四学制）",
+      "subject": "数学",
+      "volume": "上册",
+      "updated": "2026-08-18"
+    },
+    "sh-hj-数学-w-6a": {
+      "id": "84695cf7-446d-1d28-3285-6b42d31003e6",
+      "edition": "沪教版",
+      "stage": "初中（五•四学制）",
+      "subject": "数学",
+      "volume": "上册",
+      "updated": "2026-08-18"
+    },
+    "sh-hk-物理-s-8a": {
+      "id": "b9f89ff3-d8b6-63a8-e592-6a92756cdacc",
+      "edition": "沪科技粤教版",
+      "stage": "初中",
+      "subject": "物理",
+      "volume": "上册",
+      "updated": "2026-08-18"
+    },
+    "sh-hk-物理-w-8a": {
+      "id": "7a46d123-5d71-1f68-24e7-e990b20f0b9b",
+      "edition": "沪科技版",
+      "stage": "初中（五•四学制）",
+      "subject": "物理",
+      "volume": "上册",
+      "updated": "2026-08-18"
+    },
+    "sh-hk-科学-w-1b": {
+      "id": "e506264f-3eca-2eaf-1fce-0f7a51c34b98",
+      "edition": "沪科技版",
+      "stage": "小学（五•四学制）",
+      "subject": "科学",
+      "volume": "下册",
+      "updated": "2026-03-02"
+    },
+    "sh-hk-科学-w-6b": {
+      "id": "f2ec04b9-1617-2a43-8cd6-8fe79f8b69fe",
+      "edition": "沪科技版",
+      "stage": "初中（五•四学制）",
+      "subject": "科学",
+      "volume": "下册",
+      "updated": "2026-03-02"
+    },
+    "sh-hj-生物-w-7b": {
+      "id": "dffe0037-89b6-68a3-f55e-42cf82bc3dea",
+      "edition": "沪教版",
+      "stage": "初中（五•四学制）",
+      "subject": "生物学",
+      "volume": "下册",
+      "updated": "2026-03-02"
+    },
+    "sh-hj-数学-w-1b": {
+      "id": "12118d5e-0af8-b9c9-9f3b-d2d901f8c5a2",
+      "edition": "沪教版",
+      "stage": "小学（五•四学制）",
+      "subject": "数学",
+      "volume": "下册",
+      "updated": "2026-03-02"
+    },
+    "sh-hj-数学-w-6b": {
+      "id": "3e205dcb-0b51-85c2-8b66-4b623ccc3988",
+      "edition": "沪教版",
+      "stage": "初中（五•四学制）",
+      "subject": "数学",
+      "volume": "下册",
+      "updated": "2026-03-03"
+    },
+    "sh-hj-数学-w-7b": {
+      "id": "bd9bb1d9-3f3d-3b64-57b6-de27fe319865",
+      "edition": "沪教版",
+      "stage": "初中（五•四学制）",
+      "subject": "数学",
+      "volume": "下册",
+      "updated": "2026-03-03"
+    },
+    "sh-hk-物理-w-8b": {
+      "id": "5537cb12-34f9-0656-72ac-890d7ea5280a",
+      "edition": "沪科技版",
+      "stage": "初中（五•四学制）",
+      "subject": "物理",
+      "volume": "下册",
+      "updated": "2026-03-02"
+    },
+    "sh-hk-科学-w-2a": {
+      "id": "6c38921a-f7fa-978b-760d-3ebd5a830c1d",
+      "edition": "沪科技版",
+      "stage": "小学（五•四学制）",
+      "subject": "科学",
+      "volume": "上册",
+      "updated": "2026-08-18"
+    },
+    "sh-hj-数学-w-2a": {
+      "id": "ba55763b-2dc0-b05b-fb65-898bcfe44590",
+      "edition": "沪教版",
+      "stage": "小学（五•四学制）",
+      "subject": "数学",
+      "volume": "上册",
+      "updated": "2026-08-18"
+    },
+    "sh-hj-生物-w-8a": {
+      "id": "4a112e52-8305-9bac-341a-6fc0c1dc8784",
+      "edition": "沪教版",
+      "stage": "初中（五•四学制）",
+      "subject": "生物学",
+      "volume": "上册",
+      "updated": "2026-08-18"
+    },
+    "sh-hj-数学-w-8a": {
+      "id": "dfeb4d8c-b711-0605-a182-3911b978ed59",
+      "edition": "沪教版",
+      "stage": "初中（五•四学制）",
+      "subject": "数学",
+      "volume": "上册",
+      "updated": "2026-08-18"
+    },
+    "sh-hk-物理-w-9a": {
+      "id": "8dedea4f-93b1-529b-bcb8-f3ce4be71279",
+      "edition": "沪科技版",
+      "stage": "初中（五•四学制）",
+      "subject": "物理",
+      "volume": "上册",
+      "updated": "2026-08-18"
+    },
+    "sh-hk-化学-w-9": {
+      "id": "e631b16a-511c-141e-d712-dbb39be61c2c",
+      "edition": "沪科技版",
+      "stage": "初中（五•四学制）",
+      "subject": "化学",
+      "volume": "全一册",
+      "updated": "2026-08-18"
+    },
+    "sh-hj-生物-w-8b": {
+      "id": "27333a96-6aa9-a8e4-a83a-898590909941",
+      "edition": "沪教版",
+      "stage": "初中（五•四学制）",
+      "subject": "生物学",
+      "volume": "下册",
+      "updated": "2026-02-26"
+    },
+    "sh-hk-物理-w-9b": {
+      "id": "91c824ab-4983-62fd-c264-3b2fe8a5881f",
+      "edition": "沪科技版",
+      "stage": "初中（五•四学制）",
+      "subject": "物理",
+      "volume": "下册",
+      "updated": "2026-10-19"
+    },
+    "sh-hk-科学-w-2b": {
+      "id": "1070ec67-a1b0-2851-e686-1cd7a4a6fd76",
+      "edition": "沪科技版",
+      "stage": "小学（五•四学制）",
+      "subject": "科学",
+      "volume": "下册",
+      "updated": "2026-02-26"
+    },
+    "sh-hj-数学-w-2b": {
+      "id": "dd9095f9-d3db-9a03-a80b-4fbb97ef68b8",
+      "edition": "沪教版",
+      "stage": "小学（五•四学制）",
+      "subject": "数学",
+      "volume": "下册",
+      "updated": "2026-02-26"
+    },
+    "sh-hj-数学-w-9a": {
+      "id": "1c20827e-c705-d730-8b0c-ce7402aeb905",
+      "edition": "沪教版",
+      "stage": "初中（五•四学制）",
+      "subject": "数学",
+      "volume": "上册",
+      "updated": "2026-08-14"
+    },
+    "sh-hk-科学-w-3a": {
+      "id": "92360949-523b-991b-fd1a-e4261d8a9b32",
+      "edition": "沪科技版",
+      "stage": "小学（五•四学制）",
+      "subject": "科学",
+      "volume": "上册",
+      "updated": "2026-09-09"
+    },
+    "sh-hk-科学-w-4a": {
+      "id": "4fe1b58b-39b7-31f8-ce8a-1bab871f3a1f",
+      "edition": "沪科技版",
+      "stage": "小学（五•四学制）",
+      "subject": "科学",
+      "volume": "上册",
+      "updated": "2026-09-09"
+    },
+    "sh-hk-科学-w-5a": {
+      "id": "48634ae3-10cd-b59d-ca1e-7affae2cf192",
+      "edition": "沪科技版",
+      "stage": "小学（五•四学制）",
+      "subject": "科学",
+      "volume": "上册",
+      "updated": "2026-09-09"
+    },
+    "sh-hj-数学-w-3a": {
+      "id": "c5a37cee-b62d-396e-526c-c101aa443029",
+      "edition": "沪教版",
+      "stage": "小学（五•四学制）",
+      "subject": "数学",
+      "volume": "上册",
+      "updated": "2026-08-14"
+    },
+    "sh-hj-数学-w-4a": {
+      "id": "2c153557-85de-492e-37b1-e2298d37cd1e",
+      "edition": "沪教版",
+      "stage": "小学（五•四学制）",
+      "subject": "数学",
+      "volume": "上册",
+      "updated": "2026-08-14"
+    },
+    "sh-hj-数学-w-5a": {
+      "id": "b0da7742-d5ca-f0b3-bff0-f056eaab024c",
+      "edition": "沪教版",
+      "stage": "小学（五•四学制）",
+      "subject": "数学",
+      "volume": "上册",
+      "updated": "2026-08-14"
+    }
+  },
+  "references": {
+    "sh-hj-数学-w-1a": [
+      {
+        "term": "fall",
+        "page": 3,
+        "grade": "一年级",
+        "code": "SD-XJ-2024002"
+      }
+    ],
+    "sh-hj-数学-w-2a": [
+      {
+        "term": "fall",
+        "page": 3,
+        "grade": "二年级",
+        "code": "SD-XJ-2025001"
+      }
+    ],
+    "sh-hj-数学-w-3a": [
+      {
+        "term": "fall",
+        "page": 3,
+        "grade": "三年级",
+        "code": "SD-XJ-2026004"
+      }
+    ],
+    "sh-hj-数学-w-4a": [
+      {
+        "term": "fall",
+        "page": 3,
+        "grade": "四年级",
+        "code": "待审"
+      }
+    ],
+    "sh-hj-数学-w-5a": [
+      {
+        "term": "fall",
+        "page": 3,
+        "grade": "五年级",
+        "code": "待审"
+      }
+    ],
+    "sh-hk-科学-w-1a": [
+      {
+        "term": "fall",
+        "page": 3,
+        "grade": "一年级",
+        "code": "SD-XJ-2024005"
+      }
+    ],
+    "sh-hk-科学-w-2a": [
+      {
+        "term": "fall",
+        "page": 3,
+        "grade": "二年级",
+        "code": "SD-XJ-2025008"
+      }
+    ],
+    "sh-hk-科学-w-3a": [
+      {
+        "term": "fall",
+        "page": 3,
+        "grade": "三年级",
+        "code": "待审"
+      }
+    ],
+    "sh-hk-科学-w-4a": [
+      {
+        "term": "fall",
+        "page": 4,
+        "grade": "四年级",
+        "code": "待审"
+      }
+    ],
+    "sh-hk-科学-w-5a": [
+      {
+        "term": "fall",
+        "page": 4,
+        "grade": "五年级",
+        "code": "待审"
+      }
+    ],
+    "sh-hj-数学-w-6a": [
+      {
+        "term": "fall",
+        "page": 7,
+        "grade": "六年级",
+        "code": "SD-CJ-2024004"
+      }
+    ],
+    "sh-hj-数学-w-7a": [
+      {
+        "term": "fall",
+        "page": 7,
+        "grade": "七年级",
+        "code": "SD-CJ-2024005"
+      }
+    ],
+    "sh-hj-数学-w-8a": [
+      {
+        "term": "fall",
+        "page": 7,
+        "grade": "八年级",
+        "code": "SD-CJ-2025001"
+      }
+    ],
+    "sh-hj-数学-w-9a": [
+      {
+        "term": "fall",
+        "page": 7,
+        "grade": "九年级",
+        "code": "待审"
+      }
+    ],
+    "sh-hk-科学-w-6a": [
+      {
+        "term": "fall",
+        "page": 8,
+        "grade": "六年级",
+        "code": "SD-CJ-2024017"
+      }
+    ],
+    "sh-hk-物理-w-8a": [
+      {
+        "term": "fall",
+        "page": 8,
+        "grade": "八年级",
+        "code": "SD-CJ-2024010"
+      }
+    ],
+    "sh-hk-物理-w-9a": [
+      {
+        "term": "fall",
+        "page": 8,
+        "grade": "九年级",
+        "code": "SD-CJ-2025002"
+      }
+    ],
+    "sh-hk-化学-w-8": [
+      {
+        "term": "fall",
+        "page": 8,
+        "grade": "八年级",
+        "code": "SD-CJ-2024016"
+      },
+      {
+        "term": "spring",
+        "page": 9,
+        "grade": "八年级",
+        "code": "SD-CJ-2024031"
+      }
+    ],
+    "sh-hk-化学-w-9": [
+      {
+        "term": "fall",
+        "page": 8,
+        "grade": "九年级",
+        "code": "SD-CJ-2025006"
+      },
+      {
+        "term": "spring",
+        "page": 9,
+        "grade": "九年级",
+        "code": "待审"
+      }
+    ],
+    "sh-hj-生物-w-7a": [
+      {
+        "term": "fall",
+        "page": 8,
+        "grade": "七年级",
+        "code": "SD-CJ-2024015"
+      }
+    ],
+    "sh-hj-生物-w-8a": [
+      {
+        "term": "fall",
+        "page": 8,
+        "grade": "八年级",
+        "code": "SD-CJ-2025009"
+      }
+    ],
+    "sh-hj-数学-w-1b": [
+      {
+        "term": "spring",
+        "page": 4,
+        "grade": "一年级",
+        "code": "SD-XJ-2024008"
+      }
+    ],
+    "sh-hj-数学-w-2b": [
+      {
+        "term": "spring",
+        "page": 4,
+        "grade": "二年级",
+        "code": "待审"
+      }
+    ],
+    "sh-hk-科学-w-1b": [
+      {
+        "term": "spring",
+        "page": 4,
+        "grade": "一年级",
+        "code": "SD-XJ-2024010"
+      }
+    ],
+    "sh-hk-科学-w-2b": [
+      {
+        "term": "spring",
+        "page": 4,
+        "grade": "二年级",
+        "code": "待审"
+      }
+    ],
+    "sh-hj-数学-w-6b": [
+      {
+        "term": "spring",
+        "page": 8,
+        "grade": "六年级",
+        "code": "SD-CJ-2024024"
+      }
+    ],
+    "sh-hj-数学-w-7b": [
+      {
+        "term": "spring",
+        "page": 8,
+        "grade": "七年级",
+        "code": "SD-CJ-2024025"
+      }
+    ],
+    "sh-hk-科学-w-6b": [
+      {
+        "term": "spring",
+        "page": 9,
+        "grade": "六年级",
+        "code": "SD-CJ-2024029"
+      }
+    ],
+    "sh-hk-物理-w-8b": [
+      {
+        "term": "spring",
+        "page": 9,
+        "grade": "八年级",
+        "code": "SD-CJ-2024028"
+      }
+    ],
+    "sh-hk-物理-w-9b": [
+      {
+        "term": "spring",
+        "page": 9,
+        "grade": "九年级",
+        "code": "待审"
+      }
+    ],
+    "sh-hj-生物-w-7b": [
+      {
+        "term": "spring",
+        "page": 9,
+        "grade": "七年级",
+        "code": "SD-CJ-2024030"
+      }
+    ],
+    "sh-hj-生物-w-8b": [
+      {
+        "term": "spring",
+        "page": 9,
+        "grade": "八年级",
+        "code": "待审"
+      }
+    ],
+    "sh-hj-数学-s-bx1": [
+      {
+        "term": "fall",
+        "page": 12,
+        "grade": "高一",
+        "code": "Ⅱ-GJ-2020005"
+      }
+    ],
+    "sh-hj-数学-s-bx3": [
+      {
+        "term": "fall",
+        "page": 12,
+        "grade": "高二",
+        "code": "Ⅱ-GJ-2021040"
+      }
+    ],
+    "sh-hj-数学-s-bx4": [
+      {
+        "term": "fall",
+        "page": 12,
+        "grade": "高二",
+        "code": "Ⅱ-GJ-2020017"
+      },
+      {
+        "term": "spring",
+        "page": 11,
+        "grade": "高一",
+        "code": "Ⅱ-GJ-2020017"
+      }
+    ],
+    "sh-hj-数学-s-xzxbx2": [
+      {
+        "term": "fall",
+        "page": 12,
+        "grade": "高三",
+        "code": "Ⅱ-GJ-2022017"
+      }
+    ],
+    "sh-hj-数学-s-xzxbx3": [
+      {
+        "term": "fall",
+        "page": 12,
+        "grade": "高三",
+        "code": "Ⅱ-GJ-2022001"
+      },
+      {
+        "term": "spring",
+        "page": 11,
+        "grade": "高二",
+        "code": "Ⅱ-GJ-2022001"
+      }
+    ],
+    "sh-hk-物理-s-bx1": [
+      {
+        "term": "fall",
+        "page": 13,
+        "grade": "高一",
+        "code": "Ⅱ-GJ-2021003"
+      }
+    ],
+    "sh-hk-物理-s-bx3": [
+      {
+        "term": "fall",
+        "page": 13,
+        "grade": "高二",
+        "code": "Ⅱ-GJ-2021041"
+      }
+    ],
+    "sh-hk-物理-s-xzxbx2": [
+      {
+        "term": "fall",
+        "page": 13,
+        "grade": "高三",
+        "code": "Ⅱ-GJ-2023006"
+      }
+    ],
+    "sh-hk-物理-s-xzxbx3": [
+      {
+        "term": "fall",
+        "page": 13,
+        "grade": "高三",
+        "code": "Ⅱ-GJ-2023005"
+      }
+    ],
+    "sh-hk-化学-s-bx1": [
+      {
+        "term": "fall",
+        "page": 14,
+        "grade": "高一",
+        "code": "Ⅱ-GJ-2021024"
+      }
+    ],
+    "sh-hk-化学-s-bx2": [
+      {
+        "term": "fall",
+        "page": 14,
+        "grade": "高二",
+        "code": "Ⅱ-GJ-2021043"
+      },
+      {
+        "term": "spring",
+        "page": 12,
+        "grade": "高一",
+        "code": "Ⅱ-GJ-2021043"
+      }
+    ],
+    "sh-hk-化学-s-xzxbx2": [
+      {
+        "term": "fall",
+        "page": 14,
+        "grade": "高三",
+        "code": "Ⅱ-GJ-2023003"
+      },
+      {
+        "term": "spring",
+        "page": 12,
+        "grade": "高二",
+        "code": "Ⅱ-GJ-2023003"
+      }
+    ],
+    "sh-hk-化学-s-xzxbx3": [
+      {
+        "term": "fall",
+        "page": 14,
+        "grade": "高三",
+        "code": "Ⅱ-GJ-2023009"
+      }
+    ],
+    "sh-hk-生物-s-bx1": [
+      {
+        "term": "fall",
+        "page": 14,
+        "grade": "高一",
+        "code": "Ⅱ-GJ-2021022"
+      }
+    ],
+    "sh-hk-生物-s-xzxbx1": [
+      {
+        "term": "fall",
+        "page": 14,
+        "grade": "高中",
+        "code": "Ⅱ-GJ-2022018"
+      },
+      {
+        "term": "spring",
+        "page": 12,
+        "grade": "高中",
+        "code": "Ⅱ-GJ-2022018"
+      }
+    ],
+    "sh-hk-生物-s-xzxbx2": [
+      {
+        "term": "fall",
+        "page": 14,
+        "grade": "高中",
+        "code": "Ⅱ-GJ-2022026"
+      },
+      {
+        "term": "spring",
+        "page": 12,
+        "grade": "高中",
+        "code": "Ⅱ-GJ-2022026"
+      }
+    ],
+    "sh-hk-生物-s-xzxbx3": [
+      {
+        "term": "fall",
+        "page": 14,
+        "grade": "高中",
+        "code": "Ⅱ-GJ-2023001"
+      },
+      {
+        "term": "spring",
+        "page": 12,
+        "grade": "高中",
+        "code": "Ⅱ-GJ-2023001"
+      }
+    ],
+    "sh-hj-数学-s-bx2": [
+      {
+        "term": "spring",
+        "page": 11,
+        "grade": "高一",
+        "code": "Ⅱ-GJ-2020016"
+      }
+    ],
+    "sh-hj-数学-s-xzxbx1": [
+      {
+        "term": "spring",
+        "page": 11,
+        "grade": "高二",
+        "code": "Ⅱ-GJ-2022002"
+      }
+    ],
+    "sh-hk-物理-s-bx2": [
+      {
+        "term": "spring",
+        "page": 12,
+        "grade": "高一",
+        "code": "Ⅱ-GJ-2021042"
+      }
+    ],
+    "sh-hk-物理-s-xzxbx1": [
+      {
+        "term": "spring",
+        "page": 12,
+        "grade": "高二",
+        "code": "Ⅱ-GJ-2022028"
+      }
+    ],
+    "sh-hk-化学-s-xzxbx1": [
+      {
+        "term": "spring",
+        "page": 12,
+        "grade": "高二",
+        "code": "Ⅱ-GJ-2023002"
+      }
+    ],
+    "sh-hk-生物-s-bx2": [
+      {
+        "term": "spring",
+        "page": 12,
+        "grade": "高一",
+        "code": "Ⅱ-GJ-2021048"
+      }
+    ]
+  }
+}

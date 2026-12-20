@@ -284,7 +284,7 @@ def main() -> int:
     if not CATALOG.exists():
         print(f"✗ 缺 {CATALOG} —— 先跑 python3 src/build_datasets_catalog.py")
         return 1
-    doc = build()
+    doc = "\n".join(line.rstrip() for line in build().split("\n"))
     OUT.write_text(doc, encoding="utf-8")
     print(f"数据一览页 → {OUT.relative_to(BASE)}  ({OUT.stat().st_size//1024} KB)")
     return 0

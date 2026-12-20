@@ -561,115 +561,6 @@
    "critical_note": ""
   },
   {
-   "file": "data/shanghai-graph.json",
-   "name": "shanghai-graph.json",
-   "what": "上海版**图谱**（节点 / 单元链 / 先修边）",
-   "use_for": "上海教材的版本（沪教版/沪科版），跟主站同一套前置关系",
-   "how_to_use": "nodes / edges / units 三段",
-   "records": 5552,
-   "unit": "条（顶层对象，主数据在 `edges`）",
-   "bytes": 8559000,
-   "format": "json",
-   "fields": [
-    "_source",
-    "_note",
-    "_gradeRule",
-    "nodes",
-    "units",
-    "edges",
-    "isa"
-   ],
-   "sample": {
-    "nodes": {
-     "id": "math_8b_rjb_cpt3",
-     "name": "(√a)^2 = a",
-     "subject": "math",
-     "bookSubject": "数学",
-     "kind": "sh",
-     "def": "对于所有 a ≥ 0，有 (√a)^2 = a。",
-     "rjbBook": "八下",
-     "grade": 7,
-     "stage": 1,
-     "mainBook": "sh-hk-数学-s-7b",
-     "books": {
-      "sh-hk-数学-s-7b": {
-       "bookId": "sh-hk-数学-s-7b",
-       "title": "（根据2022年版课程标准修订）义务教育教科书·数学七年级下册",
-       "edition": "沪科版",
-       "system": "s",
-       "graphBook": "7b",
-       "volName": "七下",
-       "grade": 7,
-       "stage": 1,
-       "evidence": [
-        "集中"
-       ],
-       "pages": [
-        64,
-        65,
-        70
-       ],
-       "sections": [
-        {
-         "chapter": "第8章",
-         "chapterName": "整式乘法与因式分解",
-         "section": "8.1",
-         "sectionName": "幂的运算",
-         "page": 51
-        },
-        {
-         "chapter": "第8章",
-         "chapterName": "整式乘法与因式分解",
-         "section": "8.2",
-         "sectionName": "整式乘法",
-         "page": 65
-        },
-        {
-         "chapter": "第8章",
-         "chapterName": "整式乘法与因式分解",
-         "section": "8.3",
-         "sectionName": "完全平方公式与平方差公式",
-         "page": 74
-        }
-       ]
-      }
-     },
-     "bookTitles": [
-      "（根据2022年版课程标准修订）义务教育教科书·数学七年级下册"
-     ],
-     "editions": [
-      "沪科版"
-     ],
-     "sections": [
-      {
-       "chapter": "第8章",
-       "chapterName": "整式乘法与因式分解",
-       "section": "8.1",
-       "sectionName": "幂的运算",
-       "page": 51
-      },
-      {
-       "chapter": "第8章",
-       "chapterName": "整式乘法与因式分解",
-       "section": "8.2",
-       "sectionName": "整式乘法",
-       "page": 65
-      },
-      {
-       "chapter": "第8章",
-       "chapterName": "整式乘法与因式分解",
-       "section": "8.3",
-       "sectionName": "完全平方公式与平方差公式",
-       "page": 74
-      }
-     ]
-    }
-   },
-   "in_git": true,
-   "kind": "data",
-   "critical_note": ""
-  },
-  {
    "file": "data/page-index.json",
    "name": "page-index.json",
    "what": "**概念 → 教材页**反查表",
@@ -686,6 +577,47 @@
    "sample": {
     "_pages": "<dict>",
     "_byConcept": "<dict>"
+   },
+   "in_git": true,
+   "kind": "data",
+   "critical_note": ""
+  },
+  {
+   "file": "data/shanghai-graph.json",
+   "name": "shanghai-graph.json",
+   "what": "上海版**图谱**（节点 / 单元链 / 先修边）",
+   "use_for": "上海教材的版本（沪教版/沪科版），跟主站同一套前置关系",
+   "how_to_use": "nodes / edges / units 三段",
+   "records": 4437,
+   "unit": "条（顶层对象，主数据在 `edges`）",
+   "bytes": 6160961,
+   "format": "json",
+   "fields": [
+    "_source",
+    "_note",
+    "_gradeRule",
+    "nodes",
+    "units",
+    "edges",
+    "isa"
+   ],
+   "sample": {
+    "nodes": {
+     "id": "dv_05",
+     "name": "20以内的减法",
+     "subject": "math",
+     "bookSubject": "",
+     "kind": "pre",
+     "def": "",
+     "rjbBook": "—",
+     "grade": 0,
+     "stage": 0,
+     "mainBook": "",
+     "books": {},
+     "bookTitles": [],
+     "editions": [],
+     "sections": []
+    }
    },
    "in_git": true,
    "kind": "data",
@@ -909,16 +841,17 @@
    "file": "data/learn-questions.jsonl",
    "name": "learn-questions.jsonl",
    "what": "**可自动判分的练习题**（从教材原话 / 图谱定义反推）",
-   "use_for": "学习页「练一练」的题库。每道题都逐字来自教材，可以自己回教材对",
-   "how_to_use": "按 concept 字段取概念名；type=choice 时 options + answer 是可判分的选项",
-   "records": 397,
+   "use_for": "学习页「练一练」的题库。题源区分图谱定义和教材原句",
+   "how_to_use": "按 edition 和 nodeId 绑定，同名概念不可混用；type=choice 时 options + answer 是可判分的选项",
+   "records": 415,
    "unit": "行（jsonl，一行一条）",
-   "bytes": 281113,
+   "bytes": 308834,
    "format": "jsonl（每行一条）",
    "fields": [
     "id",
     "type",
     "edition",
+    "nodeId",
     "concept",
     "grade",
     "book",
@@ -932,17 +865,18 @@
     "id": "sh_a_0",
     "type": "choice",
     "edition": "sh",
-    "concept": "万有引力",
-    "grade": 11,
-    "book": "沪科版·必修二",
-    "stem": "下面哪一句是教材给「万有引力」下的定义？（＿＿ 是教材里被挖掉的部分）",
+    "nodeId": "biology_7a_rjb_cpt17",
+    "concept": "生态因素",
+    "grade": 7,
+    "book": "沪教版·七下",
+    "stem": "哪一句解释了「生态因素」？（＿＿ 表示被隐去的概念）",
     "options": [
-     "宇宙间所有物体之间都存在互相吸引的力，称为＿＿。",
-     "性别比例(genderratio)则是指＿＿中雌雄个体数量的比例。",
-     "由两种元素组成的化合物中，其中一种元素是氧元素的化合物叫做＿＿。"
+     "自口腔开始,经咽、食道、胃、小肠、大肠,最后到达肛门,食物经过的这个管道称为＿＿道。",
+     "带有附属结构的一类感受器，通常称为＿＿，如眼和耳等。",
+     "环境中影响生物的生活和分布的因素叫做＿＿。"
     ],
-    "answer": "A",
-    "explanation": "图谱定义：「宇宙间所有物体之间都存在互相吸引的力，称为万有引力。」",
+    "answer": "C",
+    "explanation": "图谱定义：「环境中影响生物的生活和分布的因素叫做生态因素。」",
     "from": "图谱定义"
    },
    "in_git": true,
@@ -1065,11 +999,11 @@
   {
    "file": "data/shanghai-toc.json",
    "name": "shanghai-toc.json",
-   "what": "上海教材的**目录**（26 本 / 521 节）",
+   "what": "上海教材的**目录**（原始 67 本 / 1,350 节）",
    "use_for": "教材自己的章节顺序，用来核对图谱的章序对不对",
    "how_to_use": "按 book 取",
-   "records": 2,
-   "unit": "条（顶层对象：键 → 对象）",
+   "records": 67,
+   "unit": "册",
    "bytes": 196736,
    "format": "json",
    "fields": [
@@ -1545,6 +1479,33 @@
    "critical_note": ""
   },
   {
+   "file": "data/shanghai-2026.json",
+   "name": "shanghai-2026.json",
+   "what": "上海教材平台记录和市级配套教参",
+   "use_for": "核对学制、版本、准用号和待审状态",
+   "how_to_use": "按 bookId 关联 platform 与 references，学期按自然年",
+   "records": 55,
+   "unit": "册匹配教参",
+   "bytes": 26556,
+   "format": "json",
+   "fields": [
+    "fall",
+    "spring",
+    "notice",
+    "catalog",
+    "platform"
+   ],
+   "sample": {
+    "asOf": "2026-12-20",
+    "sources": "<dict>",
+    "platform": "<dict>",
+    "references": "<dict>"
+   },
+   "in_git": true,
+   "kind": "data",
+   "critical_note": ""
+  },
+  {
    "file": "data/alt-editions-manifest.json",
    "name": "alt-editions-manifest.json",
    "what": "其他版本教材的**清单**",
@@ -1593,6 +1554,29 @@
     "generated": "2026-10-20 19:49",
     "books": "<dict>",
     "_generation": "<dict>"
+   },
+   "in_git": true,
+   "kind": "data",
+   "critical_note": ""
+  },
+  {
+   "file": "data/baoshan-2026.json",
+   "name": "baoshan-2026.json",
+   "what": "宝山区两学期教材选用公示",
+   "use_for": "区分正常用书和补订，核查2026学年选用",
+   "how_to_use": "按学期取 rows，table 和 row 从 1 开始，含表头",
+   "records": 82,
+   "unit": "条选用记录",
+   "bytes": 14353,
+   "format": "json",
+   "fields": [
+    "url",
+    "sha256",
+    "rows"
+   ],
+   "sample": {
+    "2026秋": "<dict>",
+    "2027春": "<dict>"
    },
    "in_git": true,
    "kind": "data",

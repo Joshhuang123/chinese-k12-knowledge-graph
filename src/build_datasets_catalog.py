@@ -53,6 +53,8 @@ OUT = DATA / "DATASETS.json"
 # 这一栏是**唯一手写**的部分 —— 机器算不出来「这个文件能回答什么问题」。
 # 其余（条数 / 体积 / 字段 / 样本）全部现算。
 DESC = {
+    "shanghai-2026.json": ("上海教材平台记录和市级配套教参", "核对学制、版本、准用号和待审状态", "按 bookId 关联 platform 与 references，学期按自然年"),
+    "baoshan-2026.json": ("宝山区两学期教材选用公示", "区分正常用书和补订，核查2026学年选用", "按学期取 rows，table 和 row 从 1 开始，含表头"),
     "lessons.jsonl": (
         "教材正文，**一页一条**（人教版）",
         "agent 想读「第 22 章第 2 节这一课到底讲了什么」，读一条就行",
@@ -70,8 +72,8 @@ DESC = {
     ),
     "learn-questions.jsonl": (
         "**可自动判分的练习题**（从教材原话 / 图谱定义反推）",
-        "学习页「练一练」的题库。每道题都逐字来自教材，可以自己回教材对",
-        "按 concept 字段取概念名；type=choice 时 options + answer 是可判分的选项",
+        "学习页「练一练」的题库。题源区分图谱定义和教材原句",
+        "按 edition 和 nodeId 绑定，同名概念不可混用；type=choice 时 options + answer 是可判分的选项",
     ),
     "learn-videos.json": (
         "**讲解视频索引**（按知识点挂载外部视频）",
@@ -182,7 +184,7 @@ DESC = {
         "nodes / edges / units 三段",
     ),
     "shanghai-toc.json": (
-        "上海教材的**目录**（26 本 / 521 节）",
+        "上海教材的**目录**（原始 67 本 / 1,350 节）",
         "教材自己的章节顺序，用来核对图谱的章序对不对",
         "按 book 取",
     ),
@@ -302,6 +304,12 @@ def count_records(path: pathlib.Path):
                         n += 1
             return n, "行（jsonl，一行一条）"
         d = json.load(path.open(encoding="utf-8"))
+        if path.name == "shanghai-toc.json":
+            return len(d["books"]), "册"
+        if path.name == "baoshan-2026.json":
+            return sum(len(t["rows"]) for t in d.values()), "条选用记录"
+        if path.name == "shanghai-2026.json":
+            return len(d["references"]), "册匹配教参"
         if isinstance(d, list):
             return len(d), "条（顶层数组）"
         if isinstance(d, dict):

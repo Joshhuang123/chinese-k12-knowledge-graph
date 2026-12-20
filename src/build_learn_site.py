@@ -34,6 +34,7 @@ import sys
 
 BASE = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE / "src"))
+from shanghai_scope import locate, CAT
 from quote_quality import quote_ok  # noqa: E402
 
 from latex_plain import to_plain        # noqa: E402  公式转纯文本（不引 KaTeX）
@@ -195,6 +196,10 @@ DROPPED_QUOTES = {}
 
 
 def main() -> int:
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--only", choices=["sh","rjb","kx"])
+    only = parser.parse_args().only
     # ── 学习卡 ──
     cards = {}
     for r in read_jsonl(CARDS):
@@ -209,7 +214,7 @@ def main() -> int:
     # 真正讲它在第 27 页）。目录页当「教材原页」等于什么都没说。
     pdf_text = {}
     PDFC = BASE / "data" / "pdf-cache"
-    if PDFC.exists():
+    if PDFC.exists() and only in (None, "rjb"):
         import fitz
         # ⚠️ **学科缩写两边不一样** ——
         #   PDF 文件名   rjb-bio-7a.pdf   → 'bio'
@@ -309,6 +314,8 @@ def main() -> int:
     versions.append(("kx", "人教版《小学科学》", d3["nodes"], d3["edges"], "kx", None))
 
     for tag, label, nodes, edges, vtag, shg in versions:
+        if only and only != tag:
+            continue
         # 边：[后继, 前置]
         pre_of = collections.defaultdict(list)
         suc_of = collections.defaultdict(list)
@@ -337,7 +344,7 @@ def main() -> int:
         for n in nodes:
             i, name, _en, subj, dz, nid = n[0], n[1], n[2], n[3], n[4], n[5]
             grade, cen, core, desc, evn = n[6], n[8], n[9], n[10], n[11]
-            card = cards.get(nid)
+            card = cards.get(nid) if tag == "rjb" else None
             vis = vision.get(vtag, {}).get(nid)
 
             rec = {
@@ -353,8 +360,19 @@ def main() -> int:
                 "core": core,
                 "src": evn,
             }
-            # 定义
-            d0 = desc or ""
+            if shg:
+                sn = shg_by_id[nid]
+                mb = sn['mainBook']
+                current = (vis or {}).get('books',{}).get(mb,{})
+                if mb:
+                    rec['subject'] = mb.split('-')[2]
+                    rec['versionLabel'] = CAT['platform'][mb]['edition']
+                rec['pr'] = [to_plain(e['stem']) for e in current.get('exercises',[])
+                             if e.get('stem') and 6 <= len(e['stem']) <= 180][:5]
+                if not rec['pr']:
+                    del rec['pr']
+            # 教材位置不能当成图谱定义
+            d0 = (sn.get('def') or sn.get('desc') or '') if shg else (desc or "")
             if d0.startswith("图谱定义："):
                 d0 = d0[len("图谱定义："):]
             d0 = d0.split("　｜　")[0].strip()
@@ -364,7 +382,7 @@ def main() -> int:
             # 公式 / 图
             forms, figs = [], []
             if vis:
-                for f in (vis.get("formulas") or []):
+                for f in ((current if shg else vis).get("formulas") or []):
                     t = f if isinstance(f, str) else (f.get("latex") or f.get("text") or "")
                     # **公式转纯文本** —— 不引 KaTeX（外链字体 + payload 暴涨，
                     # 历史上算过：内联 SVG 要 24~60 MB）。
@@ -373,7 +391,7 @@ def main() -> int:
                         t = to_plain(t)
                     if t and len(t) < 120:
                         forms.append(t)
-                for g in (vis.get("figureDescriptions") or []):
+                for g in ((current.get("figures") if shg else vis.get("figureDescriptions")) or []):
                     cap = g.get("caption") or ""
                     tx = g.get("text") or g.get("description") or ""
                     # 图注里也有 LaTeX（「横轴为时间 $t/\text{时}$」）—— 一样要转
@@ -444,8 +462,14 @@ def main() -> int:
                     if not ok:
                         n_quotes_dropped += 1
                         continue
+                    page = (q.get("pages") or [None])[0]
+                    if shg:
+                        bk = mb
+                        page = locate(tx, mb, q.get("pages", []))
+                        if page is None or len(tx)>220:
+                            continue
                     reads.append({"t": tx[:220], "b": bk, "k": kind,
-                                  "p": (q.get("pages") or [None])[0],
+                                  "p": page,
                                   "def": kind == "definition"})
                     if len(reads) >= 3:
                         break
@@ -466,7 +490,7 @@ def main() -> int:
                     # 原来把 9 本书的页混在一起取最小的几个，
                     # 结果给的是**目录页**（谁都能在目录里看到概念名）。
                     mb = sn["mainBook"]
-                    scan = sorted(set(((vis or {}).get("books") or {}).get(mb, {}).get("pages") or []))
+                    scan = sorted(set(b.get("pages") or []))
                     # 再挑「正文里真的出现这个概念」的那一页
                     nm = name or ""
                     pgs = ocr.get(mb, {})
@@ -543,6 +567,12 @@ def main() -> int:
                        "unit": w.get("chapter") or w.get("unit")}
             if loc:
                 rec["loc"] = loc
+            if shg:
+                script_file = BASE / "data" / "lesson-scripts" / ("sh_"+nid+".json")
+                if script_file.exists():
+                    script = json.loads(script_file.read_text(encoding="utf-8"))
+                    image = (script.get("page") or {}).get("image","")
+                    rec["mediaVerified"] = bool(mb and CAT["platform"][mb]["id"] in image)
 
             # 先修 / 后继
             pr = []

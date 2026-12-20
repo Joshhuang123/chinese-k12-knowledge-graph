@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上海选教材 · 数理化生与科学</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f2;color:#183a3e;font:16px/1.65 system-ui,"PingFang SC",sans-serif}main{width:min(1120px,93%);margin:auto}nav,header,form,.row,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{padding:19px 0;border-bottom:1px solid #ced9d4;font-size:14px}header{padding:32px 0 25px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-1px}h2{font-size:24px}h3{font-size:16px;margin:18px 0 6px}small,footer,.muted{color:#536965;font-size:14px}strong{color:#0c6462}a{color:#006e70;text-underline-offset:4px}a:hover{color:#954b22}form{gap:8px;padding:14px 0;border-block:1px solid #ced9d4}select,input,button{background:white;border:1px solid #c1d1ca;color:inherit;min-height:44px;padding:9px 12px;border-radius:7px;font:inherit}button{cursor:pointer}select:hover,button:hover{border-color:#0a756b}input{min-width:180px;flex:1}section{display:grid;grid-template-columns:32% minmax(0,1fr);gap:24px;margin:20px 0}#list{overflow:auto;max-height:68vh}#list button{border:none;border-left:4px solid transparent;display:block;border-radius:0;width:100%;text-align:left;padding:12px 15px;background:none;border-bottom:1px solid #d9e2dc}#list button:hover{background:#edf1ed}#list .chosen{background:#dfede6;border-left-color:#08736a}#list small{display:block}article{padding:26px 32px;background:white;border:1px solid #dce4df;border-radius:12px;min-width:0;overflow-wrap:anywhere}.bar{padding:13px 0 0;font-size:14px}details{border-top:1px solid #dce4df;padding:13px 0;margin-top:14px}summary{cursor:pointer;font-weight:600}summary:hover{color:#02756d}ol{padding-left:24px}.topics{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}.topics a{padding:7px 10px;background:#eff6f3;border-radius:6px;text-decoration:none;font-size:15px}.topics a:hover{background:#d8ede3}.warn{color:#98521b}.badge{padding:3px 9px;border-radius:5px;background:#edf4f0;font-size:13px}footer{padding:18px 0 42px;border-top:1px solid #ced9d4}footer a,nav a{display:inline-block;margin-right:12px}.ref{padding:6px 0}#count{font-weight:700}.tip{max-width:480px;font-size:15px}#topic{width:100%}
+@media(max-width:740px){section{display:block;margin:10px 0}#list{max-height:190px;margin-bottom:14px}article{padding:18px}header{padding:14px 0}form>*{flex:1;max-width:100%;font-size:14px}input{min-width:100%}nav{gap:4px}.row{gap:4px}h2{font-size:21px}#list button{padding:8px}a{line-height:2}}
+.task{margin:10px 0;padding:12px 16px;border-radius:9px;background:#f4f7f4}.task details{margin:8px 0 0;padding:6px 0;border:0}.task summary{font-size:14px;color:#006e70}.task p{padding:5px 0}.task small,.service{display:block;margin-top:6px}summary:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #be6a22;outline-offset:2px}
+</style></head><body><main>
+<nav><b>上海的孩子在学什么　/　教材索引</b><div><a href="shanghai.html">上海图谱</a><a href="learn.html?v=sh">学习页</a><a href="shanghai-quality.html">数据质量</a></div></nav>
+<header><div><strong>2026 学年　·　宝山区选用公示</strong><h1>找到手上这本书</h1><p>数学、科学、物理、化学、生物学</p></div>
+<div class="tip">对照 2026 秋和 2027 春两份区级公示，63 册中有 55 册匹配平台目录。义务教育按五四学制，六年级从初中查起。其他区请核对学校发书。<br><a href="?term=缺册">查看 8 册缺口</a>　<a href="#sources">核对来源 ↓</a>　<a href="data/baoshan-all-2026.csv" download>全科公示表 CSV</a></div></header>
+<form id="filters">
+<select id="term" aria-label="学期"><option value="">全学年</option><option>2026秋</option><option>2027春</option><option value="缺册">待补教材</option></select>
+<select id="grade" aria-label="年级"><option value="">所有年级</option></select>
+<select id="subject" aria-label="学科"><option value="">全部学科</option></select>
+<input type="search" id="search" placeholder="搜书名、章节、知识点、准用号" aria-label="检索"><button type="reset">重置</button></form>
+<div class="bar"><span id="count" role="status"></span><span class="muted">教参按市目录单列，待审仅指对应配套书。</span></div>
+<section><div id="list"></div><article id="detail"></article></section>
+<footer id="sources"><b>数据来源与适用范围</b><p id="links"></p>
+<p>学生书依据宝山区两学期征订公示。全科表含教材、选修、配套和补订等 787 条原始记录。市级附件记录配套书，2026 春的下册教参只能用于比对，不能当作 2027 春征订结论。准用号属于教参，不能代替学生书 ISBN。选修、补订不代表全体学生该学期必修。</p>
+<p>章节来自教材目录识别。知识点按标题和正文用词自动关联，可能跨册提及，不代表首次教学顺序。原书和教参全文请通过学校、出版社或平台获取。核对日期 2026-12-20。</p></footer></main>
+<script type="application/json" id="catalog">__BOOKS__</script>
+<script>
+const $=id=>document.getElementById(id),{books,sources}=JSON.parse($('catalog').textContent);
+const grades=[...'一二三四五六七八九','高一','高二','高三'],subjects=['数学','科学','物理','化学','生物学'];
+const level=g=>g.length===1?g+'年级':g;
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const link=(u,t)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+' ↗</a>';
+grades.forEach(g=>$('grade').add(new Option(level(g),g)));
+subjects.forEach(g=>$('subject').add(new Option(g,g)));
+$('links').innerHTML=Object.entries({'2026秋':'宝山 2026 秋','2027春':'宝山 2027 春',notice:'市教委通知',fall:'市教参 2026 秋',spring:'市教参 2026 春',platform:'国家平台'}).map(([k,t])=>link(sources[k],t)).join('');
+let chosen;
+function render(){
+ const term=$('term').value,grade=$('grade').value,subject=$('subject').value,q=$('search').value.trim().toLowerCase();
+ const filtered=books.filter(b=>b.use.some(u=>(!term||(term==='缺册'?!b.title:u.term===term))&&(!grade||u.grade===grade))
+  &&(!subject||b.subject===subject)&&[b.subject+b.volume,b.title,b.publisher,b.edition,...b.chapters,...b.practice.map(row=>row[0]),...b.refs.map(r=>r.code),...b.topics.map(n=>n[0])].some(x=>x.toLowerCase().includes(q)))
+  .sort((a,b)=>grades.indexOf(a.use[0].grade)-grades.indexOf(b.use[0].grade)||subjects.indexOf(a.subject)-subjects.indexOf(b.subject)||a.bid.localeCompare(b.bid));
+ if(!filtered.some(b=>b.bid===chosen))chosen=filtered[0]?.bid;
+ $('count').textContent=filtered.length+' 册 · '+filtered.filter(b=>b.title).length+' 册可查目录';
+ $('list').innerHTML=filtered.map(b=>'<button data-bid="'+esc(b.bid)+'" class="'+(chosen===b.bid?'chosen':'')+'"><b>'+esc(b.subject+' · '+b.volume)+'</b><small>'+esc(b.edition+'　'+b.stage+'　'+(b.title?(b.topics.length?b.topics.length+' 个关联知识点':b.practice.length+' 道单元练习'):'待补新教材'))+'</small></button>').join('');
+ const selected=$('list').querySelector('.chosen');
+ if(selected){const list=$('list');list.scrollTop+=selected.getBoundingClientRect().top-list.getBoundingClientRect().top}
+ const b=filtered.find(b=>b.bid===chosen);
+ const params=new URLSearchParams();for(const k of ['term','grade','subject','search'])if($(k).value)params.set(k,$(k).value);
+ if(chosen)params.set('book',chosen);
+ try{history.replaceState(null,'','?'+params)}catch{}
+ if(!b){$('detail').textContent='没有匹配的册次。请减少筛选条件或重置。';return}
+ const practice=b.practice.length?'<h3>单元练习 · 项目原创</h3>'+b.practice.map(([name,q,answer,tip])=>
+  '<div class="task"><strong>'+esc(name)+'</strong><p>'+esc(q)+'</p><details><summary>查看参考解答与教师观察</summary><p>'+esc(answer)+'</p><small>教师观察　'+esc(tip)+'</small></details></div>').join(''):'';
+ const refs=b.refs.map(r=>'<div class="ref">'+link(sources[r.term]+'#page='+r.page,(r.term==='spring'?'2026 春 · 历史比对':'2026 秋')+' · PDF 第 '+r.page+' 页')+'　'+esc(r.grade)+'　'+(r.code==='待审'?'<b class="warn">当期目录待审</b>':esc(r.code))+'</div>').join('');
+ $('detail').innerHTML='<div class="row"><strong>'+esc(b.edition+' · '+b.publisher)+'</strong><span class="badge">'+(b.stage==='高中'?'普通高中':'五四学制 · '+b.stage)+'</span></div><h2>'+esc(b.subject+'　'+b.volume)+'</h2>'+
+ (b.title?'<small>'+esc(b.title)+'</small>':'<p class="warn">区公示列有此书，尚未匹配同学制电子教材。保留空位，不借其他版本的页码。</p>')+
+ '<h3>学生教材选用</h3>'+b.use.map(u=>'<div>'+link(sources[u.term],u.term+' · '+level(u.grade))+'　附件表 '+u.table+' 第 '+u.row+' 行　'+esc(u.print)+(u.supplement?' · 仅补订':'')+'</div>').join('')+
+ '<h3>配套教学参考资料</h3>'+(refs||'尚未匹配同册教参。')+(b.subject==='化学'&&b.stage==='初中'?'<small>学生书为全一册，教参按上、下册分列。</small>':'')+
+ '<small class="service">向学校教材管理员核对教参，或联系'+link(b.publisherUrl,b.publisher)+'。查询时请说明年级、学制和册次。</small>'+
+ '<details><summary>查章节目录 · '+b.chapters.length+' 章或单元</summary><ol>'+b.chapters.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ol>'+link(sources.platform,'去国家平台按学制和版别查原书')+'</details>'+
+ practice+
+ '<h3>关联知识点 · '+b.topics.length+'</h3>'+(b.topics.length?'<input id="topic" type="search" placeholder="在本册中查找" aria-label="搜索本册"><div class="topics" id="topics"></div>':'<p class="muted">本册尚未建立知识点链接。</p>');
+ if(b.topics.length){
+ const draw=()=>{const input=$('topic').value.trim();$('topics').innerHTML=b.topics.filter(t=>(t[0]+t[2]).toLowerCase().includes(input.toLowerCase())).map(t=>'<a href="learn.html?v=sh&amp;c='+encodeURIComponent(t[1])+'" title="'+esc(t[2])+'">'+esc(t[0])+'</a>').join('')||'本册没有匹配项。'};
+ if(q&&b.topics.some(t=>t[0].toLowerCase().includes(q)))$('topic').value=q;
+ $('topic').oninput=draw;draw();
+ }
+}
+const params=new URLSearchParams(location.search);
+for(const k of ['term','grade','subject','search'])if(params.has(k))$(k).value=params.get(k);
+chosen=params.get('book')||'sh-hj-数学-w-6a';
+$('list').onclick=e=>{let b=e.target.closest('button');if(!b)return;chosen=b.dataset.bid;render();if(innerWidth<741)$('detail').scrollIntoView()};
+$('filters').oninput=render;$('filters').onsubmit=e=>e.preventDefault();$('filters').onreset=()=>setTimeout(()=>{chosen=null;render()},0);
+render();
+</script></body></html>

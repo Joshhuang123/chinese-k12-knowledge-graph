@@ -51,6 +51,7 @@
   兜不住的情况（沪教用了完全不同的说法）会漏 —— 那时宁可少留，
   也不要把人教版内容冒充成上海教材。
 """
+from shanghai_scope import ACTIVE
 import collections
 import json
 import pathlib
@@ -109,6 +110,8 @@ class ShanghaiCorpus:
                 continue
             d = json.loads(line)
             bid = d.get("book", "")
+            if bid not in ACTIVE:
+                continue
             txt = d.get("text", "")
             self.by_subject[book_subject(bid)] += txt
             self.books += 1

@@ -1,0 +1,752 @@
+{
+ "2026秋": {
+  "url": "https://xxgk.shbsq.gov.cn/article.html?infoid=ba575020-9cd8-4fd8-a403-dd0c202d74d7",
+  "sha256": "c5f9559602e06df5c3fe4117c8e74d8fdcf0a3e600c8fc16d0e8a5a4eccfd276",
+  "rows": [
+   {
+    "book": "sh-hj-数学-w-1a",
+    "grade": "一",
+    "table": 1,
+    "row": 5,
+    "imprint": "上教社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-科学-w-1a",
+    "grade": "一",
+    "table": 1,
+    "row": 7,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-w-2a",
+    "grade": "二",
+    "table": 1,
+    "row": 18,
+    "imprint": "上教社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-科学-w-2a",
+    "grade": "二",
+    "table": 1,
+    "row": 20,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-w-3a",
+    "grade": "三",
+    "table": 1,
+    "row": 32,
+    "imprint": "上教社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-科学-w-3a",
+    "grade": "三",
+    "table": 1,
+    "row": 37,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-w-4a",
+    "grade": "四",
+    "table": 1,
+    "row": 50,
+    "imprint": "上教社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-科学-w-4a",
+    "grade": "四",
+    "table": 1,
+    "row": 54,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-w-5a",
+    "grade": "五",
+    "table": 1,
+    "row": 67,
+    "imprint": "上教社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-科学-w-5a",
+    "grade": "五",
+    "table": 1,
+    "row": 72,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-w-6a",
+    "grade": "六",
+    "table": 2,
+    "row": 6,
+    "imprint": "上教社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-科学-w-6a",
+    "grade": "六",
+    "table": 2,
+    "row": 13,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-w-7a",
+    "grade": "七",
+    "table": 2,
+    "row": 26,
+    "imprint": "上教社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-生物-w-7a",
+    "grade": "七",
+    "table": 2,
+    "row": 36,
+    "imprint": "上教社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-w-8a",
+    "grade": "八",
+    "table": 2,
+    "row": 49,
+    "imprint": "上教社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-物理-w-8a",
+    "grade": "八",
+    "table": 2,
+    "row": 57,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-化学-w-8",
+    "grade": "八",
+    "table": 2,
+    "row": 59,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-生物-w-8a",
+    "grade": "八",
+    "table": 2,
+    "row": 61,
+    "imprint": "上教社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-w-9a",
+    "grade": "九",
+    "table": 2,
+    "row": 77,
+    "imprint": "上教社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-物理-w-9a",
+    "grade": "九",
+    "table": 2,
+    "row": 84,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-化学-w-9",
+    "grade": "九",
+    "table": 2,
+    "row": 86,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-s-bx1",
+    "grade": "高一",
+    "table": 3,
+    "row": 12,
+    "imprint": "上教社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-物理-s-bx1",
+    "grade": "高一",
+    "table": 3,
+    "row": 33,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-化学-s-bx1",
+    "grade": "高一",
+    "table": 3,
+    "row": 36,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-生物-s-bx1",
+    "grade": "高一",
+    "table": 3,
+    "row": 39,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-生物-s-xzxbx1",
+    "grade": "高一",
+    "table": 3,
+    "row": 42,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-生物-s-xzxbx2",
+    "grade": "高一",
+    "table": 3,
+    "row": 45,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-生物-s-xzxbx3",
+    "grade": "高一",
+    "table": 3,
+    "row": 48,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-s-bx3",
+    "grade": "高二",
+    "table": 3,
+    "row": 92,
+    "imprint": "上教社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-s-bx4",
+    "grade": "高二",
+    "table": 3,
+    "row": 93,
+    "imprint": "上教社",
+    "print": "",
+    "supplement": true
+   },
+   {
+    "book": "sh-hk-物理-s-bx3",
+    "grade": "高二",
+    "table": 3,
+    "row": 108,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-化学-s-bx2",
+    "grade": "高二",
+    "table": 3,
+    "row": 111,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": true
+   },
+   {
+    "book": "sh-hk-生物-s-xzxbx1",
+    "grade": "高二",
+    "table": 3,
+    "row": 114,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-生物-s-xzxbx2",
+    "grade": "高二",
+    "table": 3,
+    "row": 117,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-生物-s-xzxbx3",
+    "grade": "高二",
+    "table": 3,
+    "row": 120,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-s-xzxbx2",
+    "grade": "高三",
+    "table": 3,
+    "row": 175,
+    "imprint": "上教社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-s-xzxbx3",
+    "grade": "高三",
+    "table": 3,
+    "row": 176,
+    "imprint": "上教社",
+    "print": "",
+    "supplement": true
+   },
+   {
+    "book": "sh-hk-物理-s-xzxbx2",
+    "grade": "高三",
+    "table": 3,
+    "row": 193,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-物理-s-xzxbx3",
+    "grade": "高三",
+    "table": 3,
+    "row": 195,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-化学-s-xzxbx2",
+    "grade": "高三",
+    "table": 3,
+    "row": 198,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": true
+   },
+   {
+    "book": "sh-hk-化学-s-xzxbx3",
+    "grade": "高三",
+    "table": 3,
+    "row": 200,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-生物-s-xzxbx1",
+    "grade": "高三",
+    "table": 3,
+    "row": 203,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-生物-s-xzxbx2",
+    "grade": "高三",
+    "table": 3,
+    "row": 206,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-生物-s-xzxbx3",
+    "grade": "高三",
+    "table": 3,
+    "row": 209,
+    "imprint": "科技社",
+    "print": "",
+    "supplement": false
+   }
+  ]
+ },
+ "2027春": {
+  "url": "https://xxgk.shbsq.gov.cn/article.html?infoid=fc11437f-a736-4ae8-9627-5d8bdedce8dc",
+  "sha256": "3382dcf10a2ff19c3099f4a0489f2a55e217d67d381d26eed53c98464d9af0bd",
+  "rows": [
+   {
+    "book": "sh-hj-数学-w-1b",
+    "grade": "一",
+    "table": 1,
+    "row": 4,
+    "imprint": "上教社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-科学-w-1b",
+    "grade": "一",
+    "table": 1,
+    "row": 6,
+    "imprint": "科技社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-w-2b",
+    "grade": "二",
+    "table": 1,
+    "row": 15,
+    "imprint": "上教社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-科学-w-2b",
+    "grade": "二",
+    "table": 1,
+    "row": 17,
+    "imprint": "沪科技",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-w-3b",
+    "grade": "三",
+    "table": 1,
+    "row": 28,
+    "imprint": "上教社",
+    "print": "初版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-科学-w-3b",
+    "grade": "三",
+    "table": 1,
+    "row": 33,
+    "imprint": "科技社",
+    "print": "初版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-w-4b",
+    "grade": "四",
+    "table": 1,
+    "row": 45,
+    "imprint": "上教社",
+    "print": "初版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-科学-w-4b",
+    "grade": "四",
+    "table": 1,
+    "row": 49,
+    "imprint": "科技社",
+    "print": "初版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-w-5b",
+    "grade": "五",
+    "table": 1,
+    "row": 61,
+    "imprint": "上教社",
+    "print": "初版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-科学-w-5b",
+    "grade": "五",
+    "table": 1,
+    "row": 66,
+    "imprint": "科技社",
+    "print": "初版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-w-6b",
+    "grade": "六",
+    "table": 2,
+    "row": 6,
+    "imprint": "上教社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-科学-w-6b",
+    "grade": "六",
+    "table": 2,
+    "row": 13,
+    "imprint": "科技社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-w-7b",
+    "grade": "七",
+    "table": 2,
+    "row": 25,
+    "imprint": "上教社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-生物-w-7b",
+    "grade": "七",
+    "table": 2,
+    "row": 35,
+    "imprint": "上教社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-w-8b",
+    "grade": "八",
+    "table": 2,
+    "row": 47,
+    "imprint": "上教社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-物理-w-8b",
+    "grade": "八",
+    "table": 2,
+    "row": 55,
+    "imprint": "科技社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-生物-w-8b",
+    "grade": "八",
+    "table": 2,
+    "row": 58,
+    "imprint": "上教社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-w-9b",
+    "grade": "九",
+    "table": 2,
+    "row": 73,
+    "imprint": "上教社",
+    "print": "初版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-物理-w-9b",
+    "grade": "九",
+    "table": 2,
+    "row": 80,
+    "imprint": "科技社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-s-bx2",
+    "grade": "高一",
+    "table": 3,
+    "row": 5,
+    "imprint": "上教社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-s-bx4",
+    "grade": "高一",
+    "table": 3,
+    "row": 6,
+    "imprint": "上教社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-物理-s-bx2",
+    "grade": "高一",
+    "table": 3,
+    "row": 17,
+    "imprint": "科技社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-化学-s-bx2",
+    "grade": "高一",
+    "table": 3,
+    "row": 19,
+    "imprint": "科技社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-生物-s-bx2",
+    "grade": "高一",
+    "table": 3,
+    "row": 21,
+    "imprint": "科技社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-生物-s-xzxbx1",
+    "grade": "高一",
+    "table": 3,
+    "row": 23,
+    "imprint": "科技社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-生物-s-xzxbx2",
+    "grade": "高一",
+    "table": 3,
+    "row": 25,
+    "imprint": "科技社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-生物-s-xzxbx3",
+    "grade": "高一",
+    "table": 3,
+    "row": 27,
+    "imprint": "科技社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-s-xzxbx1",
+    "grade": "高二",
+    "table": 3,
+    "row": 61,
+    "imprint": "上教社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hj-数学-s-xzxbx3",
+    "grade": "高二",
+    "table": 3,
+    "row": 62,
+    "imprint": "上教社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-物理-s-xzxbx1",
+    "grade": "高二",
+    "table": 3,
+    "row": 75,
+    "imprint": "科技社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-化学-s-xzxbx1",
+    "grade": "高二",
+    "table": 3,
+    "row": 77,
+    "imprint": "科技社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-化学-s-xzxbx2",
+    "grade": "高二",
+    "table": 3,
+    "row": 78,
+    "imprint": "科技社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-生物-s-xzxbx1",
+    "grade": "高二",
+    "table": 3,
+    "row": 80,
+    "imprint": "科技社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-生物-s-xzxbx2",
+    "grade": "高二",
+    "table": 3,
+    "row": 82,
+    "imprint": "科技社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-生物-s-xzxbx3",
+    "grade": "高二",
+    "table": 3,
+    "row": 84,
+    "imprint": "科技社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-生物-s-xzxbx1",
+    "grade": "高三",
+    "table": 3,
+    "row": 137,
+    "imprint": "科技社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-生物-s-xzxbx2",
+    "grade": "高三",
+    "table": 3,
+    "row": 139,
+    "imprint": "科技社",
+    "print": "再版",
+    "supplement": false
+   },
+   {
+    "book": "sh-hk-生物-s-xzxbx3",
+    "grade": "高三",
+    "table": 3,
+    "row": 141,
+    "imprint": "科技社",
+    "print": "再版",
+    "supplement": false
+   }
+  ]
+ }
+}

@@ -13,16 +13,16 @@
 | `data/lessons.jsonl` | 教材正文，一页一条（人教版） | 12,939 | 14 MB | 按 id 直接取：math-9a-p102 |
 | `data/lessons-sh.jsonl` | 教材正文，一页一条（沪教版/沪科版） | 9,009 | 12 MB | 按 id 直接取：sh-hk-物理-w-8b-p52 |
 | `data/vision-pages.jsonl` | 页面的视觉层（人教版）—— 一页一条 | 4,390 | 8 MB | 按 id 取 |
-| `data/shanghai-graph.json` | 上海版图谱（节点 / 单元链 / 先修边） | 5,552 | 8 MB | nodes / edges / units 三段 |
 | `data/page-index.json` | 概念 → 教材页反查表 | 11,052 | 7 MB | _byConcept[概念id] → [{book,page,pageId,te… |
+| `data/shanghai-graph.json` | 上海版图谱（节点 / 单元链 / 先修边） | 4,437 | 6 MB | nodes / edges / units 三段 |
 | `data/concept-text-sh.jsonl` | 概念的教材原话，一个概念一条（沪教版） | 2,432 | 3 MB | 按 id 取；这层用 books + pages 记位置（印刷页码，不是扫描页码… |
 | `data/vision-pages-kx.jsonl` | 页面的视觉层（小学科学） | 1,036 | 1 MB | 按 id 取 |
 | `data/quote-repairs.json` | 引文的最终判定缓存 | 15,282 | 1 MB | 顶层是 {缓存键: {q, kind, ev}}；缓存键 = “版本#概念id#… |
 | `data/concept-text.jsonl` | 概念的教材原话，一个概念一条（人教版） | 1,361 | 1 MB | 按 id 或 name 取；quotes 里有原话，quoteKinds 标了哪… |
 | `data/kx-ocr.jsonl` | 小学科学教材的OCR 正文 | 1,036 | 646 KB | 按 id 取 |
-| `data/learn-questions.jsonl` | 可自动判分的练习题（从教材原话 / 图谱定义反推） | 397 | 275 KB | 按 concept 字段取概念名；type=choice 时 options +… |
+| `data/learn-questions.jsonl` | 可自动判分的练习题（从教材原话 / 图谱定义反推） | 415 | 302 KB | 按 edition 和 nodeId 绑定，同名概念不可混用；type=choi… |
 | `data/concept-vision-kx.jsonl` | 小学科学概念的公式 / 图形 / 例题 | 146 | 252 KB | 按 id 取 |
-| `data/shanghai-toc.json` | 上海教材的目录（26 本 / 521 节） | 2 | 192 KB | 按 book 取 |
+| `data/shanghai-toc.json` | 上海教材的目录（原始 67 本 / 1,350 节） | 67 | 192 KB | 按 book 取 |
 | `data/alt-align.json` | 跨版本对照（人教节 ↔ 其他版本节） | 4 | 140 KB | byConcept[概念id] → [{label, alt, chapter}… |
 | `data/alt-editions.json` | 其他版本教材的视觉层 | 8 | 101 KB | 顶层是数组 |
 | `data/vision-cover-alt.json` | 教材封面图（其他版本） | 4 | 100 KB | 顶层是数组 |
@@ -35,8 +35,10 @@
 | `data/shanghai-textbooks.json` | 上海教材的元信息 | 67 | 33 KB | 顶层是数组 |
 | `data/kx-sections.json` | 小学科学的节判定（105 节） | 105 | 31 KB | 顶层是数组 |
 | `data/kx-toc.json` | 小学科学的目录（含页码偏移实测值） | 12 | 27 KB | 按 book 取 |
+| `data/shanghai-2026.json` | 上海教材平台记录和市级配套教参 | 55 | 26 KB | 按 bookId 关联 platform 与 references，学期按自然年 |
 | `data/alt-editions-manifest.json` | 其他版本教材的清单 | 1 | 20 KB | 顶层是数组 |
 | `data/textbook-editions.json` | 教材版本指纹 | 8 | 17 KB | 顶层是数组 |
+| `data/baoshan-2026.json` | 宝山区两学期教材选用公示 | 82 | 14 KB | 按学期取 rows，table 和 row 从 1 开始，含表头 |
 | `data/l0-abilities.json` | 能力底座（L0 层） | 20 | 12 KB | 顶层是数组 |
 | `data/intro-links.json` | 教材的引入路径（概念 → 首次出现的那一课） | 25 | 11 KB | 顶层是数组 |
 | `data/cover-gaps.json` | 封面缺口清单 | 17 | 10 KB | 顶层是数组 |
