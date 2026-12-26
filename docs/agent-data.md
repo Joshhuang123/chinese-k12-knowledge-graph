@@ -676,6 +676,23 @@ python3 src/kg_query.py selftest                                # 自检（含 M
 用 `expected` 判分即可。跑 `python3 src/build_agent_eval.py` 可从当前数据重建 golden 文件
 （数据变了会自动变，但每次改动必须过 `eval_agent.py`）。
 
+**MCP 工具级评测**（`src/eval_mcp.py` → 基线落盘 `eval/mcp-baseline.json`）：
+
+起真 stdio MCP 子进程（`python3 src/kg_query.py mcp`），按 JSON-RPC 走
+`initialize` → `tools/list` → 逐条 `tools/call`，跑 **34 条用例**：
+
+| 分组 | 条数 | 测什么 |
+|---|---|---|
+| protocol | 3 | `initialize` 握手 · `tools/list` 恰好 4 个工具 · 每个工具的必填参数 schema |
+| `kg_search` | 7 | 搜得到/搜不到空列表/limit/默认版本/非法版本 isError |
+| `kg_card` | 8 | 定义/公式/前置/教材位置（沪教 27.1 第 2 页）/按名取 id/kx 题/15 字段齐全/不存在 isError/缺参 isError/版本边界（同 id 沪教选必一 ↔ 人教选必三） |
+| `kg_prereq_closure` | 7 | depth=1 直接前置 / 闭包 5 个（无重复、depth≥1）/ kx 2 个 / 空前置 [] / 结构字段 / 不存在 isError |
+| `kg_questions` | 8 | 答案字母与选项对得上 / kx 月相 D / 无题 [] / include_prereqs 拿前置 2 题 / limit=1 / 结构字段 / 不存在 isError |
+| dispatch | 1 | 未知工具名 → isError（不崩溃） |
+
+基线（2026-12-26）：**34 / 34**，整轮约 0.1 秒。和 `eval_agent.py`（问答级 24 题）的分工：
+前者测「答案对不对」，这个测「4 个 MCP 工具的协议/契约对不对」。
+
 ### 数据来源与许可
 
 教材 PDF 来自 [ChinaTextbook](https://github.com/TapXWorld/ChinaTextbook)（开源镜像），
