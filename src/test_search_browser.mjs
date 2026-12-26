@@ -233,7 +233,14 @@ console.log('\n[1e] 点能跳到学习页');
      '链接不是模板里的占位「#」，c 参数有值', r.href || '');
 
   // 双击这个点 → 应该真的跳到学习页
-  await page.mouse.click(r.cx, r.cy, { clickCount: 2 });
+  // ⚠️ 不能用 `page.mouse.click(x, y, {clickCount: 2})` —— 它只发一对
+  // down/up（带个 detail=2 的耳朵），**不会**让浏览器产生 dblclick 事件
+  // （实测 dblclick 监听器根本不触发，页面原地不动，HEAD 上也一直红）。
+  // 要真双击：两对 down/up，第二次 clickCount=2。
+  await page.mouse.move(r.cx, r.cy);
+  await page.mouse.down({ clickCount: 1 }); await page.mouse.up({ clickCount: 1 });
+  await sleep(60);
+  await page.mouse.down({ clickCount: 2 }); await page.mouse.up({ clickCount: 2 });
   await sleep(2000);
   const url = page.url();
   ok(/learn\.html\?v=rjb&c=/.test(url) && url.endsWith(encodeURIComponent(r.de)),

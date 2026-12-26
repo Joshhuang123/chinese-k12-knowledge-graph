@@ -634,6 +634,34 @@ ollama pull bge-m3        # 1.2 GB
 | `should create connection first` | 用了老的 `Collection()` ORM | 只用 `MilvusClient` |
 | `Post "http://127.0.0.1:xxxx/tokenize": EOF` | Ollama 在切模型 / 负载高 | 嵌入加重试 + 拆批重试 |
 
+## 调用接口：`src/kg_query.py`（只读 CLI + stdio MCP Server）
+
+零依赖（Python 标准库），读入库的 `data/learn-{sh,rjb,kx}.js` + `data/learn-questions.js`，
+不碰网络、不写文件。版本：`sh` 沪教版/沪科版 · `rjb` 人教版初中高中 · `kx` 小学科学。
+
+```bash
+python3 src/kg_query.py search "二次函数" --version sh
+python3 src/kg_query.py card  math_9a_rjb_cpt1 --version sh     # 定义/公式/原话/位置/先修/题
+python3 src/kg_query.py prereq math_9a_rjb_cpt1 --version sh    # 先修闭包（BFS，按深度）
+python3 src/kg_query.py questions math_9a_rjb_cpt1 --version sh --include-prereqs
+python3 src/kg_query.py stats --version rjb
+python3 src/kg_query.py selftest                                # 自检（含 MCP 握手）
+```
+
+**MCP Server**（stdio，JSON-RPC 2.0，一行一条消息）：`python3 src/kg_query.py mcp`
+
+```json
+{ "mcpServers": { "k12-kg": { "command": "python3",
+  "args": ["/绝对路径/src/kg_query.py", "mcp"] } } }
+```
+
+| MCP 工具 | 入参 | 返回 |
+|---|---|---|
+| `kg_search` | `query` · `version` · `limit` | 匹配的知识点 `{id, name, grade, book}` |
+| `kg_card` | `concept`（id 或名字）· `version` | 学习卡：定义、公式、图注、教材原话（带页码）、教材位置、先修/后继、练习题（含答案与解析） |
+| `kg_prereq_closure` | `concept` · `version` · `depth?` | 先修闭包 `{prereqs:[{id,name,depth}]}`，`depth=1` 是直接前置 |
+| `kg_questions` | `concept` · `version` · `include_prereqs?` · `limit?` | 题目（题干/选项/答案/解析/来源） |
+
 ### 数据来源与许可
 
 教材 PDF 来自 [ChinaTextbook](https://github.com/TapXWorld/ChinaTextbook)（开源镜像），
