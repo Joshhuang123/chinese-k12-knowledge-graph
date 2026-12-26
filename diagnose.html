@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前置诊断 · 中小学知识图谱</title>
+<meta name="description" content="沿着先修链抽 2–3 道诊断题，找到最浅的缺口，再给出一条约 15 分钟的补学路径。">
+<style>
+:root{
+  --bg:#08090c; --panel:#0f1218; --panel2:#141822; --line:#232a36;
+  --fg:#e8ebf2; --muted:#8b93a7; --dim:#5d6577;
+  --acc:#ff3d7f; --amber:#ff9f45; --ok:#43d9c0; --blue:#7fd3ff;
+  --serif:'Songti SC','Source Han Serif SC','Noto Serif CJK SC','SimSun',serif;
+  --r:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);
+  font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#191d25;padding:1px 5px;border-radius:4px;font-size:12px}
+
+header{position:sticky;top:0;z-index:40;background:rgba(8,9,12,.92);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700;font-size:16px;letter-spacing:.3px;white-space:nowrap}
+.brand span{color:var(--acc)}
+.brand a.back{color:inherit;border-bottom:1px dashed var(--line)}
+.brand a.back:hover{color:var(--acc);border-bottom-color:var(--acc);text-decoration:none}
+.vtabs{display:flex;gap:6px;background:#11151d;border:1px solid var(--line);border-radius:9px;padding:3px}
+.vtab{border:0;background:transparent;color:var(--muted);padding:5px 11px;border-radius:6px;font-size:13px;white-space:nowrap}
+.vtab.on{background:var(--acc);color:#fff;font-weight:600}
+
+main{max-width:1080px;margin:0 auto;padding:22px 20px 80px}
+.crumb{color:var(--muted);font-size:13px;margin-bottom:14px}
+.crumb a{color:var(--muted)}
+
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;
+  padding:30px 28px 26px;margin-bottom:18px;
+  background:
+    radial-gradient(120% 150% at 6% -10%, rgba(255,157,69,.11), transparent 56%),
+    radial-gradient(95% 130% at 96% 4%, rgba(255,61,127,.10), transparent 58%),
+    linear-gradient(180deg,#111620,#0b0e14)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(190,190,210,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(190,190,210,.055) 1px,transparent 1px);
+  background-size:44px 44px}
+.hero>*{position:relative;z-index:1}
+.kicker{display:flex;align-items:center;gap:9px;margin-bottom:12px;
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.kicker .dot{width:5px;height:5px;border-radius:50%;background:var(--amber)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(32px,5vw,56px);
+  line-height:1.14;margin:0 0 12px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.lede{color:#c2c9d8;font-size:15px;line-height:1.85;max-width:64ch;margin:0 0 14px}
+.lede b{color:var(--fg);font-weight:600}
+
+.hsearch{position:relative;max-width:520px}
+.hsearch input{width:100%;background:#11151d;border:1px solid var(--line);color:var(--fg);
+  padding:10px 14px;border-radius:10px;font-size:15px;outline:none}
+.hsearch input:focus{border-color:#3a4150}
+.qres{position:absolute;top:46px;left:0;right:0;background:var(--panel2);border:1px solid var(--line);
+  border-radius:10px;max-height:52vh;overflow:auto;display:none;z-index:50;
+  box-shadow:0 18px 48px rgba(0,0,0,.55)}
+.qres.on{display:block}
+.qr{padding:9px 13px;border-bottom:1px solid #1b212b;cursor:pointer;display:flex;gap:10px;align-items:baseline}
+.qr:last-child{border-bottom:0}
+.qr:hover{background:#1a202b}
+.qr b{font-weight:600}
+.qr em{font-style:normal;color:var(--dim);font-size:12.5px}
+.qempty{padding:14px;color:var(--muted);font-size:13.5px}
+.tip{color:var(--dim);font-size:12.5px;margin:8px 0 0}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin-bottom:16px}
+.tname{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.3;margin:0 0 10px}
+.tname em{font-style:normal;color:var(--acc)}
+.def{font-size:14.5px;line-height:1.85;color:#d7dce6;margin:0 0 12px}
+.meta{color:var(--muted);font-size:13.5px;line-height:1.8;margin:0 0 14px}
+.meta b{color:var(--fg)}
+.empty{color:var(--dim);font-size:13.5px;padding:10px 0}
+
+.btn{display:inline-flex;align-items:center;gap:6px;background:#161b25;color:var(--fg);
+  border:1px solid #2a3240;border-radius:9px;padding:9px 16px;font-size:14px}
+.btn:hover{border-color:#3a4150;text-decoration:none}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btn.primary:hover{filter:brightness(1.08)}
+
+.steps{margin:8px 0 0;padding-left:20px;color:#c2c9d8;font-size:14px;line-height:1.9}
+.steps b{color:var(--fg)}
+.plain{margin:6px 0 0;padding-left:20px;color:var(--muted);font-size:13.5px;line-height:1.9}
+
+/* ── 答题 ── */
+.stepbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.stepbar b{color:var(--fg)}
+.chip{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.chip.gapc{color:#ffb3c9;border-color:#5a2740}
+.chip.targetc{color:#9fe8dd;border-color:#22463f}
+.qstem{font-size:15.5px;line-height:1.85;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:9px;align-items:flex-start;text-align:left;width:100%;
+  background:#161b25;border:1px solid #262d3a;color:var(--fg);
+  padding:10px 13px;border-radius:9px;font-size:14px;line-height:1.65}
+.opt:hover:not(:disabled){border-color:#3a4150;background:#1b212c}
+.opt:disabled{cursor:default}
+.opt b{color:var(--muted);font-weight:600;min-width:14px}
+.opt.right{border-color:var(--ok);background:#10241f}
+.opt.wrong{border-color:var(--acc);background:#24121a}
+.fb{margin-top:12px;font-size:13.5px;line-height:1.75;color:var(--muted);
+  padding-top:10px;border-top:1px solid #1b212b}
+.fb .ok{color:var(--ok);font-weight:600}
+.fb .no{color:var(--acc);font-weight:600}
+#nextq{margin-top:14px}
+
+/* ── 结果 / 路径 ── */
+.result .lede{color:#c2c9d8}
+.ph{font-size:17px;margin:22px 0 10px;padding-top:16px;border-top:1px solid var(--line);
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ph .n{font-size:12px;color:var(--muted);font-weight:400}
+.path{list-style:none;margin:0;padding:0}
+.step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed #1b212b}
+.step:last-child{border-bottom:0}
+.step .chk{display:flex;align-items:center;gap:8px;cursor:pointer;padding-top:2px}
+.step .chk input{accent-color:var(--ok);width:16px;height:16px}
+.step .num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;
+  background:#1b2130;color:var(--muted);font-size:12px;font-family:ui-monospace,monospace}
+.step.isgap .num{background:var(--acc);color:#fff;font-weight:700}
+.step.isgap .stepname b{color:#ffb3c9}
+.step.done .stepname b{text-decoration:line-through;color:var(--muted)}
+.stepbody{flex:1;min-width:0}
+.stepname{font-size:14.5px;line-height:1.7;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stepname b{font-weight:600}
+.stepmeta{font-size:12.5px;color:var(--dim);margin-top:2px}
+.stepmeta a{color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+footer{max-width:1080px;margin:0 auto;padding:0 20px 50px;color:var(--dim);font-size:12.5px;line-height:1.9}
+footer a{color:var(--muted)}
+@media(max-width:640px){
+  .card{padding:16px}
+  .hwrap{padding:9px 14px}
+  main{padding:16px 14px 60px}
+  .hero{padding:22px 18px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div class="brand"><a href="./learn.html" class="back" title="回到学习页">学习页</a><span>·</span>前置诊断</div>
+    <div class="vtabs" id="vtabs"></div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="card">
+    <h2 class="tname">加载中…</h2>
+    <div class="empty">正在载入学习数据与题库。</div>
+  </div>
+</main>
+
+<footer>
+  题目来自学习页的「练一练」题库；先修关系来自图谱的 <code>pre</code> 边。<br>
+  诊断进度存在你本机的浏览器里（localStorage），不上传任何数据 ·
+  <a href="learn.html">学习页</a> · <a href="data.html">数据一览</a> ·
+  <a href="https://github.com/Joshhuang123/chinese-k12-knowledge-graph">仓库</a>
+</footer>
+
+<script>
+/* ============================================================================
+ * 前置诊断小测 —— 真用到图谱的 DAG
+ *
+ * 流程：选一个卡住的知识点 → 沿它的先修链（pre 边）挑 2–3 个有题的前置概念
+ * （从最基础的开始，均匀覆盖深/中/浅三层）→ 逐题做、第一道答错就停 →
+ * 把答错的那个记成「最浅的缺口」→ 用 BFS 树从缺口沿先修链排到目标，
+ * 给出一条约 15 分钟的补学路径。
+ *
+ * 约束：纯前端、零依赖、file:// 下双击能开（用 <script> 加载数据，
+ * 不用 fetch —— file:// 下会被 CORS 挡）。
+ * ==========================================================================*/
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const VERSIONS = [
+  {id:'sh',  label:'沪教版 / 沪科版', file:'data/learn-sh.js',  site:'shanghai.html'},
+  {id:'rjb', label:'人教版 · 初中高中', file:'data/learn-rjb.js', site:'index.html'},
+  {id:'kx',  label:'小学科学',        file:'data/learn-kx.js',  site:'kx.html'},
+];
+const DATA_CACHE = {};
+let QUESTIONS = [];
+let CURRENT = 'sh';
+let S = null;       // 当前诊断会话（只在有 target 时存在）
+let qTimer = 0;
+
+function loadScript(src){
+  return new Promise((res, rej)=>{
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = res;
+    s.onerror = ()=>rej(new Error('加载失败: ' + src));
+    document.head.appendChild(s);
+  });
+}
+async function ensureData(v){
+  if (DATA_CACHE[v]) return DATA_CACHE[v];
+  const meta = VERSIONS.find(x=>x.id===v) || VERSIONS[0];
+  await loadScript(meta.file);
+  DATA_CACHE[v] = window.LEARN_DATA;
+  return DATA_CACHE[v];
+}
+async function ensureQuestions(){
+  if (QUESTIONS.length) return QUESTIONS;
+  try{
+    await loadScript('data/learn-questions.js');
+    QUESTIONS = window.LEARN_QUESTIONS || [];
+  }catch(e){ QUESTIONS = []; }
+  return QUESTIONS;
+}
+function params(){
+  const u = new URLSearchParams(location.search);
+  return {v: u.get('v') || 'sh', c: u.get('c')};
+}
+function go(q){
+  const u = new URLSearchParams();
+  for (const [k, v] of Object.entries(q)) if (v != null && v !== '') u.set(k, v);
+  history.pushState(null, '', '?' + u.toString());
+  render();
+}
+window.addEventListener('popstate', ()=>render());
+
+function buildTabs(){
+  $('#vtabs').innerHTML = VERSIONS.map(v =>
+    `<button class="vtab${v.id===CURRENT?' on':''}" data-v="${v.id}">${esc(v.label)}</button>`
+  ).join('');
+}
+
+/* ── 先修链（DAG）：BFS 求闭包、深度、到目标的下一步 ─────── */
+function buildPlan(data, target, questions){
+  const qByNode = new Map();
+  for (const q of questions){
+    if (q.edition !== data.version || q.type !== 'choice') continue;
+    if (!qByNode.has(q.nodeId)) qByNode.set(q.nodeId, q);
+  }
+  const byI = new Map(data.nodes.map(n => [n.i, n]));
+  const depth = new Map([[target.i, 0]]);
+  const next = new Map();            // 节点 i → 离目标更近的那一步
+  const queue = [target.i];
+  for (let h = 0; h < queue.length; h++){
+    const ci = queue[h];
+    const cn = byI.get(ci);
+    if (!cn) continue;
+    for (const e of (cn.pre || [])){
+      const pi = e[0];
+      if (depth.has(pi) || !byI.has(pi)) continue;
+      depth.set(pi, depth.get(ci) + 1);
+      next.set(pi, ci);
+      queue.push(pi);
+    }
+  }
+  const cands = [];
+  for (const [i, d] of depth){
+    if (i === target.i) continue;
+    const n = byI.get(i);
+    if (!n) continue;
+    const q = qByNode.get(n.id);
+    if (q) cands.push({i, node: n, depth: d, q});
+  }
+  // 从深到浅（最基础在前），均匀取 ≤3 个：最基础 / 中间 / 最贴近目标
+  cands.sort((a, b) => (b.depth - a.depth) || (a.i - b.i));
+  let planned;
+  if (cands.length <= 3) planned = cands.slice();
+  else {
+    const ks = [...new Set([0, Math.floor((cands.length - 1) / 2), cands.length - 1])];
+    planned = ks.map(k => cands[k]);
+  }
+  return {planned, depth, next, byI, nPre: depth.size - 1, nWithQ: cands.length};
+}
+
+/* ── 本机存档 ───────────────────────────────────────────── */
+function storageKey(v, id){ return 'diagnose-v1:' + v + ':' + id; }
+function loadSaved(v, id){
+  try{
+    const o = JSON.parse(localStorage.getItem(storageKey(v, id)) || 'null');
+    if (o && Array.isArray(o.picks)) return o;
+  }catch(e){}
+  return null;
+}
+function saveState(){
+  if (!S || !S.target) return;
+  try{
+    localStorage.setItem(storageKey(S.v, S.target.id), JSON.stringify({
+      picks: S.picks, done: S.done || {}, ts: Date.now()
+    }));
+  }catch(e){}
+}
+
+/* ── 选目标页 ───────────────────────────────────────────── */
+function pickHTML(data){
+  const ver = VERSIONS.find(x => x.id === data.version) || VERSIONS[0];
+  return `
+  <section class="hero">
+    <div class="kicker"><span class="dot"></span>前置诊断 · ${esc(ver.label)}</div>
+    <h1>卡在哪，<em>先测出来。</em></h1>
+    <p class="lede">选一个你刚做错的知识点 —— 沿着它的<b>先修链</b>抽 2–3 道诊断题，
+    从最基础的往上测，找到<b>最浅的那个缺口</b>，再给出一条约 <b>15 分钟</b>的补学路径。</p>
+    <div class="hsearch">
+      <input id="q" type="search" placeholder="搜一个知识点，例如：一元二次方程" autocomplete="off">
+      <div id="qres" class="qres"></div>
+    </div>
+    <p class="tip">搜索当前版本（${esc(ver.label)}）的知识点；诊断题来自学习页的「练一练」题库。</p>
+  </section>
+  <div class="card">
+    <h2 class="ph" style="margin-top:0;padding-top:0;border-top:0">怎么诊断<span class="n">3 步</span></h2>
+    <ol class="steps">
+      <li><b>挑一个卡住的点</b> —— 比如你刚做错的那个知识点。</li>
+      <li><b>做 2–3 道前置题</b> —— 从先修链里最基础的概念开始往上测，第一道答错就停。</li>
+      <li><b>拿一条补学路径</b> —— 从最浅的缺口按先修顺序排到目标点，约 15 分钟。</li>
+    </ol>
+  </div>`;
+}
+
+function showResults(q){
+  const box = document.getElementById('qres');
+  if (!box) return;
+  const s = (q || '').trim();
+  if (!s){ box.classList.remove('on'); box.innerHTML = ''; return; }
+  const data = DATA_CACHE[CURRENT];
+  if (!data){ return; }
+  const hits = data.nodes.filter(n => n.n && n.n.includes(s)).slice(0, 10);
+  box.innerHTML = hits.length
+    ? hits.map(n => `<div class="qr" data-pick="${esc(n.id)}"><b>${esc(n.n)}</b><em>${esc(n.b || '')}</em></div>`).join('')
+    : `<div class="qempty">没找到「${esc(s)}」—— 换个词试试</div>`;
+  box.classList.add('on');
+}
+
+/* ── 目标页 / 答题 / 结果 ───────────────────────────────── */
+function introHTML(){
+  const t = S.target, plan = S.plan;
+  const meta = VERSIONS.find(x => x.id === S.v) || VERSIONS[0];
+  const n = plan.planned.length;
+  let body;
+  if (!n){
+    const pres = (t.pre || []).slice(0, 10).map(([i, nm]) =>
+      `<li><a href="learn.html?v=${S.v}&c=${encodeURIComponent((plan.byI.get(i) || {}).id || '')}" target="_blank" rel="noopener">${esc(nm)}</a></li>`).join('');
+    body = `<div class="empty">这条前置链里还没有可用的诊断题（题库目前只覆盖了部分概念），所以这里没法自动诊断。</div>`
+      + (pres ? `<h2 class="ph">它的直接前置<span class="n">可以去学习页看看</span></h2><ul class="plain">${pres}</ul>` : '');
+  } else {
+    body = `<p class="meta">先修链里共 <b>${plan.nPre}</b> 个前置概念，其中 <b>${plan.nWithQ}</b> 个有诊断题；
+      本次从最基础到最贴近目标抽 <b>${n}</b> 道来测（每题选一个选项，第一道答错就停）。</p>
+      <button id="start" class="btn primary">开始诊断（约 ${n} 分钟）</button>`;
+  }
+  return `<div class="crumb"><a href="#" data-back="1">← 换一个知识点</a> · ${esc(meta.label)}</div>
+  <div class="card">
+    <div class="kicker"><span class="dot"></span>${esc(t.b || '')}</div>
+    <h1 class="tname">${esc(t.n)}</h1>
+    ${t.d ? `<p class="def">${esc(t.d)}</p>` : ''}
+    <p class="meta">如果做错的是这个点 —— 先别急着重看它，先测测它的前置。</p>
+    ${body}
+  </div>`;
+}
+
+function quizHTML(){
+  const plan = S.plan;
+  const k = S.qi, n = plan.planned.length;
+  const item = plan.planned[k], q = item.q;
+  const picked = S.picks[k];
+  const has = picked != null;
+  const correctIdx = 'ABCD'.indexOf(q.answer);
+  const right = has && picked === correctIdx;
+  const opts = q.options.map((o, oi) => {
+    let cls = '';
+    if (has){
+      if (oi === correctIdx) cls = ' right';
+      else if (oi === picked) cls = ' wrong';
+    }
+    return `<button class="opt${cls}" data-opt="${oi}" ${has ? 'disabled' : ''}><b>${'ABCD'[oi]}</b><span>${esc(o)}</span></button>`;
+  }).join('');
+  const fb = has
+    ? `<div class="fb"><span class="${right ? 'ok' : 'no'}">${right ? '✓ 对了。' : '✗ 不对。'}</span> ${esc(q.explanation || '')}</div>`
+    : '';
+  const last = (k === n - 1) || (has && !right);
+  return `<div class="crumb"><a href="#" data-back="1">← 换一个知识点</a> · 诊断「${esc(S.target.n)}」</div>
+  <div class="card">
+    <div class="stepbar">
+      <span>第 <b>${k + 1}</b> / ${n} 题</span>
+      <span class="chip">测的是前置：${esc(item.node.n)}</span>
+    </div>
+    <div class="qstem">${esc(q.stem)}</div>
+    <div class="opts">${opts}</div>
+    ${fb}
+    ${has ? `<button id="nextq" class="btn primary">${last ? '看诊断结果 →' : '下一题 →'}</button>` : ''}
+  </div>`;
+}
+
+function allocateMinutes(total, n){
+  if (n <= 0) return [];
+  const base = Math.floor(total / n), rem = total % n;
+  if (base === 0) return Array.from({length: n}, () => 1);
+  return Array.from({length: n}, (_, i) => base + (i < rem ? 1 : 0));
+}
+
+function diagnose(S){
+  const plan = S.plan;
+  const results = plan.planned.map((it, k) => {
+    const p = S.picks[k];
+    if (p == null) return null;
+    return p === 'ABCD'.indexOf(it.q.answer);
+  });
+  const wrongIdx = results.findIndex(x => x === false);
+  return {results, wrongIdx, gap: wrongIdx >= 0 ? plan.planned[wrongIdx] : null};
+}
+
+function resultHTML(){
+  const plan = S.plan, t = S.target;
+  const {results, gap} = diagnose(S);
+  const answered = S.picks.filter(x => x != null).length;
+  const correctCnt = results.filter(x => x === true).length;
+  let path;
+  if (gap){
+    path = [];
+    let cur = gap.i, guard = 0;
+    while (cur != null && guard++ < 200){
+      const nn = plan.byI.get(cur);
+      if (!nn) break;
+      path.push(nn);
+      if (cur === t.i) break;
+      cur = plan.next.get(cur);
+    }
+  } else path = [t];
+  const mins = allocateMinutes(15, path.length);
+  const totalMin = mins.reduce((a, b) => a + b, 0);
+  const steps = path.map((nn, ix) => {
+    const isGap = ix === 0 && !!gap;
+    const isTarget = nn.i === t.i;
+    const tag = (isGap ? '<span class="chip gapc">最浅缺口</span>' : '')
+      + (isTarget ? '<span class="chip targetc">目标</span>' : '');
+    const done = !!(S.done && S.done[nn.id]);
+    return `<li class="step${isGap ? ' isgap' : ''}${done ? ' done' : ''}">
+      <label class="chk"><input type="checkbox" data-done="${esc(nn.id)}" ${done ? 'checked' : ''}><span class="num">${ix + 1}</span></label>
+      <div class="stepbody">
+        <div class="stepname"><b>${esc(nn.n)}</b>${tag}</div>
+        <div class="stepmeta"><span>约 ${mins[ix]} 分钟</span> ·
+          <a href="learn.html?v=${S.v}&c=${encodeURIComponent(nn.id)}" target="_blank" rel="noopener">去看这个点 ↗</a></div>
+      </div>
+    </li>`;
+  }).join('');
+  const headline = gap ? `最浅的缺口：<em>${esc(gap.node.n)}</em>` : '前置链里没查出缺口';
+  let lede;
+  if (gap){
+    lede = `你答对了 ${correctCnt} 道更基础的题，但在「${esc(gap.node.n)}」这里卡住了。先把它补上，往上才接得住 —— 下面是从它排到「${esc(t.n)}」的路径。`;
+  } else if (plan.nWithQ > plan.planned.length){
+    lede = `测到的 ${answered} 个前置你都答对了（前置链里还有 ${plan.nWithQ - plan.planned.length} 个有题的前置没测）。卡点可能在「${esc(t.n)}」本身，或没测到的上游。`;
+  } else {
+    lede = `这条前置链里有题的前置（${answered} 个）你都答对了 —— 卡点大概率在「${esc(t.n)}」本身：回去把它的定义和例题过一遍。`;
+  }
+  return `<div class="crumb"><a href="#" data-back="1">← 换一个知识点</a> · 诊断「${esc(t.n)}」</div>
+  <div class="card result">
+    <div class="kicker"><span class="dot"></span>诊断结果 · 答对 ${correctCnt} / ${answered} 题</div>
+    <h1 class="tname">${headline}</h1>
+    <p class="lede">${lede}</p>
+    <h2 class="ph">补学路径<span class="n">约 ${totalMin} 分钟 · 从最浅缺口按先修顺序往上</span></h2>
+    <ol class="path">${steps}</ol>
+    <p class="tip">勾选「已补完」会存在本机浏览器（localStorage）里，下次打开还在。</p>
+    <div class="actions">
+      <button id="redo" class="btn">重新诊断</button>
+      <a class="btn primary" href="learn.html?v=${S.v}&c=${encodeURIComponent(t.id)}" target="_blank" rel="noopener">回「${esc(t.n)}」学习页 →</a>
+    </div>
+  </div>`;
+}
+
+function snapshot(){
+  if (!S) return {version: CURRENT, view: 'pick', target: null, planned: [], picks: [], gap: null, qi: null};
+  const {gap} = diagnose(S);
+  return {
+    version: S.v, view: S.view, target: S.target.id, qi: S.qi,
+    planned: S.plan.planned.map(it => it.node.n),
+    plannedIds: S.plan.planned.map(it => it.node.id),
+    picks: S.picks.slice(),
+    gap: gap ? gap.node.n : null,
+    gapId: gap ? gap.node.id : null,
+  };
+}
+
+function paint(){
+  const el = $('#main');
+  if (S.view === 'intro') el.innerHTML = introHTML();
+  else if (S.view === 'quiz') el.innerHTML = quizHTML();
+  else el.innerHTML = resultHTML();
+  window.__diagnose = snapshot();
+}
+
+/* ── 状态变化 ───────────────────────────────────────────── */
+function startQuiz(){
+  if (!S || !S.plan.planned.length) return;
+  S.view = 'quiz'; S.qi = 0; S.picks = []; S.done = {};
+  saveState(); paint();
+}
+function answer(pick){
+  if (!S || S.view !== 'quiz') return;
+  const k = S.qi;
+  if (S.picks[k] != null) return;      // 已答过就不能改
+  S.picks[k] = pick;
+  saveState();
+  paint();
+}
+function nextQuestion(){
+  if (!S || S.view !== 'quiz') return;
+  const k = S.qi;
+  const item = S.plan.planned[k];
+  const right = S.picks[k] === 'ABCD'.indexOf(item.q.answer);
+  if (right && k + 1 < S.plan.planned.length){
+    S.qi = k + 1;
+    paint();
+  } else {
+    S.view = 'result';
+    paint();
+  }
+}
+function redo(){
+  if (!S) return;
+  try{ localStorage.removeItem(storageKey(S.v, S.target.id)); }catch(e){}
+  S.view = 'intro'; S.qi = 0; S.picks = []; S.done = {};
+  saveState();
+  paint();
+}
+
+/* ── 事件 ───────────────────────────────────────────────── */
+document.addEventListener('click', e => {
+  const vt = e.target.closest('.vtab');
+  if (vt){ go({v: vt.dataset.v}); return; }
+  const back = e.target.closest('[data-back]');
+  if (back){ e.preventDefault(); go({v: CURRENT}); return; }
+  const pic = e.target.closest('[data-pick]');
+  if (pic){ e.preventDefault(); go({v: CURRENT, c: pic.dataset.pick}); return; }
+  if (e.target.closest('#start')){ startQuiz(); return; }
+  const opt = e.target.closest('[data-opt]');
+  if (opt){ answer(+opt.dataset.opt); return; }
+  if (e.target.closest('#nextq')){ nextQuestion(); return; }
+  if (e.target.closest('#redo')){ redo(); return; }
+});
+document.addEventListener('input', e => {
+  if (e.target.id !== 'q') return;
+  clearTimeout(qTimer);
+  const val = e.target.value;
+  qTimer = setTimeout(()=>showResults(val), 120);
+});
+document.addEventListener('change', e => {
+  const cb = e.target.closest('input[data-done]');
+  if (cb && S){
+    if (cb.checked) S.done[cb.dataset.done] = 1;
+    else delete S.done[cb.dataset.done];
+    saveState();
+    cb.closest('.step').classList.toggle('done', cb.checked);
+  }
+});
+
+/* ── 渲染 ───────────────────────────────────────────────── */
+async function render(){
+  const p = params();
+  CURRENT = VERSIONS.some(x => x.id === p.v) ? p.v : 'sh';
+  buildTabs();
+  const data = await ensureData(CURRENT);
+  await ensureQuestions();
+  const el = $('#main');
+  if (!p.c){
+    S = null;
+    el.innerHTML = pickHTML(data);
+    window.__diagnose = snapshot();
+    return;
+  }
+  const target = data.nodes.find(n => n.id === p.c) || data.nodes.find(n => String(n.i) === String(p.c));
+  if (!target){
+    S = null;
+    el.innerHTML = `<div class="card"><div class="empty">找不到这个知识点（可能是别的版本的概念）。<a href="#" data-back="1">← 换一个 →</a></div></div>`;
+    window.__diagnose = snapshot();
+    return;
+  }
+  if (!S || S.v !== CURRENT || !S.target || S.target.id !== target.id){
+    const saved = loadSaved(CURRENT, target.id);
+    S = {
+      v: CURRENT, data, target,
+      plan: buildPlan(data, target, QUESTIONS),
+      picks: saved ? (saved.picks || []).slice() : [],
+      done: (saved && saved.done) || {},
+      view: (saved && saved.picks && saved.picks.length) ? 'result' : 'intro',
+      qi: 0,
+    };
+  }
+  paint();
+  window.scrollTo(0, 0);
+}
+
+render();
+</script>
+</body>
+</html>
