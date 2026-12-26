@@ -77,6 +77,20 @@ def to_plain(s: str) -> str:
     return f(s)
 
 
+def short_book_title(t: str) -> str:
+    """教材全称 → 显示用简称（数据源 shanghai-graph.json 里保留全称）。
+
+    实测全称「（根据2022年版课程标准修订）义务教育教科书（五•四学制）•生物学八年级上册」
+    直接拼进难点提示里太长；显示成「生物学八年级上册」就够认。
+    """
+    s = (t or "").strip()
+    s = re.sub(r"^（根据\d{4}年版课程标准修订）", "", s)
+    s = s.replace("义务教育教科书（五•四学制）•", "")
+    s = s.replace("义务教育教科书·", "").replace("普通高中教科书·", "")
+    s = re.sub(r"^[•·]\s*", "", s)
+    return s.strip()
+
+
 def main() -> int:
     if not SG.exists():
         print(f"没有 {SG}，先跑 src/shanghai_graph.py")
@@ -300,7 +314,9 @@ def main() -> int:
                     if not hstem:
                         hstem = to_plain(ex.get("stem", ""))[:90]
             if not bz:
-                bz = b.get("title", "")
+                # 显示层用简称（数据源保留全称）—— 不把「（根据2022年版课程标准修订）
+                # 义务教育教科书（五•四学制）•」整串拼进难点提示
+                bz = short_book_title(b.get("title", ""))
         if fs or gs:
             node_vision[idx_of[n["id"]]] = [fs[:6], gs[:1], bz]
         if hn:
