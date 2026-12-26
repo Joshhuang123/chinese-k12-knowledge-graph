@@ -1266,7 +1266,7 @@
    "name": "page-images-rjb.json",
    "what": "**人教版教材原页图索引**（31 册 / 1,128 页）",
    "use_for": "页图是**从本地教材 PDF 渲染**的（WebP）。页码就是 PDF 的扫描页，与我们的数据源天然对齐",
-   "how_to_use": "按册次取：{[册次]: {扫描页: 'data/pages/…/N.webp'}}；本体在 data/pages/（**入库**，82.1 MB）",
+   "how_to_use": "按册次取：{[册次]: {扫描页: 'data/pages/…/N.webp'}}；本体 82.1 MB 已移出 main（2026-12-26 瘦身）—— 线上在 gh-pages，本地/CI 用 python3 src/fetch_assets.py --pages 拉回",
    "records": 31,
    "unit": "条（顶层对象：键 → 对象）",
    "bytes": 49039,

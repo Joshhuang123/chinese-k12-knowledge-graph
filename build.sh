@@ -33,6 +33,13 @@ FORCE=0
 
 step() { printf '\n\033[1m▶ %s\033[0m\n' "$*"; }
 
+# 0) 静态资源（video/ + data/pages/）—— 2026-12-26 起移出 main，缺了就从线上拉回
+#    （不拉的话 health_check 的 check_learn_site 会找不到 1,878 个页图文件）
+if [ ! -d data/pages ] || [ ! -d video ]; then
+    step "fetch_assets：拉回 video/ + data/pages/（已移出 main）"
+    python3 src/fetch_assets.py --all
+fi
+
 # 1) 上游原件（CC BY-NC-SA，不入库，只下载+验哈希）
 if [ ! -f data/raw/global_KG/edges.json ] || [ "$FORCE" = 1 ]; then
     step "fetch：拉取 K12-KGraph 原件（SHA-256 逐个校验）"

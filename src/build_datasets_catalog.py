@@ -96,7 +96,8 @@ DESC = {
         "页图是**从本地教材 PDF 渲染**的（WebP）。页码就是 PDF 的扫描页，"
         "与我们的数据源天然对齐",
         "按册次取：{[册次]: {扫描页: 'data/pages/…/N.webp'}}；"
-        "本体在 data/pages/（**入库**，82.1 MB）",
+        "本体 82.1 MB 已移出 main（2026-12-26 瘦身）—— 线上在 gh-pages，"
+        "本地/CI 用 python3 src/fetch_assets.py --pages 拉回",
     ),
     "page-offsets.json": (
         "人教版每册的**印刷页码偏移**",

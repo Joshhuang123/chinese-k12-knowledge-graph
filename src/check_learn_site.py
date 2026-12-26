@@ -184,8 +184,11 @@ def main() -> int:
         check(dirish == 0, f"{tag}: 显示页不是目录页",
               f"{dirish} 个是目录页（正文里出现大量「…N 页」条目）")
         if tag == "rjb":
+            hint = ""
+            if missing_file and not (BASE / "data" / "pages").exists():
+                hint = "（data/pages/ 已移出 main —— 先跑 python3 src/fetch_assets.py --pages）"
             check(missing_file == 0, f"{tag}: 页图文件都在磁盘上",
-                  f"{missing_file} 个索引指向的文件不存在")
+                  f"{missing_file} 个索引指向的文件不存在{hint}")
         # 「正文里提到概念」不是硬性要求（有些概念的页图是插图页），
         # 但不能太多 —— 超过 60% 说明页码挑错了
         #
@@ -343,7 +346,8 @@ def main() -> int:
         ghost = sorted(p for p in indexed - on_disk if p.startswith("video/"))
         check(not ghost, "索引里没有指向不存在文件的条目", " | ".join(ghost[:3]))
     else:
-        print("  · 没有成片，跳过解码检查")
+        print("  · 没有成片，跳过解码检查"
+              "（video/ 已移出 main —— 先跑 python3 src/fetch_assets.py --video 可恢复视频校验）")
 
     # ⑧ 三个成品的「去学习页」链接：版本要对、相对路径要对
     #    同一份模板产出两个深度（index.html 在根、viz/知识图谱3D.html 在子目录），
