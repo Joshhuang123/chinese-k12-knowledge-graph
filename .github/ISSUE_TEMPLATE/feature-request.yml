@@ -1,0 +1,29 @@
+name: 功能建议 / 新想法
+description: 想加一个功能、一个数据视角、或者一个 Agent 用法
+title: "[建议] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 你想解决什么问题
+      placeholder: 先说场景（谁、在什么情况下、被什么卡住），再提解法。
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你设想的样子（可选）
+      placeholder: 页面 / 数据字段 / CLI / MCP 工具……怎么用起来顺手？
+  - type: dropdown
+    id: area
+    attributes:
+      label: 和哪块相关
+      options:
+        - 数据层 / 知识图谱
+        - 学习页 / 前置诊断 / 题目
+        - 可视化（三个站）
+        - Agent 接口（kg_query CLI / MCP）
+        - 构建 / CI / 工程
+        - 文档
+        - 其他

@@ -1,0 +1,72 @@
+name: 数据纠错（知识点 / 先修边 / 题目 / 教材位置）
+description: 一线老师、家长、同学发现的数据错误 —— 附上依据，便于复核
+title: "[纠错] "
+labels: ["data-correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢纠错！这个项目把**「公开认错账本」**当护城河（见 `known-issues.md`）——
+        每一条有依据的纠错都会被记下来，能改的改、不能改的写清为什么。
+        **别只写「错了」，写上「依据」**（哪本书、哪一版、哪一页、书上怎么写的）。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 哪一类问题
+      options:
+        - 知识点定义 / 名称
+        - 教材位置（册次 / 章 / 节 / 页）
+        - 先修关系（前置 / 后继 / 方向）
+        - 练一练题目（题干 / 选项 / 答案）
+        - 公式 / 图注转写
+        - 其他
+    validations:
+      required: true
+  - type: dropdown
+    id: version
+    attributes:
+      label: 哪个版本
+      options:
+        - 沪教版 / 沪科版（sh）
+        - 人教版 · 初中高中（rjb）
+        - 小学科学（kx）
+        - 不确定 / 多个版本
+    validations:
+      required: true
+  - type: input
+    id: concept
+    attributes:
+      label: 知识点名称或 id
+      placeholder: 如：二次函数 / math_9a_rjb_cpt16（页面地址栏 ?c= 后面那串也是 id）
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: 现在显示的是什么
+      placeholder: 页面 / 数据里现在的样子（可以直接复制过来）
+    validations:
+      required: true
+  - type: textarea
+    id: expect
+    attributes:
+      label: 应该是什么 + 依据
+      placeholder: |
+        请写清依据：教材书名 / 出版社 / 版次 / 页码 / 原话；
+        有教材那一页的照片或截图更好（直接拖进来）。
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: 依据出处（可选，一行）
+      placeholder: 例：人教版 数学 九上 第 2 页「……」；或沪教版 七上 27.1
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我先搜过 known-issues.md，没有记过这条
+          required: false
+        - label: 我知道这是个公益性的离线数据项目，维护者会核实后再改
+          required: false
