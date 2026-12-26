@@ -147,15 +147,19 @@ def is_def_shape(t: str) -> bool:
     「哪一句是定义」这种题，四个选项都必须是定义句才成立。
     """
     # 「被称为」不算（见 DEF_VERB 注释）
-    tt = t.replace("被称为", "被称为")
     pos = -1
     for v in DEF_VERB:
-        i = tt.find(v)
-        if i >= 0 and (pos < 0 or i < pos):
+        # 同一个动词句里可能出现多次（「被称为…；称为…」）——
+        # 只 find 一次的话，前面那个「被称为」会把后面真正的「称为」挡掉。
+        i = t.find(v)
+        while i >= 0:
             # 「被称为X」里的「称为」不算
-            if v == "称为" and i > 0 and tt[i - 1] == "被":
+            if v == "称为" and i > 0 and t[i - 1] == "被":
+                i = t.find(v, i + 1)
                 continue
-            pos = i
+            if pos < 0 or i < pos:
+                pos = i
+            break
     return pos >= 0 and pos >= len(t) * 0.45
 
 

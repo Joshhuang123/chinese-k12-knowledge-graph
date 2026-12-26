@@ -24,6 +24,7 @@ on:
       - "data/**"
       - "viz/**"
       - "build.sh"
+      - "build-shanghai.sh"
       - ".github/workflows/validate.yml"
   schedule:
     - cron: "17 3 * * 1"   # 每周一 03:17 UTC
@@ -80,11 +81,35 @@ jobs:
           print("✓ 校验通过（仅剩在册的上游环问题）")
           PY
 
+      - name: 教材标的难点（build_viz 的 hard 层输入，不入库）
+        run: python3 src/explore_difficulty.py
+
       - name: 重建主可视化
         run: python3 src/build_viz.py
 
       - name: 上线体检（数据层 / 构建层 / 判别力自检）
         run: python3 src/health_check.py
+
+      # ── 上海版 / 小学科学 / 学习页 链（2026-12-26 外部审查补）─────────
+      # 以前 validate.yml 与 build.sh 只走主链：build-shanghai.sh、
+      # check_shanghai.py、test_shanghai_*.mjs、angles.html、shanghai-quality.html
+      # 都没人跑 —— latex_plain 漏转、质量页裸 Markdown 才不会红。
+      - name: 重建上海版并跑上海/小学科学/学习卡校验
+        run: |
+          ./build-shanghai.sh
+          python3 src/check_kx.py
+          python3 src/check_lesson_scripts.py
+          python3 src/check_learn_cards.py
+
+      - name: 全站页面文本体检（LaTeX 残留 / 裸 Markdown / 死链）
+        run: python3 src/check_page_text.py
+
+      - name: 浏览器端到端测试（上海站 · 上海选书 · 学习页 · 数据一览）
+        run: |
+          node src/test_shanghai_books.mjs
+          node src/test_shanghai_site.mjs
+          node src/test_learn_site.mjs
+          node src/test_data_browser.mjs
 
       - name: 留档（校验报告 + 环剪枝账本）
         uses: actions/upload-artifact@v4

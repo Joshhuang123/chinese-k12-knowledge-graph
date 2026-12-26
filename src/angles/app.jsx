@@ -1,7 +1,8 @@
 import React,{useState,useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
 const target='math_7b_rjb_cpt4',home='learn.html?v='
-const fresh={stage:0,pick:null,angle:16,tries:[[],[],[]],edition:new URLSearchParams(location.search).get('v')==='rjb'?0:1}
+const urlV=new URLSearchParams(location.search).get('v')
+const fresh={stage:0,pick:null,angle:16,tries:[[],[],[]],edition:urlV==='rjb'?0:1}
 const lessons=[
  ['哪一个角和 ∠1 是同位角？','斜线 t 截两条直线。先找到两个交点，再比较角的位置。',['∠3','∠5','∠6','∠7'],1,['∠3 和 ∠1 在同一个交点，是对顶角。先沿 t 走到另一个交点。','两个角在 t 的同一侧，也分别在各自直线的上方。即使两条线不平行，它们仍是同位角。','∠6 跑到了 t 的另一侧。沿着 t 移到第二个交点，别换边。','∠7 和 ∠1 是外错角。它们在 t 的不同侧。']],
  ['同位角一定相等吗？','拖动下方滑杆，让直线 b 转动。观察两个着色的角，再选出正确的说法。',['同位角总是相等','只有 a ∥ b 时才相等','不平行时就不再是同位角'],1,['把 b 转到 16°。你会看到两个角的位置仍然对应，角度却不同。','同位角描述的是位置。当两条直线平行时，同位角相等。反过来，如果一对同位角相等，就能判定两直线平行。','直线 b 转动时，同侧、同方位的关系一直都在。角度变了，名称仍然成立。']],
@@ -25,7 +26,21 @@ function Figure({s}){
  <text x={x(14)+12} y="22" className="var" fill="#0a807e">t</text></svg>
 }
 function App(){
- const [s,set]=useState(()=>{try{return {...(JSON.parse(localStorage.getItem('angles-v1'))||fresh),edition:fresh.edition}}catch{return fresh}})
+ const [s,set]=useState(()=>{
+  // 本地缓存可能是脏的（旧结构 / 被手改过）—— **逐项校验，坏的那项回默认**。
+  // 原来整个信任：stage 越界会让 lessons[i] 解构出 undefined，页面直接白屏。
+  try{
+   const raw=JSON.parse(localStorage.getItem('angles-v1'))||{}
+   const stage=Number.isInteger(raw.stage)&&raw.stage>=0&&raw.stage<lessons.length?raw.stage:0
+   const opts=lessons[stage][2]
+   const pick=Number.isInteger(raw.pick)&&raw.pick>=0&&raw.pick<opts.length?raw.pick:null
+   const angle=typeof raw.angle==='number'&&Number.isFinite(raw.angle)?Math.max(-20,Math.min(20,raw.angle)):fresh.angle
+   const tries=Array.isArray(raw.tries)&&raw.tries.length===3&&raw.tries.every(t=>Array.isArray(t)&&t.every(n=>Number.isInteger(n)&&n>=0&&n<4))?raw.tries:[[],[],[]]
+   // URL 带了 ?v= 以 URL 为准（从学习页点进来要对版本）；没带就沿用上次手选的版本
+   const edition=urlV?(urlV==='rjb'?0:1):(raw.edition===0||raw.edition===1?raw.edition:fresh.edition)
+   return {stage,pick,angle,tries,edition}
+  }catch{return fresh}
+ })
  const [teach,show]=useState(false)
  useEffect(()=>{try{localStorage.setItem('angles-v1',JSON.stringify(s))}catch{}},[s])
  const {stage:i,pick:p,angle:a,edition:e}=s, [title,tip,opts,ok,why]=lessons[i]

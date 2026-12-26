@@ -46,16 +46,23 @@ ok(shown > 0 && shown < n, `搜「先修边」筛出 ${shown} / ${n} 个`);
 const cnt = await page.$eval('#cnt', e => e.textContent);
 ok(cnt.includes('先修边'), `计数行更新了（${cnt}）`);
 
+// 清空输入框要可靠：`click({clickCount:3})` 在 Chrome 里**选不中整行**（
+// 中文输入/无头模式下实测只选中一部分，旧词会跟新词黏在一起 → 搜不到 → 误报）。
+// 用 DOM 的 select() 全选后再输入，跨平台稳定。
+const setQuery = async (text) => {
+  await page.focus('#q');
+  await page.$eval('#q', el => el.select());
+  await page.keyboard.type(text);
+};
+
 console.log('\n【4】搜不到的不该显示');
-await page.click('#q', { clickCount: 3 });
-await page.type('#q', 'zzzz不存在的东西');
+await setQuery('zzzz不存在的东西');
 await new Promise(r => setTimeout(r, 300));
 const shown0 = await page.$$eval('.ds', els => els.filter(e => e.style.display !== 'none').length);
 ok(shown0 === 0, `搜不存在的词 → 显示 0 个（实际 ${shown0}）`);
 
 console.log('\n【5】展开样本');
-await page.click('#q', { clickCount: 3 });
-await page.type('#q', 'learn-cards');
+await setQuery('learn-cards');
 await new Promise(r => setTimeout(r, 300));
 await page.click('.ds:not([style*="none"]) summary');
 await new Promise(r => setTimeout(r, 200));

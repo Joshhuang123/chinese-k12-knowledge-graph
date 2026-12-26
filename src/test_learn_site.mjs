@@ -101,11 +101,19 @@ console.log('\n[1b] 学习页标题字形必须显式声明');
     const el = document.querySelector('.hero h1');
     if (!el) return { missing: true };
     const cs = getComputedStyle(el);
+    // **不写死某一台机器上装了的字体** —— 声明栈第一项 Songti SC 在 macOS 有、
+    // Linux/CI 没有（回退到 Noto Serif CJK SC）。判据是「渲染结果 = 声明栈里
+    // 实际可用的那一款」，而不是「= Songti SC」。
+    const fams = cs.fontFamily.split(',').map(s => s.trim());
+    const named = fams
+      .filter(f => !/^(serif|sans-serif|monospace|system-ui|ui-serif)$/i.test(f))
+      .map(f => ({ f, fp: fp(f) }));
+    const actual = fp(cs.fontFamily);
     return {
       sans: fp('sans-serif'),
-      song: fp('"Songti SC"'),
-      actual: fp(cs.fontFamily),
+      actual,
       decl: cs.fontFamily,
+      hit: named.find(x => x.fp === actual) || null,
       size: cs.fontSize,
       weight: cs.fontWeight,
       text: el.textContent || '',
@@ -113,9 +121,10 @@ console.log('\n[1b] 学习页标题字形必须显式声明');
   });
   ok(!res.missing, '首页有 hero 大标题');
   if (!res.missing) {
-    ok(res.sans !== res.song, '基准成立：sans-serif 与中文衬线在本页渲染成不同字形');
+    ok(res.hit ? res.sans !== res.hit.fp : true,
+       '基准成立：sans-serif 与中文字体在本页渲染成不同字形');
     ok(/^\s*["']Songti SC["']/.test(res.decl), 'hero 大标题显式声明了中文字体', res.decl);
-    ok(res.actual === res.song, 'hero 大标题渲染结果 = 声明的那款字', res.decl);
+    ok(!!res.hit, `hero 大标题渲染结果 = 声明栈里的那款字${res.hit ? '（' + res.hit.f + '）' : ''}`, res.decl);
     const first = res.decl.split(',')[0].trim();
     ok(!/DM Serif|Georgia|Times/i.test(first), '声明栈第一项不是西文字体', first);
     ok(Number.parseFloat(res.size) >= 34, `大标题字号撑得住首屏（${res.size}）`);
