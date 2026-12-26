@@ -70,6 +70,9 @@ cat data/DATASETS.json      # 机器可读（含每个数据集的字段表和�
 | 「用自己的话问教材」 | Milvus 层（**可选**，见九之四） |
 
 字段说明和取用示例在 [`docs/agent-data.md`](docs/agent-data.md)。
+**想让 agent 直接查**：`python3 src/kg_query.py search "二次函数" --version sh`，或
+`python3 src/kg_query.py mcp` 当 stdio MCP Server 挂上（零依赖只读 CLI + MCP，工具：
+`kg_search` / `kg_card` / `kg_prereq_closure` / `kg_questions`，详见 agent-data.md）。
 
 ---
 
