@@ -35,6 +35,7 @@ BASE = pathlib.Path(__file__).resolve().parent.parent
 PAGES = [
     "index.html", "shanghai.html", "kx.html", "learn.html", "data.html",
     "quality.html", "shanghai-quality.html", "shanghai-books.html", "angles.html",
+    "diagnose.html",
 ]
 LEARN_JS = ["data/learn-rjb.js", "data/learn-sh.js", "data/learn-kx.js"]
 

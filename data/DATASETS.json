@@ -843,9 +843,9 @@
    "what": "**可自动判分的练习题**（从教材原话 / 图谱定义反推）",
    "use_for": "学习页「练一练」的题库。题源区分图谱定义和教材原句",
    "how_to_use": "按 edition 和 nodeId 绑定，同名概念不可混用；type=choice 时 options + answer 是可判分的选项",
-   "records": 415,
+   "records": 468,
    "unit": "行（jsonl，一行一条）",
-   "bytes": 308834,
+   "bytes": 339818,
    "format": "jsonl（每行一条）",
    "fields": [
     "id",
