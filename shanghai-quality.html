@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上海版 · 数据质量</title>
+<style>
+:root{--bg:#0b0c10;--panel:#14171e;--line:#242a35;--fg:#e8ebf2;--muted:#8b93a7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:15px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:38px 22px 70px}
+h1{font-size:30px;margin:0 0 6px;font-weight:700}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 26px}
+a{color:#7fd3ff}
+.nav{margin-bottom:26px;font-size:13px}
+.nav a{margin-right:16px;text-decoration:none;color:#7fd3ff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:11px;margin-bottom:34px}
+.c{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px}
+.c .lab{font-size:11.5px;color:var(--muted)}
+.c .num{font:700 27px/1.25 ui-monospace,SFMono-Regular,Menlo,monospace;color:#ff3d7f}
+.c .sub{font-size:11px;margin:3px 0 0}
+h2{font-size:19px;margin:34px 0 6px;padding-top:18px;border-top:1px solid var(--line)}
+.note{color:var(--muted);font-size:12.5px;margin:0 0 13px;line-height:1.75}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:8px}
+th{text-align:left;font-weight:600;color:#9fb0c8;border-bottom:1px solid var(--line);
+  padding:7px 9px;font-size:11.5px;white-space:nowrap}
+td{padding:6px 9px;border-bottom:1px solid #191d25;vertical-align:top}
+td.empty{color:#6b7488;text-align:center;padding:16px}
+tr:hover td{background:rgba(255,255,255,.025)}
+.bar{display:inline-block;width:70px;height:5px;background:#22262f;border-radius:3px;overflow:hidden;margin-right:7px;vertical-align:1px}
+.bar i{display:block;height:100%;background:#7fd3ff}
+.foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12px;line-height:1.9}
+code{background:#191d25;padding:1px 5px;border-radius:4px;font-size:11.5px}
+</style></head>
+<body><div class="wrap">
+<h1>上海版 · 数据质量</h1>
+<p class="sub">这个站的数据是<b>从上海教材本身长出来的</b>（国家中小学智慧教育平台的页图 +
+视觉模型 + 视觉层读的目录）。仅对已校准页码的书归集单元难点。未校准或没有命中不代表没有难点。</p>
+<div class="nav">
+  <a href="./shanghai-books.html">按册查证</a>
+  <a href="./shanghai.html">← 上海版站点</a>
+  <a href="./index.html">主站</a>
+  <a href="./quality.html">主站数据质量</a>
+</div>
+
+<div class="cards"><div class="c"><div class="lab">沪教概念</div><div class="num">2,994</div><div class="sub">教材页面上认出来的</div></div><div class="c"><div class="lab">教材位置</div><div class="num">1,916</div><div class="sub">能定位到章/节/页</div></div><div class="c"><div class="lab">带教材公式</div><div class="num">1,706</div><div class="sub">书-概念对</div></div><div class="c"><div class="lab">带教材图注</div><div class="num">2,289</div><div class="sub">书-概念对</div></div><div class="c"><div class="lab">带教材原话</div><div class="num">345</div><div class="sub">教材自己写的定义句</div></div><div class="c"><div class="lab">带教材难点</div><div class="num">1,773</div><div class="sub">书-概念对</div></div><div class="c"><div class="lab">含思考题等的单元</div><div class="num">445</div><div class="sub">可定位且已有概念</div></div></div>
+
+<h2>内容缺口地图：教材标了难点，而图谱前置薄</h2>
+<p class="note">
+两个信号都是一手的：<b>教材标的难点</b>是教材编委会自己标的「思考」「探究」框；
+<b>图谱的先修覆盖</b>是那个概念在图谱里的前置闭包里有多少是「0 前置」——
+图谱在这一片是空的。<br>
+<b>教材标了难点、图谱前置薄 = 最该补内容的地方。</b>
+排序按「教材难点数 ×（1 − 前置覆盖率）」从高到低 —— 教材标得越难、图谱前置越薄，越靠前。
+</p>
+<table class=""><thead><tr><th>册</th><th>节</th><th>教材标难点</th><th>概念</th><th>0前置</th><th>前置覆盖</th></tr></thead><tbody><tr><td>沪科版 1a</td><td>感官怎样发挥作用</td><td><b style="color:#ff9db8">11</b></td><td>1</td><td>1</td><td><span class="bar"><i style="width:0%"></i></span> 0.00</td></tr><tr><td>沪科版 8</td><td>走进化学实验室</td><td><b style="color:#ff9db8">16</b></td><td>16</td><td>9</td><td><span class="bar"><i style="width:43%"></i></span> 0.44</td></tr><tr><td>沪科版 1a</td><td>怎样给物体分类</td><td><b style="color:#ff9db8">6</b></td><td>1</td><td>1</td><td><span class="bar"><i style="width:0%"></i></span> 0.00</td></tr><tr><td>沪科版 5a</td><td>如何实现人与自然和谐相处</td><td><b style="color:#ff9db8">11</b></td><td>2</td><td>1</td><td><span class="bar"><i style="width:50%"></i></span> 0.50</td></tr><tr><td>沪科版 8</td><td>氧气和二氧化碳的制备</td><td><b style="color:#ff9db8">10</b></td><td>16</td><td>8</td><td><span class="bar"><i style="width:50%"></i></span> 0.50</td></tr><tr><td>沪科版 5a</td><td>疾病对健康生活有怎样的影响</td><td><b style="color:#ff9db8">9</b></td><td>2</td><td>1</td><td><span class="bar"><i style="width:50%"></i></span> 0.50</td></tr><tr><td>沪科版 5a</td><td>生命活动需要哪些营养物质</td><td><b style="color:#ff9db8">13</b></td><td>3</td><td>1</td><td><span class="bar"><i style="width:66%"></i></span> 0.67</td></tr><tr><td>沪科版 9</td><td>探究物质的溶解性</td><td><b style="color:#ff9db8">10</b></td><td>15</td><td>6</td><td><span class="bar"><i style="width:60%"></i></span> 0.60</td></tr><tr><td>沪教版 6a</td><td>线段</td><td><b style="color:#ff9db8">4</b></td><td>2</td><td>2</td><td><span class="bar"><i style="width:0%"></i></span> 0.00</td></tr><tr><td>沪教版 8a</td><td>人体主要的感觉器官</td><td><b style="color:#ff9db8">6</b></td><td>5</td><td>3</td><td><span class="bar"><i style="width:40%"></i></span> 0.40</td></tr><tr><td>沪教版 9a</td><td>城市原点</td><td><b style="color:#ff9db8">7</b></td><td>4</td><td>2</td><td><span class="bar"><i style="width:50%"></i></span> 0.50</td></tr><tr><td>沪科版 9</td><td>认识酸、碱、盐的性质与应用</td><td><b style="color:#ff9db8">11</b></td><td>22</td><td>7</td><td><span class="bar"><i style="width:68%"></i></span> 0.68</td></tr><tr><td>沪科版 9</td><td>防止金属腐蚀的措施</td><td><b style="color:#ff9db8">12</b></td><td>18</td><td>5</td><td><span class="bar"><i style="width:72%"></i></span> 0.72</td></tr><tr><td>沪教版 6a</td><td>你的膳食健康吗？</td><td><b style="color:#ff9db8">5</b></td><td>3</td><td>2</td><td><span class="bar"><i style="width:33%"></i></span> 0.33</td></tr><tr><td>沪科版 bx2</td><td>化学反应速率</td><td><b style="color:#ff9db8">8</b></td><td>5</td><td>2</td><td><span class="bar"><i style="width:60%"></i></span> 0.60</td></tr><tr><td>沪科版 9</td><td>初识酸和碱</td><td><b style="color:#ff9db8">9</b></td><td>17</td><td>6</td><td><span class="bar"><i style="width:64%"></i></span> 0.65</td></tr><tr><td>沪科版 9</td><td>学会定量表示溶液的组成</td><td><b style="color:#ff9db8">8</b></td><td>13</td><td>5</td><td><span class="bar"><i style="width:61%"></i></span> 0.61</td></tr><tr><td>沪教版 6b</td><td>中国的能源生产与消费</td><td><b style="color:#ff9db8">6</b></td><td>2</td><td>1</td><td><span class="bar"><i style="width:50%"></i></span> 0.50</td></tr><tr><td>沪教版 1a</td><td>认识图形</td><td><b style="color:#ff9db8">3</b></td><td>1</td><td>1</td><td><span class="bar"><i style="width:0%"></i></span> 0.00</td></tr><tr><td>沪教版 1b</td><td>100以内数的加减法（一）</td><td><b style="color:#ff9db8">3</b></td><td>2</td><td>2</td><td><span class="bar"><i style="width:0%"></i></span> 0.00</td></tr><tr><td>沪教版 7b</td><td>生物的基本分类单位</td><td><b style="color:#ff9db8">10</b></td><td>7</td><td>2</td><td><span class="bar"><i style="width:71%"></i></span> 0.71</td></tr><tr><td>沪教版 7a</td><td>植物的光合作用</td><td><b style="color:#ff9db8">8</b></td><td>3</td><td>1</td><td><span class="bar"><i style="width:66%"></i></span> 0.67</td></tr><tr><td>沪科版 9</td><td>调节土壤酸碱性与施用营养元素</td><td><b style="color:#ff9db8">9</b></td><td>21</td><td>6</td><td><span class="bar"><i style="width:71%"></i></span> 0.71</td></tr><tr><td>沪科版 bx1</td><td>项目学习活动 如何测定硫酸铜晶体中结晶水的含量</td><td><b style="color:#ff9db8">3</b></td><td>5</td><td>4</td><td><span class="bar"><i style="width:20%"></i></span> 0.20</td></tr><tr><td>沪教版 7b</td><td>动物的特征及类群</td><td><b style="color:#ff9db8">30</b></td><td>13</td><td>1</td><td><span class="bar"><i style="width:92%"></i></span> 0.92</td></tr><tr><td>沪教版 6a</td><td>角</td><td><b style="color:#ff9db8">8</b></td><td>7</td><td>2</td><td><span class="bar"><i style="width:71%"></i></span> 0.71</td></tr><tr><td>沪教版 7a</td><td>因式分解的方法</td><td><b style="color:#ff9db8">11</b></td><td>5</td><td>1</td><td><span class="bar"><i style="width:80%"></i></span> 0.80</td></tr><tr><td>沪科版 8</td><td>水的自然循环与人工净化</td><td><b style="color:#ff9db8">5</b></td><td>16</td><td>7</td><td><span class="bar"><i style="width:56%"></i></span> 0.56</td></tr><tr><td>沪教版 8a</td><td>食物的消化和吸收</td><td><b style="color:#ff9db8">16</b></td><td>22</td><td>3</td><td><span class="bar"><i style="width:86%"></i></span> 0.86</td></tr><tr><td>沪科版 8</td><td>化学反应中各物质间的定量关系</td><td><b style="color:#ff9db8">7</b></td><td>13</td><td>4</td><td><span class="bar"><i style="width:69%"></i></span> 0.69</td></tr><tr><td>沪科版 9</td><td>调控燃烧的方法</td><td><b style="color:#ff9db8">9</b></td><td>13</td><td>3</td><td><span class="bar"><i style="width:76%"></i></span> 0.77</td></tr><tr><td>沪教版 7a</td><td>生物体的构成</td><td><b style="color:#ff9db8">13</b></td><td>19</td><td>3</td><td><span class="bar"><i style="width:84%"></i></span> 0.84</td></tr><tr><td>沪科版 8</td><td>跨学科实践活动 水质检测及自制净水器</td><td><b style="color:#ff9db8">3</b></td><td>3</td><td>2</td><td><span class="bar"><i style="width:33%"></i></span> 0.33</td></tr><tr><td>沪教版 8a</td><td>实数</td><td><b style="color:#ff9db8">8</b></td><td>8</td><td>2</td><td><span class="bar"><i style="width:75%"></i></span> 0.75</td></tr><tr><td>沪教版 7b</td><td>生物的分类等级</td><td><b style="color:#ff9db8">5</b></td><td>5</td><td>2</td><td><span class="bar"><i style="width:60%"></i></span> 0.60</td></tr><tr><td>沪科版 bx2</td><td>化工生产</td><td><b style="color:#ff9db8">5</b></td><td>5</td><td>2</td><td><span class="bar"><i style="width:60%"></i></span> 0.60</td></tr><tr><td>沪科版 8</td><td>跨学科实践活动 基于特定需求设计和制作简易供氧器</td><td><b style="color:#ff9db8">4</b></td><td>4</td><td>2</td><td><span class="bar"><i style="width:50%"></i></span> 0.50</td></tr><tr><td>沪教版 8b</td><td>科学饮食与人体健康</td><td><b style="color:#ff9db8">4</b></td><td>2</td><td>1</td><td><span class="bar"><i style="width:50%"></i></span> 0.50</td></tr><tr><td>沪科版 bx1</td><td>氮及其重要化合物</td><td><b style="color:#ff9db8">4</b></td><td>8</td><td>4</td><td><span class="bar"><i style="width:50%"></i></span> 0.50</td></tr><tr><td>沪教版 8a</td><td>疫苗与免疫</td><td><b style="color:#ff9db8">9</b></td><td>9</td><td>2</td><td><span class="bar"><i style="width:77%"></i></span> 0.78</td></tr></tbody></table>
+
+<h2>概念覆盖缺口：教材标了难点，图谱里一个概念都没有</h2>
+<p class="note">
+这是<b>另一回事</b>：不是「这个概念的前置没标」，是<b>图谱里根本没有这个概念</b> ——
+教材教了，数据里没有。往回看三行：先补概念，再谈前置。
+</p>
+<table class=""><thead><tr><th>册</th><th>节</th><th>教材标难点</th><th>认出概念</th></tr></thead><tbody><tr><td>沪科版 1a</td><td>天气变化会带来哪些影响</td><td><b style="color:#ff9db8">12</b></td><td>0</td></tr><tr><td>沪教版 1b</td><td>长度的比较与测量</td><td><b style="color:#ff9db8">11</b></td><td>0</td></tr><tr><td>沪教版 1b</td><td>100以内的数</td><td><b style="color:#ff9db8">10</b></td><td>0</td></tr><tr><td>沪科版 1a</td><td>走进科学课</td><td><b style="color:#ff9db8">9</b></td><td>0</td></tr><tr><td>沪科版 1a</td><td>冬天里会发生什么</td><td><b style="color:#ff9db8">9</b></td><td>0</td></tr><tr><td>沪科版 1a</td><td>怎样比较长短和轻重</td><td><b style="color:#ff9db8">8</b></td><td>0</td></tr><tr><td>沪教版 7b</td><td>积木可以叠多远？</td><td><b style="color:#ff9db8">8</b></td><td>0</td></tr><tr><td>沪科版 1a</td><td>人有哪些感官</td><td><b style="color:#ff9db8">7</b></td><td>0</td></tr><tr><td>沪科版 1a</td><td>怎样观察动植物</td><td><b style="color:#ff9db8">6</b></td><td>0</td></tr><tr><td>沪科版 1a</td><td>动植物与我们的生活有什么关系</td><td><b style="color:#ff9db8">6</b></td><td>0</td></tr><tr><td>沪科版 1a</td><td>天气现象有哪些</td><td><b style="color:#ff9db8">6</b></td><td>0</td></tr><tr><td>沪教版 1b</td><td>身体上的尺子</td><td><b style="color:#ff9db8">6</b></td><td>0</td></tr><tr><td>沪科版 1a</td><td>物体有哪些特征</td><td><b style="color:#ff9db8">5</b></td><td>0</td></tr><tr><td>沪科版 1a</td><td>秋天里会发生什么</td><td><b style="color:#ff9db8">5</b></td><td>0</td></tr><tr><td>沪教版 2a</td><td>欢乐购物街</td><td><b style="color:#ff9db8">5</b></td><td>0</td></tr><tr><td>沪科版 1a</td><td>制作并展示</td><td><b style="color:#ff9db8">4</b></td><td>0</td></tr><tr><td>沪教版 2a</td><td>100以内的加减法（二）</td><td><b style="color:#ff9db8">4</b></td><td>0</td></tr><tr><td>沪教版 5a</td><td>课间体育活动</td><td><b style="color:#ff9db8">4</b></td><td>0</td></tr><tr><td>沪教版 7a</td><td>从传统连续纹样到现代镶嵌图案</td><td><b style="color:#ff9db8">4</b></td><td>0</td></tr><tr><td>沪教版 7a</td><td>制订“阅读之星”评选方案</td><td><b style="color:#ff9db8">4</b></td><td>0</td></tr><tr><td>沪教版 xzxbx3</td><td>水葫芦的生长</td><td><b style="color:#ff9db8">4</b></td><td>0</td></tr><tr><td>沪科版 1a</td><td>你认识哪些动植物</td><td><b style="color:#ff9db8">3</b></td><td>0</td></tr><tr><td>沪教版 2a</td><td>我的学校我的家</td><td><b style="color:#ff9db8">3</b></td><td>0</td></tr><tr><td>沪教版 2b</td><td>两位数与三位数的加减法</td><td><b style="color:#ff9db8">3</b></td><td>0</td></tr><tr><td>沪教版 xzxbx3</td><td>刹车距离</td><td><b style="color:#ff9db8">3</b></td><td>0</td></tr><tr><td>沪教版 xzxbx3</td><td>易拉罐的设计</td><td><b style="color:#ff9db8">3</b></td><td>0</td></tr><tr><td>沪教版 1a</td><td>20以内的数</td><td><b style="color:#ff9db8">2</b></td><td>0</td></tr><tr><td>沪教版 1a</td><td>20以内数的加减法（一）</td><td><b style="color:#ff9db8">2</b></td><td>0</td></tr><tr><td>沪科版 1a</td><td>明确任务并设计方案</td><td><b style="color:#ff9db8">2</b></td><td>0</td></tr><tr><td>沪教版 6a</td><td>有理数的乘方</td><td><b style="color:#ff9db8">2</b></td><td>0</td></tr></tbody></table>
+
+<h2>认出来特别少的书</h2>
+<p class="note">
+这些书在平台上，但<b>图谱里没有对应的概念</b>，所以认不出来。
+不是我们没做，是<b>上游的覆盖范围到不了那么细</b> ——
+比如小学科学的「水的三态」「植物的根」「磁铁」，K12-KGraph 里查不到。
+</p>
+<table class=""><thead><tr><th>书</th><th>版别</th><th>学科</th><th>认出概念</th><th>页数</th></tr></thead><tbody><tr><td>普通高中教科书·数学必修 第四册</td><td>沪教版</td><td>数学</td><td><b>1</b></td><td>56</td></tr><tr><td>（根据2022年版课程标准修订）义务教育教科书（五•四学制）•科学一年级上册</td><td>沪科版</td><td>科学</td><td><b>1</b></td><td>94</td></tr><tr><td>（根据2022年版课程标准修订）义务教育教科书（五•四学制）•科学二年级上册</td><td>沪科版</td><td>科学</td><td><b>3</b></td><td>86</td></tr><tr><td>（根据2022年版课程标准修订）义务教育教科书（五•四学制）•科学二年级下册</td><td>沪科版</td><td>科学</td><td><b>4</b></td><td>86</td></tr><tr><td>普通高中教科书·数学选择性必修 第三册</td><td>沪教版</td><td>数学</td><td><b>5</b></td><td>50</td></tr><tr><td>（根据2022年版课程标准修订）义务教育教科书（五•四学制）•科学一年级下册</td><td>沪科版</td><td>科学</td><td><b>5</b></td><td>94</td></tr><tr><td>（根据2022年版课程标准修订）义务教育教科书（五•四学制）•数学一年级上册</td><td>沪教版</td><td>数学</td><td><b>6</b></td><td>91</td></tr><tr><td>（根据2022年版课程标准修订）义务教育教科书（五•四学制）•数学二年级上册</td><td>沪教版</td><td>数学</td><td><b>6</b></td><td>104</td></tr><tr><td>（根据2022年版课程标准修订）义务教育教科书（五•四学制）•科学五年级上册</td><td>沪科版</td><td>科学</td><td><b>6</b></td><td>102</td></tr><tr><td>（根据2022年版课程标准修订）义务教育教科书（五•四学制）•数学二年级下册</td><td>沪教版</td><td>数学</td><td><b>7</b></td><td>99</td></tr><tr><td>（根据2022年版课程标准修订）义务教育教科书（五•四学制）•数学一年级下册</td><td>沪教版</td><td>数学</td><td><b>9</b></td><td>94</td></tr><tr><td>（根据2022年版课程标准修订）义务教育教科书（五•四学制）•科学四年级上册</td><td>沪科版</td><td>科学</td><td><b>10</b></td><td>90</td></tr><tr><td>（根据2022年版课程标准修订）义务教育教科书（五•四学制）•科学三年级上册</td><td>沪科版</td><td>科学</td><td><b>13</b></td><td>102</td></tr><tr><td>（根据2022年版课程标准修订）义务教育教科书（五•四学制）•科学六年级下册</td><td>沪科版</td><td>科学</td><td><b>17</b></td><td>94</td></tr><tr><td>（根据2022年版课程标准修订）义务教育教科书（五•四学制）•数学三年级上册</td><td>沪教版</td><td>数学</td><td><b>19</b></td><td>124</td></tr><tr><td>（根据2022年版课程标准修订）义务教育教科书（五•四学制）•数学四年级上册</td><td>沪教版</td><td>数学</td><td><b>19</b></td><td>126</td></tr></tbody></table>
+
+<div class="foot">
+这一页的数字全部现算，脚本在 <code>src/build_shanghai_quality.py</code>；
+人读账本在 <code>docs/shanghai-difficulty.md</code>。<br>
+原始数据一个字节未改，问题逐条记在 <code>known-issues.md</code>。
+</div>
+</div></body></html>
