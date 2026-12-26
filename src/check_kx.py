@@ -25,6 +25,7 @@ import re
 import sys
 
 BASE = pathlib.Path(__file__).resolve().parent.parent
+MASK_TXT = "＿＿"
 KG = BASE / "data" / "kx-graph.json"
 TOC = BASE / "data" / "kx-toc.json"
 SEC = BASE / "data" / "kx-sections.json"
@@ -154,6 +155,28 @@ def main() -> int:
     sz = kg.get("srczh", [])
     chk(len(sz) > 8 and sz[7] != sz[8],
         f"来源码 7 和 8 是两档不同的说法：{sz[7:9]}")
+
+    print("\n── 9. 小学科学题库 ──")
+    # 2026-12-26：kx 之前一道题都没有（415 道里 kx = 0）。
+    # 现在从教材摘要出题，这里守住「非空 + 选项/答案对 + 题干不泄露」。
+    qp = BASE / "data" / "learn-questions.jsonl"
+    qs = ([json.loads(l) for l in qp.read_text(encoding="utf-8").splitlines() if l.strip()]
+          if qp.exists() else [])
+    kxq = [q for q in qs if q.get("edition") == "kx"]
+    chk(len(kxq) >= 20, f"kx 练习题非空（{len(kxq)} 道）")
+    badq = []
+    for q in kxq:
+        opts = q.get("options") or []
+        ans = q.get("answer") or ""
+        if ans not in "ABCD" or "ABCD".index(ans) >= len(opts):
+            badq.append(q.get("id"))
+            continue
+        if len(opts) != 4 or len(set(opts)) != 4 or opts["ABCD".index(ans)] != q.get("concept"):
+            badq.append(q.get("id"))
+        elif q.get("concept") in (q.get("stem") or "").replace(MASK_TXT, ""):
+            badq.append(str(q.get("id")) + ":leak")
+    chk(not badq, f"{len(kxq)} 道 kx 题的选项/答案/不泄题都对"
+        + (f"（有问题：{badq[:3]}）" if badq else ""))
 
     print("\n" + "=" * 60)
     print(f"通过 {len(OK)} · 失败 {len(BAD)}")

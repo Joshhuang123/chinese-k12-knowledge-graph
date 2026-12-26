@@ -20,7 +20,7 @@
 | `data/quote-repairs.json` | 引文的最终判定缓存 | 15,282 | 1 MB | 顶层是 {缓存键: {q, kind, ev}}；缓存键 = “版本#概念id#… |
 | `data/concept-text.jsonl` | 概念的教材原话，一个概念一条（人教版） | 1,361 | 1 MB | 按 id 或 name 取；quotes 里有原话，quoteKinds 标了哪… |
 | `data/kx-ocr.jsonl` | 小学科学教材的OCR 正文 | 1,036 | 646 KB | 按 id 取 |
-| `data/learn-questions.jsonl` | 可自动判分的练习题（从教材原话 / 图谱定义反推） | 415 | 302 KB | 按 edition 和 nodeId 绑定，同名概念不可混用；type=choi… |
+| `data/learn-questions.jsonl` | 可自动判分的练习题（从教材原话 / 图谱定义反推） | 468 | 332 KB | 按 edition 和 nodeId 绑定，同名概念不可混用；type=choi… |
 | `data/concept-vision-kx.jsonl` | 小学科学概念的公式 / 图形 / 例题 | 146 | 252 KB | 按 id 取 |
 | `data/shanghai-toc.json` | 上海教材的目录（原始 67 本 / 1,350 节） | 67 | 192 KB | 按 book 取 |
 | `data/baoshan-all-2026.csv` | 宝山区 2026 学年全科教材公示表（全量 CSV） | 787 | 186 KB | UTF-8（带 BOM）CSV；表头含 公示学期/学段/年级/版别/书名/原表行… |
