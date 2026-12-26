@@ -23,6 +23,7 @@
 | `data/learn-questions.jsonl` | 可自动判分的练习题（从教材原话 / 图谱定义反推） | 415 | 302 KB | 按 edition 和 nodeId 绑定，同名概念不可混用；type=choi… |
 | `data/concept-vision-kx.jsonl` | 小学科学概念的公式 / 图形 / 例题 | 146 | 252 KB | 按 id 取 |
 | `data/shanghai-toc.json` | 上海教材的目录（原始 67 本 / 1,350 节） | 67 | 192 KB | 按 book 取 |
+| `data/baoshan-all-2026.csv` | 宝山区 2026 学年全科教材公示表（全量 CSV） | 787 | 186 KB | UTF-8（带 BOM）CSV；表头含 公示学期/学段/年级/版别/书名/原表行… |
 | `data/alt-align.json` | 跨版本对照（人教节 ↔ 其他版本节） | 4 | 140 KB | byConcept[概念id] → [{label, alt, chapter}… |
 | `data/alt-editions.json` | 其他版本教材的视觉层 | 8 | 101 KB | 顶层是数组 |
 | `data/vision-cover-alt.json` | 教材封面图（其他版本） | 4 | 100 KB | 顶层是数组 |

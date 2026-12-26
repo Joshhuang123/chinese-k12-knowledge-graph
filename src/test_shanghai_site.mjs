@@ -263,6 +263,10 @@ ok(path.n > 2, `排出了 ${path.n} 个前置`);
 ok(path.nondecreasing, '顺序是从最基础开始');
 ok(path.hasPos > 0, `${path.hasPos} 个前置标出了上海教材的位置`);
 console.log(`      例：${path.sample}`);
+// 路径面板是全屏的（#path z-index:41）—— 不关掉会盖住后面的 #q 输入框，
+// 下一步点搜索框直接报「Node is covered by <div#pathBody>」。按 Esc 关闭。
+await page.keyboard.press('Escape');
+await sleep(200);
 
 // ── 上下位（is_a）───────────────────────────────────────────
 // 图谱里 855 对 is_a 落在上海集合内 —— 之前 payload 里 isa 是空的，

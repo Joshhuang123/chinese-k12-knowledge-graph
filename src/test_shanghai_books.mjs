@@ -9,7 +9,8 @@ const puppeteer = require('puppeteer-core');
 const BASE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const url = pathToFileURL(resolve(process.env.PREVIEW || BASE, 'shanghai-books.html')).href;
 const chrome = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const browser = await puppeteer.launch({executablePath: chrome, headless: true});
+// --no-sandbox：Linux 容器 / CI 的 Chrome 不带这个起不来（其余浏览器测试同）
+const browser = await puppeteer.launch({executablePath: chrome, headless: true, args: ['--no-sandbox']});
 const errors = [];
 try {
  for (const width of [1440,390]) {

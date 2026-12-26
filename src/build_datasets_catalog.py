@@ -39,6 +39,7 @@ agent 拿到这个仓库，第一件事是「读 README 找数据」——
 from __future__ import annotations
 
 import collections
+import csv
 import json
 import pathlib
 import re
@@ -55,6 +56,11 @@ OUT = DATA / "DATASETS.json"
 DESC = {
     "shanghai-2026.json": ("上海教材平台记录和市级配套教参", "核对学制、版本、准用号和待审状态", "按 bookId 关联 platform 与 references，学期按自然年"),
     "baoshan-2026.json": ("宝山区两学期教材选用公示", "区分正常用书和补订，核查2026学年选用", "按学期取 rows，table 和 row 从 1 开始，含表头"),
+    "baoshan-all-2026.csv": (
+        "宝山区 2026 学年全科教材公示表（全量 CSV）",
+        "按学期/学段筛全科用书，或核对某本书的选用状态与公示来源",
+        "UTF-8（带 BOM）CSV；表头含 公示学期/学段/年级/版别/书名/原表行号/公示来源",
+    ),
     "lessons.jsonl": (
         "教材正文，**一页一条**（人教版）",
         "agent 想读「第 22 章第 2 节这一课到底讲了什么」，读一条就行",
@@ -303,6 +309,10 @@ def count_records(path: pathlib.Path):
                     if line.strip():
                         n += 1
             return n, "行（jsonl，一行一条）"
+        if path.suffix == ".csv":
+            with path.open(encoding="utf-8-sig", newline="") as f:
+                n = sum(1 for r in csv.reader(f) if any(c.strip() for c in r))
+            return max(n - 1, 0), "行（csv，一行一条）"
         d = json.load(path.open(encoding="utf-8"))
         if path.name == "shanghai-toc.json":
             return len(d["books"]), "册"
@@ -355,6 +365,9 @@ def fields_of(path: pathlib.Path) -> list:
                     if line.strip():
                         return list(json.loads(line).keys())
             return []
+        if path.suffix == ".csv":
+            with path.open(encoding="utf-8-sig", newline="") as f:
+                return next(csv.reader(f), [])
         d = json.load(path.open(encoding="utf-8"))
         if isinstance(d, dict):
             # 顶层键是**子表名**（page-index 的 _pages/_byConcept）还是**数据行**？
@@ -384,6 +397,10 @@ def sample_of(path: pathlib.Path):
                     if line.strip():
                         return json.loads(line)
             return None
+        if path.suffix == ".csv":
+            with path.open(encoding="utf-8-sig", newline="") as f:
+                r = next(csv.DictReader(f), None)
+            return dict(r) if r else None
         d = json.load(path.open(encoding="utf-8"))
         if isinstance(d, list) and d:
             return d[0]
@@ -417,7 +434,7 @@ def git_tracked(rel: str) -> bool:
 
 def build() -> dict:
     entries = []
-    for path in sorted(DATA.glob("*.jsonl")) + sorted(DATA.glob("*.json")):
+    for path in sorted(DATA.glob("*.jsonl")) + sorted(DATA.glob("*.json")) + sorted(DATA.glob("*.csv")):
         if path.name in ("DATASETS.json",):
             continue
         if path.name == "quote-repairs.json" and False:
@@ -434,7 +451,8 @@ def build() -> dict:
             "records": n,
             "unit": unit,
             "bytes": path.stat().st_size,
-            "format": "jsonl（每行一条）" if path.suffix == ".jsonl" else "json",
+            "format": ("jsonl（每行一条）" if path.suffix == ".jsonl"
+                       else "csv（每行一条，带表头）" if path.suffix == ".csv" else "json"),
             "fields": fields_of(path),
             "sample": trim(sample_of(path)),
             "in_git": git_tracked(rel),

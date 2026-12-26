@@ -95,15 +95,15 @@ footer a { color:var(--muted); }
 
 <h1>这个项目有什么数据</h1>
 <p class="lede">
-45 个数据集，共 142 MB。
+46 个数据集，共 142 MB。
 每个都是<strong>结构化事实</strong>（不是教材原件 —— 教材 PDF 有版权，不随仓库分发）。
 不知道用哪个？先看下面的「按需求查」，或者直接搜。
 </p>
 
 <div class="stats">
-  <div class="stat"><b>45</b><span>数据集</span></div>
+  <div class="stat"><b>46</b><span>数据集</span></div>
   <div class="stat"><b>142 MB</b><span>总体积</span></div>
-  <div class="stat"><b>109,010</b><span>总条数</span></div>
+  <div class="stat"><b>109,797</b><span>总条数</span></div>
   <div class="stat"><b>0</b><span>第三方依赖（主项目）</span></div>
 </div>
 
@@ -114,7 +114,7 @@ footer a { color:var(--muted); }
 
 <h2>全部数据集</h2>
 <input id="q" type="search" placeholder="搜「浮力」「先修边」「公式」「沪教」…" autocomplete="off">
-<div id="cnt">45 个数据集</div>
+<div id="cnt">46 个数据集</div>
 <div id="list">
 
 <article class="ds" data-kind="data">
@@ -941,6 +941,35 @@ footer a { color:var(--muted); }
   <details><summary>字段与样本</summary><div class="fields"><span class="chip">_source</span><span class="chip">books</span></div><pre class="sample">{
  <span class="k">&quot;_source&quot;</span>: &quot;上海教材目录页 —— 视觉模型读版式（不是 OCR，tesseract 在彩色目录上太脏）&quot;,
  <span class="k">&quot;books&quot;</span>: &quot;&lt;dict&gt;&quot;
+}</pre></details>
+</article>
+<article class="ds" data-kind="data">
+  <header>
+    <h3><code>data/baoshan-all-2026.csv</code></h3>
+    <div class="meta">
+      <span class="m rec">787 行</span>
+      <span class="m">186 KB</span>
+      <span class="m fmt">csv（每行一条，带表头）</span>
+
+    </div>
+  </header>
+  <p class="what">宝山区 2026 学年全科教材公示表（全量 CSV）</p>
+  <p class="use"><b>能回答什么</b>：按学期/学段筛全科用书，或核对某本书的选用状态与公示来源</p>
+  <p class="how"><b>怎么取</b>：UTF-8（带 BOM）CSV；表头含 公示学期/学段/年级/版别/书名/原表行号/公示来源</p>
+
+  <details><summary>字段与样本</summary><div class="fields"><span class="chip">公示学期</span><span class="chip">学段</span><span class="chip">公示年级</span><span class="chip">类别</span><span class="chip">版别</span><span class="chip">书名</span><span class="chip">配套信息</span><span class="chip">出版情况</span><span class="chip">备注</span><span class="chip">附件表序</span><span class="chip">原表行号（含表头）</span><span class="chip">公示来源</span></div><pre class="sample">{
+ <span class="k">&quot;公示学期&quot;</span>: &quot;2026秋&quot;,
+ <span class="k">&quot;学段&quot;</span>: &quot;小学&quot;,
+ <span class="k">&quot;公示年级&quot;</span>: &quot;一年级&quot;,
+ <span class="k">&quot;类别&quot;</span>: &quot;国家课程教材及其配套材料&quot;,
+ <span class="k">&quot;版别&quot;</span>: &quot;人教社&quot;,
+ <span class="k">&quot;书名&quot;</span>: &quot;义务教育教科书(五· 四学制)·语文（一年级上册）&quot;,
+ <span class="k">&quot;配套信息&quot;</span>: &quot;音频材料&quot;,
+ <span class="k">&quot;出版情况&quot;</span>: &quot;&quot;,
+ <span class="k">&quot;备注&quot;</span>: &quot;国家统编教材&quot;,
+ <span class="k">&quot;附件表序&quot;</span>: &quot;1&quot;,
+ <span class="k">&quot;原表行号（含表头）&quot;</span>: &quot;2&quot;,
+ <span class="k">&quot;公示来源&quot;</span>: &quot;https://xxgk.shbsq.gov.cn/article.html?infoid=ba575020-9cd8-4fd8-a403-dd0c202d74d7&quot;
 }</pre></details>
 </article>
 <article class="ds" data-kind="data">

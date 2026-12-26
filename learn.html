@@ -847,9 +847,12 @@ function nodeHTML(n){
   }
 
   // 前置 / 后继
-  const link = (arr, label) => {
+  // 数据层只带前 12 个（体积预算）；被截断的节点会带 preN/sucN 真实总数
+  const link = (arr, label, total) => {
     if (!arr || !arr.length) return '';
-    return `<div class="card"><h2>${label}<span class="n">${arr.length} 个</span></h2><ul class="plain">` +
+    const n = Math.max(total || 0, arr.length);
+    const count = n > arr.length ? `共 ${n} 个 · 显示前 ${arr.length} 个` : `${arr.length} 个`;
+    return `<div class="card"><h2>${label}<span class="n">${count}</span></h2><ul class="plain">` +
       arr.map(([i,nm])=>`<li><span class="b"><a href="#" data-c="${i}">${esc(nm)}</a></span></li>`).join('') +
       `</ul></div>`;
   };
@@ -873,8 +876,8 @@ function nodeHTML(n){
   ${figHTML}
   ${pracHTML}
   ${locHTML}
-  ${link(n.pre,'前置 —— 学它之前要先会')}
-  ${link(n.suc,'后继 —— 会了它接着学')}`;
+  ${link(n.pre,'前置 —— 学它之前要先会', n.preN)}
+  ${link(n.suc,'后继 —— 会了它接着学', n.sucN)}`;
 }
 
 function quizHTML(q, qi){

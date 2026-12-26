@@ -41,7 +41,7 @@ SINGLE = {
     # 运算符
     "times": "×", "cdot": "·", "div": "÷", "pm": "±", "mp": "∓",
     "ne": "≠", "neq": "≠", "le": "≤", "leq": "≤", "ge": "≥", "geq": "≥",
-    "leqslant": "≤", "geqslant": "≥", "leqslant": "≤", "geqslant": "≥",
+    "leqslant": "≤", "geqslant": "≥",
     "approx": "≈", "equiv": "≡", "propto": "∝", "sim": "∼", "simeq": "≃",
     "cong": "≅", "backsim": "∽", "odot": "⊙", "circ": "°", "degree": "°",
     "bigcirc": "⊙", "prime": "′", "dprime": "″", "backprime": "‵",
@@ -57,7 +57,7 @@ SINGLE = {
     "cup": "∪", "cap": "∩", "complement": "∁", "setminus": "∖",
     # ── 全库扫描补的一批 ──
     # 箭头
-    "xrightarrow": "→", "xrightarrow": "→", "longrightarrow": "→",
+    "xrightarrow": "→", "xleftarrow": "←", "longrightarrow": "→",
     "Longrightarrow": "⇒", "Longleftarrow": "⇐", "longleftarrow": "←",
     "longleftrightarrow": "↔", "Uparrow": "⇑", "Downarrow": "⇓",
     "nRightarrow": "↛", "nLeftarrow": "⇍", "twoheadrightarrow": "↠",
@@ -79,7 +79,13 @@ SINGLE = {
     # ── 化学式与反应条件（沪教版化学的实测绘出来的）──
     # 原来这些命令**原样漏到页面上**：`\mathrm{K}_2\mathrm{MnO}_4 + ... \uparrow`
     # 扫全库 23,147 个公式，漏出 278 处，8 个命令。
-    "uparrow": "↑", "downarrow": "↓", "Uparrow": "⇑", "Downarrow": "⇓",
+    "uparrow": "↑", "downarrow": "↓",
+    # ── 2026-12 外部审查补：上海化学/数学实测漏出去的命令 ──
+    # 原来这些**原样漏到页面上**（`\rightleftharpoons` 211 处等）。
+    "rightleftharpoons": "⇌", "Updownarrow": "↕", "vert": "|",
+    "backslash": "\\", "triangleq": "≜", "upharpoonleft": "↿",
+    "downharpoonright": "⇂", "varhexagon": "⬡", "AA": "Å",
+    "llcorner": "⌞",
     "xlongequal": "═", "xrightharpoonup": "⥈", "xrightharpoondown": "⥎",
     "subsetneqq": "⊊", "supsetneqq": "⫋", "nsubseteqq": "⫋",
     "rightarrowtail": "↣", "leftrightsquigarrow": "⇝",
@@ -88,15 +94,14 @@ SINGLE = {
     "because": "∵", "square": "□", "bullet": "•", "blacksquare": "■",
     "vartriangle": "△", "triangle": "△", "perp": "⊥", "parallel": "∥",
     "sum": "∑", "prod": "∏", "int": "∫", "oint": "∮", "partial": "∂",
-    "nabla": "∇", "pm": "±", "mp": "∓", "cdot": "·", "times": "×", "div": "÷",
-    "therefore": "∴", "because": "∵", "square": "□", "star": "⋆",
+    "nabla": "∇", "star": "⋆",
     # 关系
     "rightarrow": "→", "to": "→", "leftarrow": "←", "Rightarrow": "⇒",
     "Leftarrow": "⇐", "leftrightarrow": "↔", "Leftrightarrow": "⇔",
-    "longleftrightarrow": "⟺", "xrightleftharpoons": "⇄", "rightharpoonup": "⇀",
-    "perp": "⊥", "parallel": "∥", "mid": "∣", "doteq": "≐",
+    "xrightleftharpoons": "⇄", "rightharpoonup": "⇀",
+    "mid": "∣", "doteq": "≐",
     # 几何
-    "angle": "∠", "triangle": "△", "squarecap": "⊓", "wedge": "∧", "vee": "∨",
+    "angle": "∠", "squarecap": "⊓", "wedge": "∧", "vee": "∨",
     # 函数名：去掉反斜杠就是它自己
     "sin": "sin", "cos": "cos", "tan": "tan", "cot": "cot", "sec": "sec",
     "csc": "csc", "log": "log", "ln": "ln", "exp": "exp", "lim": "lim",
@@ -205,6 +210,114 @@ def _sup_sub(body: str, table: dict) -> str:
     return "".join(table.get(ch, ch) for ch in body)
 
 
+# 矩阵类环境：`\begin{matrix} a & b \\ c & d \end{matrix}` 是**表格排版**，
+# 不是给读者看的符号。`&` 直接转「，」会变成 `a，b c，d`（实测化学方程
+# 变成 `NH₄Cl ，= ，Cl⁻`）—— 按行、按格拆开，空格连接才是人读的样子。
+# array 的第一个 `{c}` 是列格式（排版），要剥掉，不能漏成正文里的一个字母 c。
+MATRIX_ENVS = {"matrix", "pmatrix", "bmatrix", "smallmatrix", "array"}
+
+
+def _split_matrix(body: str):
+    """按**顶层**的 `\\\\`（换行）和 `&`（分格）拆矩阵。
+
+    不能直接 `split`：格子里面还可能嵌着 `\\begin{array}`（肽分子结构式就是 —
+    `\\underset{\\begin{array}{c}|\\\\ \\text{CH}_3\\end{array}}{\\text{CH}}`），
+    嵌套里的 `\\\\` 不是本层的行分隔符，直接 split 会把内层结构撕烂。
+    """
+    rows, cur = [], []
+    buf = []
+    i, n = 0, len(body)
+    env = brace = 0
+    while i < n:
+        if body.startswith("\\begin", i):
+            env += 1
+            buf.append("\\begin")
+            i += 6
+            continue
+        if body.startswith("\\end", i):
+            env -= 1
+            buf.append("\\end")
+            i += 4
+            continue
+        c = body[i]
+        if c == "{":
+            brace += 1
+        elif c == "}":
+            brace -= 1
+        if env == 0 and brace == 0:
+            if body.startswith("\\\\", i):
+                cur.append("".join(buf)); buf = []
+                rows.append(cur); cur = []
+                i += 2
+                continue
+            if c == "&":
+                cur.append("".join(buf)); buf = []
+                i += 1
+                continue
+        buf.append(c)
+        i += 1
+    cur.append("".join(buf))
+    rows.append(cur)
+    return rows
+
+
+def _render_matrix(body: str, depth: int) -> str:
+    rows = []
+    for cells in _split_matrix(body):
+        vals = []
+        for cell in cells:
+            # **不要先 strip 再转** —— 行尾的 `\ `（反斜杠+空格）是 LaTeX
+            # 的「空格」命令，先把空格 strip 掉就剩一个孤零零的反斜杠漏到页面。
+            t = _convert(cell, depth + 1).strip()
+            if t:
+                vals.append(t)
+        if vals:
+            rows.append(" ".join(vals))
+    return "；".join(rows)
+
+
+def _chemfig_plain(body: str, depth: int) -> str:
+    """`\\chemfig{...}` 分子结构式 → 可读的纯文本。
+
+    chemfig 是画结构式的宏包，不是数学符号：直接输出 `\\chemfig` 是源码泄露，
+    把命令丢掉留下参数又会被 `(-[6]OH)` 这种键角记号卡住。这里只做**保守清理**：
+      · `*6(-=-=-=)` 这类六元芳环 → 「苯环」，环上的取代基写在破折号后
+      · `-[6]` / `[2]` 这类键角记号是一个数字，删掉
+    转换结果仍然是给人看的近似式（不声称是化学结构标准写法）。
+    """
+    t = _convert(body, depth + 1)
+
+    def ring(m):
+        inner = m.group(1)
+        subs = re.findall(r"\(([^()]*)\)", inner)
+        subs = [re.sub(r"\[\s*\d+\s*\]", "", s).strip("-= ") for s in subs]
+        subs = [s for s in subs if s]
+        return "苯环" + ("—" + "、".join(subs) if subs else "")
+
+    # 配平括号找 `*6(...)`，内层可能还有括号
+    while "*6(" in t:
+        k = t.index("*6(")
+        d = 0
+        end = None
+        for j in range(k + 2, len(t)):
+            if t[j] == "(":
+                d += 1
+            elif t[j] == ")":
+                d -= 1
+                if d == 0:
+                    end = j
+                    break
+        if end is None:
+            break
+        seg = t[k:end + 1]
+        mm = re.match(r"\*6\((.*)\)$", seg, re.S)
+        out = ring(mm) if mm else "苯环"
+        t = t[:k] + out + t[end + 1:]
+    t = re.sub(r"-\[\s*\d+\s*\]", "-", t)
+    t = re.sub(r"\[\s*\d+\s*\]", "", t)
+    return t
+
+
 def _read_script_arg(s: str, i: int):
     """读上下标的参数。**不只认花括号组**。
 
@@ -229,6 +342,11 @@ def _read_script_arg(s: str, i: int):
             if name in SINGLE:
                 return SINGLE[name], j
             return "\\" + name, j
+    # 数据里没加花括号的多位下标（`C_60`、`H_12`）—— 按整串数字当下标。
+    # 只看一位的话 `C_60` 会变成 C₆0（实测人教版化学单元名里出现过）。
+    if s[i].isdigit():
+        m = re.match(r"\d+", s[i:])
+        return m.group(0), i + m.end()
     return s[i], i + 1
 
 
@@ -301,6 +419,50 @@ def _convert(s: str, depth: int = 0) -> str:
                         out.append(s[j] + ACCENT[name])
                         i = j + 1
                         continue
+                if name == "chemfig":
+                    g, j2 = _read_group(s, j)
+                    if g is not None:
+                        out.append(_chemfig_plain(g, depth))
+                        i = j2
+                        continue
+                    i = j
+                    continue
+                if name == "rule":
+                    # \rule{0pt}{1.2em} 是排版用的线，两个参数整条丢掉
+                    j2 = j
+                    for _ in range(2):
+                        while j2 < n and s[j2] in " \t":
+                            j2 += 1
+                        g, j3 = _read_group(s, j2)
+                        if g is None:
+                            break
+                        j2 = j3
+                    i = j2
+                    continue
+                if name == "begin":
+                    g, j2 = _read_group(s, j)
+                    env = (g or "").strip()
+                    if env in MATRIX_ENVS:
+                        k = j2
+                        if env == "array":
+                            col, k2 = _read_group(s, k)
+                            if col is not None:
+                                k = k2
+                        tok = re.compile(r"\\(begin|end)\{" + re.escape(env) + r"\}")
+                        dep = 1
+                        m_end = None
+                        for mm in tok.finditer(s, k):
+                            dep += 1 if mm.group(1) == "begin" else -1
+                            if dep == 0:
+                                m_end = mm
+                                break
+                        if m_end is not None:
+                            out.append(_render_matrix(s[k:m_end.start()], depth))
+                            i = m_end.end()
+                            continue
+                    if g is not None:
+                        i = j2
+                        continue
                 if name in ENV_CMD:
                     # \begin{aligned} ... \end{aligned}：整个环境丢掉
                     g, j2 = _read_group(s, j)
@@ -323,20 +485,27 @@ def _convert(s: str, depth: int = 0) -> str:
                         i = j3
                         continue
                 if name in RAW_CONTENT:
-                    # 文字：原样留。转了没意义，还可能把中文搞坏
+                    # 文字组：**组里有排版命令/数学符号也要转** ——
+                    # `\text{（ \quad ）}` 原样留会漏出「\quad」；
+                    # 实测还有 `$20\text{ ^\circ C}$` 这种把符号写进文字组的，
+                    # 原样留会把 `^\circ` 直接漏到页面上。
                     g, j2 = _read_group(s, j)
                     if g is not None:
-                        # **但组里的排版命令要清掉** ——
-                        # `\text{（ \quad ）}` 原样留的话页面上就出现「\quad」。
-                        g = re.sub(r"\\(?:quad|qquad|enspace|thinspace)\s*", " ", g)
-                        g = re.sub(r"\\hspace\{[^}]*\}", " ", g)
-                        g = re.sub(r"\\[,;:!]", " ", g)
-                        out.append(g)
+                        out.append(_convert(g, depth + 1))
                         i = j2
                         continue
                     out.append(" ")
                     i = j
                     continue
+                if name == "sideset":
+                    # \sideset{左}{右}{符号}：化学里的 350\sideset{^{\circ}}{}{\mathrm{C}}
+                    g1, j2 = _read_group(s, j)
+                    g2, j3 = _read_group(s, j2 if g1 is not None else j)
+                    g3, j4 = _read_group(s, j3 if g2 is not None else j2)
+                    if g3 is not None:
+                        out.append(_convert((g1 or "") + g3, depth + 1))
+                        i = j4
+                        continue
                 if name in MATH_STYLE:
                     # 数学字体：内容还是数学，**要转**。
                     # `\mathrm{H^+}` 里的上标不转的话会原样漏成 `H^+`。
@@ -362,21 +531,42 @@ def _convert(s: str, depth: int = 0) -> str:
                 if name in DROP_CMD:
                     # **\phantom 是占位符，整个组都不该出现** ——
                     # 只丢命令名的话，组里的 `00` 会变成正文里的「00」。
-                    if name == "phantom":
+                    if name in ("phantom", "hspace", "vspace", "hphantom",
+                                "vphantom", "mkern", "mspace", "mskip", "kern"):
+                        # 排版占位/间距：跟一个 `{...}` 参数时整组丢掉
                         g, j2 = _read_group(s, j)
                         if g is not None:
                             i = j2
                             continue
+                    # `\left.` / `\right.` 里的 `.` 是「空定界符」，不是句号——
+                    # 不连点一起吃的话页面上会漏出一个孤零零的 `.`
+                    if name in ("left", "right") and j < n and s[j] == ".":
+                        j += 1
+                    i = j
+                    continue
+                if name == "n":
+                    # 数据里把换行符写成了字面 `\n`（OCR 双重转义），
+                    # 不是 LaTeX 命令 —— 原样留会让题干里出现字面的「\n」
+                    out.append("\n")
                     i = j
                     continue
                 if name in SINGLE:
                     out.append(SINGLE[name])
                     i = j
                     continue
-                # 不认识的命令：**原样留着**（宁可没转，不要转错）
-                out.append("\\" + name)
-                if j < n and s[j] not in " \t":
-                    out.append(" ")     # 留个空格，免得跟后面的字黏住
+                # 数据里偶尔漏花括号：`\mathrmC_60` 会让正则把命令名粘成
+                # `mathrmC`（未知命令）。按已知前缀拆开：`\mathrm` + `C_60`。
+                for pre in ("mathrm", "mathbf", "mathit", "mathsf", "mathcal",
+                            "textbf", "textit", "operatorname", "text"):
+                    if name.startswith(pre) and len(name) > len(pre):
+                        out.append(_convert("\\" + pre + "{" + name[len(pre):] + "}",
+                                            depth + 1))
+                        break
+                else:
+                    # 不认识的命令：**原样留着**（宁可没转，不要转错）
+                    out.append("\\" + name)
+                    if j < n and s[j] not in " \t":
+                        out.append(" ")     # 留个空格，免得跟后面的字黏住
                 i = j
                 continue
             # 转义符号 \{ \} \\ \% \$ \& \_ \# \,
@@ -398,6 +588,13 @@ def _convert(s: str, depth: int = 0) -> str:
                 i = j
                 continue
         if ch in "^_":
+            # **填空横线 `______` 不是下标** —— 只有后面跟字母/数字/`{`/命令/
+            # `+ - *` 才算上下标；跟 `_`、空格、逗号、右括号的一律原样保留
+            # （实测 `\text{______ }` 被吃掉一半、`(__, __)` 的右括号变下标）。
+            if i + 1 < n and not (s[i + 1].isalnum() or s[i + 1] in "{\\-+*"):
+                out.append(ch)
+                i += 1
+                continue
             arg, j2 = _read_script_arg(s, i + 1)
             if arg is not None:
                 # **组里的内容要先递归转一遍**。
@@ -503,6 +700,22 @@ CASES = [
     ("\\binom{n}{m}", "C(n,m)"),
     # 文字组里的排版命令要清掉
     ("\\square \\times \\square = \\square \\text{（ \\quad ）}", "□ × □ = □ （ ）"),
+    # ── 2026-12 外部审查补：上海数据实测漏出去的命令 ──
+    ("\\mathrm{SO_2 + H_2O \\rightleftharpoons H_2SO_3}", "SO₂ + H₂O ⇌ H₂SO₃"),
+    ("a \\Updownarrow b", "a ↕ b"),
+    ("c H \\vert H-C-H \\vert H", "c H | H-C-H | H"),
+    ("MnO_2 + 4HCl(浓) \\triangleq MnCl_2", "MnO₂ + 4HCl(浓) ≜ MnCl₂"),
+    ("a \\upharpoonleft b \\downharpoonright c", "a ↿ b ⇂ c"),
+    ("1 \\AA = 10^{-10} m", "1 Å = 10⁻¹⁰ m"),
+    ("\\left\\uparrow\\rule{0pt}{1.2em}\\right.", "↑"),
+    ("\\chemfig{CH_2-CH_2}", "CH₂-CH₂"),
+    ("\\chemfig{CH_2(-[6]OH)-CH_2(-[6]OH)}", "CH₂(-OH)-CH₂(-OH)"),
+    ("\\chemfig{*6(-=-=-=)}", "苯环"),
+    ("\\chemfig{*6(-=-=(-[2]\\text{NO}_2)-=)}", "苯环—NO₂"),
+    ("\\begin{matrix} a & b \\\\ c & d \\end{matrix}", "a b；c d"),
+    ("\\begin{array}{c} x \\\\ | \\\\ y \\end{array}", "x；|；y"),
+    ("\\mathrmC_60", "C₆₀"),
+    ("C_60 + H_12", "C₆₀ + H₁₂"),
 ]
 
 
