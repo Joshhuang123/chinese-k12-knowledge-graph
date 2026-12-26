@@ -104,6 +104,9 @@ jobs:
       - name: 全站页面文本体检（LaTeX 残留 / 裸 Markdown / 死链）
         run: python3 src/check_page_text.py
 
+      - name: agent 查询层自检（CLI + MCP 握手 / 工具调用）
+        run: python3 src/kg_query.py selftest
+
       - name: 浏览器端到端测试（上海站 · 上海选书 · 学习页 · 数据一览 · 前置诊断）
         run: |
           node src/test_shanghai_books.mjs
