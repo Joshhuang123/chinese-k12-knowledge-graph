@@ -21,6 +21,10 @@
 **本地玩**：双击 `index.html` 或 `viz/知识图谱3D.html`（上海版是 `shanghai.html`）
 —— **不需要装任何东西**（零 npm 依赖，数据层是 jsonl，agent 直接读）。
 
+**常用入口**：[学习页（一个知识点一页）](learn.html) · [前置诊断小测](diagnose.html) · [数据一览](data.html) ·
+[数据质量](quality.html) · [给 agent 的数据 / MCP 接口](docs/agent-data.md) · [怎么跑 / 怎么纠错](CONTRIBUTING.md) ·
+[公开认错账本](known-issues.md) · [纠错入口（模板）](https://github.com/Joshhuang123/chinese-k12-knowledge-graph/issues/new?template=data-correction.yml)
+
 > 有一个**可选**的向量检索层（用自己的话问教材），见「九之四」。
 > 它需要额外装依赖和模型，**不装不影响上面任何功能**。
 

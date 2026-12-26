@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 先查数据怎么取（docs/agent-data.md）
+    url: https://github.com/Joshhuang123/chinese-k12-knowledge-graph/blob/main/docs/agent-data.md
+    about: 字段说明 · 查询接口（CLI / MCP）· 数据来源
+  - name: 已知问题账本（known-issues.md）
+    url: https://github.com/Joshhuang123/chinese-k12-knowledge-graph/blob/main/known-issues.md
+    about: 报问题前先看是不是已经记在账上了
+  - name: 怎么帮我们修（CONTRIBUTING.md）
+    url: https://github.com/Joshhuang123/chinese-k12-knowledge-graph/blob/main/CONTRIBUTING.md
+    about: 报错格式、本地验证命令、提交 PR 的步骤
