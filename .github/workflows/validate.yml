@@ -55,6 +55,9 @@ jobs:
           echo "CHROME=/usr/bin/google-chrome" >> "$GITHUB_ENV"
           echo "NODE_PATH=/tmp/kg-test/node_modules" >> "$GITHUB_ENV"
 
+      - name: 拉回移出 main 的静态资源（video/ + data/pages/，从线上原路径）
+        run: python3 src/fetch_assets.py --all
+
       - name: 拉取上游原件（SHA-256 校验，官方源失败自动回退镜像）
         run: ./fetch.sh
 
@@ -104,8 +107,10 @@ jobs:
       - name: 全站页面文本体检（LaTeX 残留 / 裸 Markdown / 死链）
         run: python3 src/check_page_text.py
 
-      - name: agent 查询层自检（CLI + MCP 握手 / 工具调用）
-        run: python3 src/kg_query.py selftest
+      - name: agent 查询层自检（CLI + MCP 握手 / 工具调用）与 golden 24 题评测
+        run: |
+          python3 src/kg_query.py selftest
+          python3 src/eval_agent.py
 
       - name: 浏览器端到端测试（上海站 · 上海选书 · 学习页 · 数据一览 · 前置诊断）
         run: |

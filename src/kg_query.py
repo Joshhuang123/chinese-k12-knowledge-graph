@@ -101,9 +101,11 @@ def _loc_summary(n: dict) -> dict:
         "edition": loc.get("ed") or "",
         "vol": loc.get("vol") or "",
         "book": loc.get("bk") or "",
-        "sections": [{"chapter": f"{s.get('chapter','')} {s.get('chapterName','')}".strip(),
-                      "section": f"{s.get('section','')} {s.get('sectionName','')}".strip(),
-                      "page": s.get("page")} for s in secs[:4]],
+        # data/learn-*.js 里 loc.sec 的键是短的 c/cn/s/sn/p（build_learn_site 的存法），
+        # 兼容长键 chapter/chapterName/section/sectionName/page
+        "sections": [{"chapter": f"{s.get('c', s.get('chapter', ''))} {s.get('cn', s.get('chapterName', ''))}".strip(),
+                      "section": f"{s.get('s', s.get('section', ''))} {s.get('sn', s.get('sectionName', ''))}".strip(),
+                      "page": s.get("p", s.get("page"))} for s in secs[:4]],
     }
 
 
