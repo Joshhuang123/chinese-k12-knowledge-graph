@@ -373,7 +373,9 @@ def main():
             first_concept[cid] = node_ix[nid]
     for cid, (gi, _, _, si) in cn_pos.items():
         c = node_of[cid]
-        cns[gi] = [c["name"], c["bookZh"], si, first_concept.get(cid, -1)]
+        # 单元名也带 LaTeX（「第六节 函数 y = A\sin (\omega x + \varphi)」）——
+        # 它是画布上直接显示的标题，不转就是源码
+        cns[gi] = [to_plain(c["name"]), c["bookZh"], si, first_concept.get(cid, -1)]
 
     def seq_slot(nid):
         return order.seq_slot(nid)
@@ -501,7 +503,9 @@ def main():
             grade_of(n), grade_of(n),          # a1,a2 → 布局层
             round(indeg[i] / mx, 4),          # cen → 被依赖度
             1 if n["stage"] == "初中" else 0,  # core → 中考段高亮
-            str(desc)[:260],
+            # 上游 definition 里有 LaTeX（`\overrightarrow{...}`、`$\mathrm{...}$`）——
+            # 不转的话点开卡片，定义栏直接显示源码
+            to_plain(str(desc))[:260],
             # 槽位 11 = 课程标准的三级要求（掌握/重要/了解），不是计数：
             # 原模板这里放的是「N 条掌握证据」，但中文数据里 59.7% 的节点为 0，
             # 展示出来一片「0 条掌握证据」，白占一行。
@@ -688,7 +692,7 @@ def main():
                 d = to_plain(d)
                 if len(d) > 160:
                     d = d[:158] + "…"
-                gs.append([g.get("caption", ""), d, g.get("provenance", "")])
+                gs.append([to_plain(g.get("caption", "")), d, g.get("provenance", "")])
                 if len(gs) >= 1:
                     break
             if fs or gs:
@@ -804,7 +808,7 @@ def main():
                 d = to_plain(d)
                 if len(d) > 160:
                     d = d[:158] + "…"
-                ag.append([g.get("caption", ""), d])
+                ag.append([to_plain(g.get("caption", "")), d])
                 if len(ag) >= 1:
                     break
             if af or ag:
@@ -828,8 +832,10 @@ def main():
             # 题干里也可能有 LaTeX（模型抄的原文带 \(...\)、$...$），
             # 一样要在构建期转成纯文本，否则页面上直接漏出源码。
             stem = to_plain(items[0].get("stem", "")) if items else ""
+            # 单元名也带 LaTeX（实测「课题1 金刚石、石墨和 \mathrmC_60」）——
+            # 它和题干一样直接上屏，要转
             hard_map[j] = [h.get("count", 0), stem[:90],
-                           h.get("bookZh", ""), h.get("unitName", "")]
+                           h.get("bookZh", ""), to_plain(h.get("unitName", ""))]
     else:
         print("  ! data/normalized/textbook-hard.json 不存在 —— 面板里不会有教材标的难点")
 

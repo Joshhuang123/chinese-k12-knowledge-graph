@@ -188,7 +188,8 @@ def main() -> int:
         # 这里给的是「这个概念在哪本书哪一节第几页」—— 翻书的时候用。
         desc = n.get("desc") or n.get("def") or ""
         if desc:
-            desc = "图谱定义：" + desc
+            # 上游定义带 LaTeX（`$1\ \mathrm{mol}/...$`）—— 卡片上会显示源码
+            desc = "图谱定义：" + to_plain(desc)
         if sec:
             bits = [b for b in (sec.get("chapter"), sec.get("chapterName"),
                                 sec.get("section"), sec.get("sectionName")) if b]
@@ -289,7 +290,9 @@ def main() -> int:
                 if d:
                     if len(d) > 160:
                         d = d[:158] + "…"
-                    gs.append([g.get("caption", ""), d, g.get("provenance", "described")])
+                    # **图注也要转** —— 实测图注里有 `\mathrm{N_2}`、`$U_{\mathrm{c}}$`，
+                    # 只转 description 的话图注会把 LaTeX 源码漏到页面上。
+                    gs.append([to_plain(g.get("caption", "")), d, g.get("provenance", "described")])
             for ex in (cb.get("exercises") or []):
                 t = ex.get("type") or ""
                 if any(k in t for k in ("思考", "探究", "讨论")):

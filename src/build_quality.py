@@ -58,6 +58,15 @@ def esc(s):
     return html.escape(str(s), quote=True)
 
 
+def md_bold(s):
+    """转义后把 **粗体** 变成 <b>粗体</b>。
+
+    版本说明（`_generation` 里的代际说明）是手写 Markdown；直接 esc 出去
+    页面上就露出两对星号（实测「**章号全变**」「**高中仍是现行版。**」）。
+    """
+    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(s))
+
+
 def table(headers, rows, cls=""):
     h = "".join(f"<th>{esc(x)}</th>" for x in headers)
     body = ""
@@ -228,7 +237,7 @@ def main():
         for k, v in gen.items():
             if k in ("summary", "implication"):
                 continue
-            gen_rows.append([esc(k), esc(v)])
+            gen_rows.append([esc(k), md_bold(v)])
 
     doc = f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -335,7 +344,7 @@ code{{background:#191d25;padding:1px 5px;border-radius:4px;font-size:11.5px}}
 <p class="note">视频里会说「这是人教七下第五章 5.1 讲的」——
 这句话只有在<b>读者手上的书跟我们是同一代</b>时才成立。
 下表是从每本 PDF 版权页抠出来的版本指纹（版次、印次、ISBN、依据的课标）。<br>
-<b>{esc(ed_gen)}</b><br>
+<b>{md_bold(ed_gen)}</b><br>
 2024 秋起人教版初中换了新教材，<b>章号全变了</b>：七下数学的
 第五章「相交线与平行线」变成第七章「相交线与平行线」，实数从第六章变第八章 ——
 <b>所有章号 +2</b>，而且 7.1 相交线下面重新拆成了

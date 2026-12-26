@@ -21,7 +21,7 @@
 """
 from __future__ import annotations
 
-from shanghai_scope import ACTIVE, OFFSETS
+from shanghai_scope import ACTIVE, BOOKS, OFFSETS
 import collections
 import html
 import json
@@ -32,10 +32,8 @@ import sys
 BASE = pathlib.Path(__file__).resolve().parent.parent
 SG = BASE / "data" / "shanghai-graph.json"
 CVIS = BASE / "data" / "concept-vision-sh.jsonl"
-CTXT = BASE / "data" / "concept-text-sh.jsonl"
 VPAGES = BASE / "data" / "vision-pages-sh.jsonl"
 STJ = BASE / "data" / "shanghai-textbooks.json"
-GRAPH = BASE / "data" / "normalized" / "graph.json"
 OUT = BASE / "shanghai-quality.html"
 MD = BASE / "docs" / "shanghai-difficulty.md"
 JOUT = BASE / "data" / "normalized" / "shanghai-difficulty.json"
@@ -116,7 +114,12 @@ def main() -> int:
         bid = u["bookId"]
         if bid not in OFFSETS:
             continue
-        end = min((p for p in unit_pages[bid] if p>u["page"]), default=u["page"]+1)
+        # 每本书**最后一个单元**没有「下一个单元」当右边界 —— 原来 default 写
+        # u["page"]+1 只覆盖 1 页，末节后面几页的思考/探究框全丢了。
+        # 右边界取书的总页数换算成印刷页（总扫描页 + 偏移）。
+        total = (BOOKS.get(bid) or {}).get("pages") or 0
+        last = total + OFFSETS[bid] if total else u["page"] + 1
+        end = min((p for p in unit_pages[bid] if p>u["page"]), default=max(last, u["page"]+1))
         for printed in range(u["page"],end):
             page_unit[bid,printed-OFFSETS[bid]] = u
 
@@ -248,6 +251,7 @@ def main() -> int:
         ("沪教概念", f"{n_sh:,}", "教材页面上认出来的"),
         ("教材位置", f"{n_pos:,}", "能定位到章/节/页"),
         ("带教材公式", f"{n_formula:,}", "书-概念对"),
+        ("带教材图注", f"{n_fig:,}", "书-概念对"),
         ("带教材原话", f"{n_quote:,}", "教材自己写的定义句"),
         ("带教材难点", f"{n_hard:,}", "书-概念对"),
         ("含思考题等的单元", f"{len(rows):,}", "可定位且已有概念"),
@@ -328,7 +332,7 @@ code{{background:#191d25;padding:1px 5px;border-radius:4px;font-size:11.5px}}
 <b>图谱的先修覆盖</b>是那个概念在图谱里的前置闭包里有多少是「0 前置」——
 图谱在这一片是空的。<br>
 <b>教材标了难点、图谱前置薄 = 最该补内容的地方。</b>
-排序按教材标的难点数从多到少。
+排序按「教材难点数 ×（1 − 前置覆盖率）」从高到低 —— 教材标得越难、图谱前置越薄，越靠前。
 </p>
 {table(["册", "节", "教材标难点", "概念", "0前置", "前置覆盖"], gap_rows)}
 
@@ -341,7 +345,7 @@ code{{background:#191d25;padding:1px 5px;border-radius:4px;font-size:11.5px}}
 
 <h2>认出来特别少的书</h2>
 <p class="note">
-这些书在平台上，但**图谱里没有对应的概念**，所以认不出来。
+这些书在平台上，但<b>图谱里没有对应的概念</b>，所以认不出来。
 不是我们没做，是<b>上游的覆盖范围到不了那么细</b> ——
 比如小学科学的「水的三态」「植物的根」「磁铁」，K12-KGraph 里查不到。
 </p>

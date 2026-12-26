@@ -195,6 +195,7 @@ OCR  →  狔＝狓２ 之类残骸
 
 **仍然没解决的**：上海学生用的**沪教版（上海教育出版社）**不在 ChinaTextbook 里——
 那里只有沪科版（上海科学技术出版社），是另一套教材。
+（后来已通过国家中小学智慧教育平台的页图单独接入，见下文「上海教材」与 `shanghai.html`。）
 
 ### 七、数据质量公开页
 
@@ -1033,7 +1034,7 @@ src/measure_density.mjs  三站视觉密度实测（真投影 + 去重掩膜）
 src/ocr_sh.py          上海教材的 OCR 原文层（页图 → 汉字正文 → 定义句）
 src/fix_vision_subject.py  视觉层的学科字段归一（中文名 → 图谱口径的英文码）
 src/build_shanghai_quality.py 上海版质量页 + 内容缺口地图
-src/test_shanghai_site.mjs 上海版站点测试（15 项）
+src/test_shanghai_site.mjs 上海版站点测试（45 项）
 src/build_quality.py    数据质量公开页 quality.html
 src/build_datasets_catalog.py 数据清单（**现算**：条数/字段/样本，防漂移）
 src/build_data_browser.py 数据一览页（清单的人读投影，静态单文件）
@@ -1063,7 +1064,7 @@ data/concept-vision.jsonl 概念的公式与图形（入库，2,012 概念）
 data/vision-pages-sh.jsonl 上海教材页的公式与图形（入库）
 data/concept-vision-sh.jsonl 上海教材概念（入库，569 概念）
 data/shanghai-toc.json  上海教材自己的目录（原始 67 本，默认 55 册）
-data/shanghai-graph.json 上海版图谱（入库，892 节点 / 1,908 边）
+data/shanghai-graph.json 上海版图谱（入库，3,029 节点 / 4,437 边）
 data/pdf-cache/         教材 PDF 缓存 + 渲染图（**不入库**，版权）
 ```
 
@@ -1404,6 +1405,7 @@ Milvus 官方 workshop 那份 `15-retrieval-tier-selection.md` 自己写着
 | `optional/milvus/check_milvus_judgement.py` | Milvus 检查的**判别力自检**（注入脏数据 → 检查必须报红） |
 | `src/test_data_browser.mjs` | 数据一览页 10 项（真 Chrome：搜索过滤、样本展开、导航齐全） |
 | `src/check_edge_direction.py` | 先修边**方向自查**（三个站）—— 方向反了是最难发现的 bug，页面照常渲染但每句话都在说反 |
+| `src/check_page_text.py` | 页面文本体检（9 个页面 + 3 个学习数据文件）—— 正文/payload 无 LaTeX 残留 · 正文无裸露 `**粗体**` · 本地链接无死链 |
 | `src/fix_git_index.py` | 修复被 iCloud 卸载成 dataless 的 `.git/index`（ISSUE-55 的一次命令恢复） |
 | `src/restore_pdf_cache.py` | 重建 `data/pdf-cache/`（31 册人教版教材 PDF + manifest，不入库） |
 | `src/check_lesson_scripts.py` | 讲解稿体检（43 份 · 1392 项）—— 原话逐字 · 公式逐字 · 页码一致 · 文字版与视频同源 · 字数 · 数字汉字 |
@@ -1488,10 +1490,9 @@ NODE_PATH=/tmp/kg-test/node_modules node src/test_shanghai_site.mjs
   校验报告格式不变。目前已拉 **9 个出版社 51 本（895 MB）**，
   跨版本对照覆盖 7 个册次、304 个概念；其他版本的视觉层 **45 册 7,784 页 / 100%** 跑完
   （覆盖清单见 `data/vision-cover-alt.json`）。
-  **上海学生用的沪教版（上海教育出版社）仍然没有教材文件**——仓库里只有沪科版
-  （上海科学技术出版社），是另一套教材。
-  但**它的官方册次结构已经查清并入库**（上海市教委《教学用书目录》，见 ISSUE-38），
-  电子版在国家中小学智慧教育平台上、**需要登录**才能翻页。
+  **上海学生用的沪教版（上海教育出版社）** 后来通过国家中小学智慧教育平台的页图
+  单独接入了（沪教版 + 沪科版共 55 册 / 9,009 页，五学科全覆盖，见上文「上海教材」
+  与 `shanghai.html`）；官方册次结构依据上海市教委《教学用书目录》（ISSUE-38）。
 - **只覆盖理化生数。** 语文、英语、道德与法治、历史、地理不在上游数据里。
 - **只覆盖中国。** 跟 Marble 那套美英图谱（1,590 节点）不是一套东西，册次和学段对不上，不能直接叠在一起比。
 - **数据是 2026 年 5 月的教材快照。** 教材改版不会自动跟上，且上游没标注是哪一版（见上）。

@@ -66,6 +66,11 @@ print("  ✓ 校验完成（仅剩在册的上游环问题）")
 PY
 [ "$VRC" -le 1 ] || { echo "  validate.py 异常退出（rc=$VRC），中止"; exit "$VRC"; }
 
+# 3.5) 教材标的难点 —— build_viz 的 hard 层输入（data/normalized/textbook-hard.json 不入库，
+#      不先生成的话 payload 的 hard 是空的「卡在哪」面板就没教材难点；CI 同步这一步）
+step "explore_difficulty：教材标的难点 → data/normalized/textbook-hard.json"
+python3 src/explore_difficulty.py
+
 # 4) 主可视化（含 prereq / is_a 环剪枝 + 记账）
 step "build_viz：归一化图谱 → index.html / viz/知识图谱3D.html"
 python3 src/build_viz.py
