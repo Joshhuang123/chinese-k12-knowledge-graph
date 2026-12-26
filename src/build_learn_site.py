@@ -76,6 +76,17 @@ def clean_formulas(forms):
             continue
         out.append(s)
     return out
+# 上游学习卡把长文本截断在 220/300 字，可能正好切在 LaTeX 命令中间
+# （实测末尾剩下「\un」「\frac1」）—— 转纯文本后把末尾半截命令清掉。
+_TEX_TAIL = re.compile(r"\\[A-Za-z]+\d*\s*$")
+
+
+def plain_trunc(text, limit):
+    t = to_plain(text or "")
+    t = _TEX_TAIL.sub("", t).rstrip()
+    return t[:limit]
+
+
 PAGE_IMG = BASE / "data" / "page-images.json"
 VIDEOS = BASE / "data" / "learn-videos.json"
 OUTDIR = BASE / "data"
@@ -410,8 +421,8 @@ def main() -> int:
                         forms.append(t)
                 for g in (card.get("how") or {}).get("figures") or []:
                     if isinstance(g, dict):
-                        figs.append({"c": to_plain(g.get("caption") or "")[:60],
-                                     "t": to_plain(g.get("text") or "")[:160]})
+                        figs.append({"c": plain_trunc(g.get("caption") or "", 60),
+                                     "t": plain_trunc(g.get("text") or "", 160)})
             if forms:
                 rec["f"] = clean_formulas(forms)[:6]
             if figs:
@@ -581,21 +592,32 @@ def main() -> int:
             su = []
             for s in suc_of.get(i, []):
                 su.append([s, nodes[s][1]])
+            # 页面只展示前 12 个；被截断时**必须把真实总数也带出去** ——
+            # 不然页面拿 arr.length 当总数，等于告诉学生「只有 12 个后继」
+            # （人教 276 个节点的 suc、上海 53 个被这样静默截断过）。
             if pr:
                 rec["pre"] = pr[:12]
+                if len(pr) > 12:
+                    rec["preN"] = len(pr)
             if su:
                 rec["suc"] = su[:12]
+                if len(su) > 12:
+                    rec["sucN"] = len(su)
 
             # 练习（教材例题原文）
             if card and card.get("practice"):
                 # **题干里也有 LaTeX**（「$\frac{2+x}{2}\geqslant...$」）——
                 # 页面上不能出现源码。
-                rec["pr"] = [to_plain(x.get("text") or "")[:180] for x in card["practice"][:6]]
+                # 上游学习卡把题干截断在 300 字，可能正好切在 LaTeX 命令中间
+                # （实测末尾剩下「\un」）—— 转完清掉末尾半截命令，不留残骸。
+                rec["pr"] = [plain_trunc(x.get("text") or "", 180)
+                             for x in card["practice"][:6]]
 
-            # 视频
-            v = videos.get(nid) or videos.get(norm(name))
-            if v:
-                rec["v"] = v
+            # 视频：**运行时合并**，不在这里挂 ——
+            # learn.html 按 '版本:概念id' / '版本:概念名' / 裸 id / 裸名 依次查
+            # data/learn-videos.json（见 learn.html 的「视频」段）。
+            # 这里原来的 `videos.get(nid)` 是旧方案的遗留：索引里 43 个键全是
+            # 带版本前缀的，这条查找从来没命中过（死代码），已删除。
 
             out.append(rec)
 
