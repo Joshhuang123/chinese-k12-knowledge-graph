@@ -662,6 +662,20 @@ python3 src/kg_query.py selftest                                # 自检（含 M
 | `kg_prereq_closure` | `concept` · `version` · `depth?` | 先修闭包 `{prereqs:[{id,name,depth}]}`，`depth=1` 是直接前置 |
 | `kg_questions` | `concept` · `version` · `include_prereqs?` · `limit?` | 题目（题干/选项/答案/解析/来源） |
 
+### Agent 评测集（golden 24 题，带出处）
+
+`eval/agent-qa.jsonl` —— 24 道题，10 类题型：定义 3 · 公式 2 · 直接前置 3 ·
+先修闭包规模 2 · 教材位置 3 · 练一练答案 3 · 统计 2 · 版本边界 1 · 空前置 1 · **拒答 4**。
+
+- 每条的**标准答案由 `src/build_agent_eval.py` 从数据层独立算出**（不调 `kg_query`，避免自己考自己），
+  并带 `provenance`（哪个版本、哪个概念 id、哪个字段）
+- **拒答题**考的是「没有就说没有」：不存在的概念、不在小学科学里的概念、不在上海 55 册里的 id
+- 基线评测器：`python3 src/eval_agent.py`（用 `kg_query` 的工具作答并逐条比对；零模型调用、可进 CI）
+
+换任何 Agent 来答都用同一份题：给它 `kg_query.py mcp` 这 4 个工具，把 `question` 逐条丢过去，
+用 `expected` 判分即可。跑 `python3 src/build_agent_eval.py` 可从当前数据重建 golden 文件
+（数据变了会自动变，但每次改动必须过 `eval_agent.py`）。
+
 ### 数据来源与许可
 
 教材 PDF 来自 [ChinaTextbook](https://github.com/TapXWorld/ChinaTextbook)（开源镜像），

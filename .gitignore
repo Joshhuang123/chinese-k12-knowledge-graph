@@ -29,24 +29,22 @@ data/gov/
 # 需要时跑 `python3 src/verify_order.py --fetch` 重新拉。
 data/pdf-cache/
 
-# ── 从教材 PDF 渲染的页图（**已决定入库**，2026-10-27）──
-# 渲染脚本：src/render_page_images.py
-#   data/pages/<册次>/<页>.webp   1,128 页 / 82.1 MB
-#   data/page-images-rjb.json/.js  索引
-#
-# ⚠️ 页图是**教材页面的复制**，每页都印着「版权所有…未经许可不得采用任何方式
-# 擅自复制或使用本产品任何部分」。
-# **沪教版那边走的是平台官方外链**（仓库里不存教材内容）；
-# 人教版这边**本地 PDF 与平台副本页码对不上**（平台只有 2024 新版小学、
-# 初中差印次），所以只能从本地 PDF 渲染 —— 渲染完就与我们的数据源**天然对齐**。
-# 入库是用户 2026-10-27 的明确决定：**接受再分发，仓库 +82 MB**。
-# 换成 JPEG 体积翻倍（WebP 1055px 宽 44 KB vs JPEG 91 KB），所以用 WebP。
+# ── 静态资源移出 main（2026-12-26 仓库瘦身）──
+# 站点跑起来要它们，但它们不再是 main 的 git 内容：
+#   data/pages/   人教教材原页图（1,197 张 webp / 86.5 MB）—— 作者渲染，渲染脚本 src/render_page_images.py
+#   video/        讲解视频成片 + 封面帧（86 个文件；main 原版 142 MB，gh-pages 线上压缩版 8.4 MB）—— 由 src/lesson_video/ 生成
+# 线上（GitHub Pages）从 gh-pages 分支发；本地/CI 用下面这条从线上原路径拉回：
+#     python3 src/fetch_assets.py --all
+# 入库的是索引（data/page-images-rjb.json/.js、data/learn-videos.json）与生成脚本。
+/video/
+/data/pages/
+viz/录屏.mp4
 
 # ── 讲解视频的中间产物 ──
 # src/lesson_video/work/<id>/ 里是 TTS 音频（mp3）和每句一帧的截图（png）。
 # **这些是可复现的中间产物**，不进仓库（一条视频几十 MB）。
 # 进仓库的是：data/lesson-scripts/（手写的讲解稿）、data/lesson-drafts/（素材包）、
-# video/（成片 mp4 + 封面帧 jpg）。
+# data/learn-videos.json（成片索引）；成片 mp4/jpg 在 gh-pages / fetch_assets.py。
 src/lesson_video/work/
 
 # ── 盲测批次（派生产物）──
@@ -59,11 +57,11 @@ viz/rec/
 
 # ── 特意入库的（不要忽略）──
 #   index.html            GitHub Pages 站点首页（与下面内容相同）
-#   viz/知识图谱3D.html   成品页，1.9 MB 单文件
-#   viz/录屏.mp4          6 秒演示
+#   viz/知识图谱3D.html   成品页，单文件
 #   viz/知识图谱3D.png    截图
 # 这几件是仓库的「门面」：clone 下来双击就能玩，不用先装 Python。
 # 数据仍需 ./fetch.sh 拉取 —— 那是许可问题，不是可用性问题。
+# （viz/录屏.mp4 6 MB「6 秒演示」已随 2026-12-26 瘦身移出 main，见上面静态资源块）
 
 .DS_Store
 __pycache__/

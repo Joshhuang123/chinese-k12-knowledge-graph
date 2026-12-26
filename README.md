@@ -73,6 +73,8 @@ cat data/DATASETS.json      # 机器可读（含每个数据集的字段表和�
 **想让 agent 直接查**：`python3 src/kg_query.py search "二次函数" --version sh`，或
 `python3 src/kg_query.py mcp` 当 stdio MCP Server 挂上（零依赖只读 CLI + MCP，工具：
 `kg_search` / `kg_card` / `kg_prereq_closure` / `kg_questions`，详见 agent-data.md）。
+带真值与出处的 golden 24 题评测集在 `eval/agent-qa.jsonl`（含 4 道拒答题），
+跑 `python3 src/eval_agent.py` 验收（当前 24/24）。
 
 ---
 
@@ -425,7 +427,7 @@ https://joshhuang123.github.io/chinese-k12-knowledge-graph/learn.html
 | 板块 | 内容 | 从哪来 |
 |---|---|---|
 | **讲解视频** | 外部视频（B站/YouTube/直链），按知识点挂载 | `data/learn-videos.json`（**运行时读，改完不用重建**） |
-| **教材原页** | 该概念在教材上的**那一页原图** | 沪教版：国家中小学智慧教育平台的页图直链（上海站默认 55 册）<br>人教版：**从本地教材 PDF 渲染**的页图（31 册 / 1,128 页，入库） |
+| **教材原页** | 该概念在教材上的**那一页原图** | 沪教版：国家中小学智慧教育平台的页图直链（上海站默认 55 册）<br>人教版：**从本地教材 PDF 渲染**的页图（31 册 / 1,128 页；已移出 main，`python3 src/fetch_assets.py --pages` 拉回） |
 | **教材原话** | 教材自己写的定义句 / 提及句，带页码 | `data/concept-text-sh.jsonl`（沪教）/ `concept-text.jsonl`（人教） |
 | **公式 / 图** | 教材原书上的公式和图（**转成纯文本**，不引 KaTeX） | 概念视觉层 |
 | **练一练** | 可自动判分的选择题，答完给解析；**答错时给一个入口去「前置诊断」** | `data/learn-questions.jsonl` |
@@ -677,7 +679,7 @@ mux-shots.sh ffmpeg 合成 → video/<版本>_<id>.mp4（+ .jpg 封面帧）
 | 版本 | 来源 | 为什么 |
 |---|---|---|
 | 沪教版 / 沪科版（55 册） | 国家中小学智慧教育平台的**官方扫描页图直链** | 平台有完整的沪教扫描本，**外链**，仓库里不存教材内容 |
-| 人教版（31 册 / 1,128 页） | **从本地教材 PDF 渲染**的 WebP，**入库** | 平台只有 2024 审定新版（小学）和不同印次（初中），**页码对不上**；本地 PDF 才是我们数据的来源，渲染出来的图**页码天然对齐** |
+| 人教版（31 册 / 1,128 页） | **从本地教材 PDF 渲染**的 WebP（**已移出 main**：在 gh-pages，本地/CI 用 `python3 src/fetch_assets.py --pages` 拉回） | 平台只有 2024 审定新版（小学）和不同印次（初中），**页码对不上**；本地 PDF 才是我们数据的来源，渲染出来的图**页码天然对齐** |
 
 平台侧的实测结论（`src/verify_page_alignment.py`）：
 平台上小学数学只有 **2024 新版**（目录是「认识立体图形」），我们数据是 **2022 旧版**；
@@ -686,6 +688,8 @@ mux-shots.sh ffmpeg 合成 → video/<版本>_<id>.mp4（+ .jpg 封面帧）
 
 页图用 **WebP**（1055px 宽 44 KB，JPEG 要 91 KB），
 1,128 页共 **82.1 MB**。渲染脚本：`src/render_page_images.py`。
+> 2026-12-26「仓库瘦身」后，`data/pages/` 与 `video/` 已移出 main 的 git —— 线上在 `gh-pages`，
+> clone 后用 `python3 src/fetch_assets.py --all` 从线上原路径拉回（约 95 MB，已存在则跳过）。
 
 ---
 
@@ -788,7 +792,7 @@ CC BY-NC-SA 4.0 发布。
 | | 从哪来 | 原件入库？ |
 |---|---|---|
 | 人教版教材 PDF | 社区整理仓库 [`TapXWorld/ChinaTextbook`](https://github.com/TapXWorld/ChinaTextbook)（论文作者用的同一个） | ❌ `data/pdf-cache/` |
-| **人教版教材页图** | **从上面那份 PDF 渲染**（WebP / 31 册 / 1,128 页 / 82.1 MB） | ✅ **`data/pages/`**（2026-10-27 决定） |
+| **人教版教材页图** | **从上面那份 PDF 渲染**（WebP / 31 册 / 1,128 页 / 82.1 MB） | ⚠️ 2026-12-26 起**移出 main**：在 `gh-pages`，本地用 `python3 src/fetch_assets.py --pages` 拉回 |
 | 上海教材页图 | 国家中小学智慧教育平台（教育部） | ❌ `data/pdf-cache/`（站点走**平台外链**） |
 | 上海官方教学用书目录 | 上海市教委 沪教委基〔2024〕24号 附件2 | ❌ `data/gov/` |
 
@@ -800,7 +804,8 @@ CC BY-NC-SA 4.0 发布。
 
 - 平台上的扫描本**页码对不上**（只有 2024 新版小学 + 不同印次初中），只有本地 PDF 能对齐；
 - 页图是**我们自己渲染出来的**，不是从平台或第三方抄来的；
-- **这是项目所有者 2026-10-27 的明确决定：接受再分发，仓库 +82 MB**。
+- **这是项目所有者 2026-10-27 的明确决定：接受再分发**（当时让仓库 +82 MB；
+  2026-12-26 起为了瘦身移到 `gh-pages`，不再是 main 的 git 内容）。
   换 JPEG 体积翻倍，所以用 WebP。
 
 沪教版那边**仍然是平台官方外链**，仓库里不存任何教材内容 ——
@@ -841,6 +846,9 @@ K12-KGraph 的教材 PDF 由论文作者从 [`TapXWorld/ChinaTextbook`](https://
 ## 怎么跑
 
 需要 Python 3，零第三方依赖。
+
+> **clone 之后先拉静态资源**（2026-12-26 仓库瘦身：`video/` 与 `data/pages/` 已移出 main，
+> 不再是 git 内容）：`python3 src/fetch_assets.py --all`（约 95 MB：页图 86.5 MB + 线上压缩视频 8.4 MB，已存在则跳过）。
 
 **一条命令**（fetch → 归一化 → 校验 → 重建 → 学习卡 → 数据清单 → 质量页 → 上线体检，
 每步的输入是上一步的产物；上游 3 个环在册，校验步会放行它们、拦住其它硬错误）：
@@ -933,14 +941,14 @@ OCR 只能救回汉字，**公式和图形会全丢**。视觉层换成让多模
 | `data/learn-questions.jsonl` | 可自动判分的练习题（教材原话 / 图谱定义 / 教材摘要反推） | 468 道 |
 | `data/page-images.json` | 教材原页图直链基址 | 67 本沪教教材 |
 | `data/page-images-rjb.json` / `.js` | 人教版教材原页图索引（本地 PDF 渲染） | 31 册 / 1,128 页 |
-| `data/pages/<册次>/<页>.webp` | **人教版教材页图本体**（**入库**） | 1,128 页 / 82.1 MB |
+| `data/pages/<册次>/<页>.webp` | **人教版教材页图本体**（**已移出 main**，`fetch_assets.py --pages` 拉回） | 1,128 页 / 82.1 MB |
 | `data/page-offsets.json` / `.js` | 人教版每册的**印刷页码偏移**（扫描页 + offset = 书上印的页码） | 31 册 |
 | `data/page-offsets-sh.json` / `.js` | 沪教版每册的**印刷页码偏移** | 44 / 67 册 |
 | `data/learn-videos.json` / `.js` | 讲解视频索引（**按版本分键**：`<版本>:<概念id>`） | 运行时读 |
 | `data/learn-explains.js` | **讲解稿的文字版**（跟视频同源，不看视频也能读） | 运行时读 |
 | `data/lesson-scripts/<版本>_<id>.json` | **讲解稿**（唯一的手写输入） | 40 份 |
 | `data/lesson-drafts/<版本>_<id>.json` | 写稿用的**素材包**（教材原话 / 公式 / 页码 / 前置） | 40 份 |
-| `video/<版本>_<id>.mp4` | **讲解视频成片** + `.jpg` 封面帧 | 横版 1920×1080 |
+| `video/<版本>_<id>.mp4` | **讲解视频成片** + `.jpg` 封面帧（**已移出 main**，`fetch_assets.py --video` 拉回；线上在 gh-pages） | 横版 1920×1080 |
 
 原始候选匹配规则见 [ISSUE-40](known-issues.md)。当前上海站增加了书目过滤、目录近似复核和同名概念校验，详见第九节。
 
