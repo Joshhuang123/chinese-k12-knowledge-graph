@@ -1,0 +1,309 @@
+{
+ "generated_at": "2026-12-26T10:32:20Z",
+ "server": "src/kg_query.py mcp（stdio JSON-RPC 2024-11-05）",
+ "summary": {
+  "total": 34,
+  "passed": 34,
+  "accuracy": 1.0,
+  "by_tool": {
+   "protocol": {
+    "n": 3,
+    "ok": 3
+   },
+   "kg_search": {
+    "n": 7,
+    "ok": 7
+   },
+   "kg_card": {
+    "n": 8,
+    "ok": 8
+   },
+   "kg_prereq_closure": {
+    "n": 7,
+    "ok": 7
+   },
+   "kg_questions": {
+    "n": 8,
+    "ok": 8
+   },
+   "dispatch": {
+    "n": 1,
+    "ok": 1
+   }
+  }
+ },
+ "cases": [
+  {
+   "id": "P01",
+   "tool": "protocol",
+   "name": "initialize 握手",
+   "ok": true,
+   "detail": "serverInfo={'name': 'k12-knowledge-graph', 'version': '0.1.0'}",
+   "ms": 0.0
+  },
+  {
+   "id": "P02",
+   "tool": "protocol",
+   "name": "tools/list 恰好 4 个工具",
+   "ok": true,
+   "detail": "got=['kg_card', 'kg_prereq_closure', 'kg_questions', 'kg_search']",
+   "ms": 0.0
+  },
+  {
+   "id": "P03",
+   "tool": "protocol",
+   "name": "每个工具的 schema 都声明了必填参数",
+   "ok": true,
+   "detail": "bad=[]",
+   "ms": 0.0
+  },
+  {
+   "id": "S01",
+   "tool": "kg_search",
+   "name": "按名字搜到「二次函数」(sh)，字段齐全",
+   "ok": true,
+   "detail": "n=2 hit={'id': 'math_9a_rjb_cpt16', 'name': '二次函数', 'grade': 9, 'book': '沪教版·九上'}",
+   "ms": 31.8
+  },
+  {
+   "id": "S02",
+   "tool": "kg_search",
+   "name": "搜「浮力」(rjb) 命中 physics_8b_rjb_cpt51",
+   "ok": true,
+   "detail": "ids=['physics_8b_rjb_cpt51', 'physics_8b_rjb_cpt53', 'physics_8b_rjb_cpt54', 'physics_8b_rjb_cpt55']",
+   "ms": 51.8
+  },
+  {
+   "id": "S03",
+   "tool": "kg_search",
+   "name": "搜「月相」(kx) 命中 kx:s6-2b:月亮（册次带书名）",
+   "ok": true,
+   "detail": "[{'id': 'kx:s6-2b:月亮', 'name': '月相', 'grade': 2, 'book': '二下·太阳 月亮 四季 › 月亮'}]",
+   "ms": 0.5
+  },
+  {
+   "id": "S04",
+   "tool": "kg_search",
+   "name": "搜不存在的词 → 空列表且非错误（不许编）",
+   "ok": true,
+   "detail": "got=[] err=False",
+   "ms": 0.5
+  },
+  {
+   "id": "S05",
+   "tool": "kg_search",
+   "name": "limit=2 生效（搜「函数」sh）",
+   "ok": true,
+   "detail": "len=2",
+   "ms": 0.4
+  },
+  {
+   "id": "S06",
+   "tool": "kg_search",
+   "name": "不传 version 时默认 sh",
+   "ok": true,
+   "detail": "ids=['math_9a_rjb_cpt16', 'math_9a_rjb_cpt28']",
+   "ms": 0.3
+  },
+  {
+   "id": "S07",
+   "tool": "kg_search",
+   "name": "非法版本 → isError 兜底（不崩溃）",
+   "ok": true,
+   "detail": "isError=True text=错误：未知版本：bad（可选：sh, rjb, kx）",
+   "ms": 0.1
+  },
+  {
+   "id": "C01",
+   "tool": "kg_card",
+   "name": "sh 二次函数：定义/公式/前置/教材位置（27.1 第 2 页）",
+   "ok": true,
+   "detail": "name=二次函数 loc=沪教版/九上 sec={'chapter': '第27章 二次函数', 'section': '27.1 二次函数的概念', 'page': 2}",
+   "ms": 0.1
+  },
+  {
+   "id": "C02",
+   "tool": "kg_card",
+   "name": "按名字取「浮力」(rjb)：id 解析对、人教版八下",
+   "ok": true,
+   "detail": "id=physics_8b_rjb_cpt51 loc=人教版/八下",
+   "ms": 0.1
+  },
+  {
+   "id": "C03",
+   "tool": "kg_card",
+   "name": "kx 用感官观察：定义/附带题目",
+   "ok": true,
+   "detail": "name=用感官观察 q=1",
+   "ms": 0.1
+  },
+  {
+   "id": "C04",
+   "tool": "kg_card",
+   "name": "不存在的概念 → isError「找不到概念」（拒答不编造）",
+   "ok": true,
+   "detail": "isError=True text=错误：'找不到概念：量子纠缠奶茶（版本 sh）'",
+   "ms": 0.1
+  },
+  {
+   "id": "C05",
+   "tool": "kg_card",
+   "name": "返回结构 15 个字段齐全",
+   "ok": true,
+   "detail": "keys=['book', 'definition', 'figures', 'formulas', 'grade', 'id', 'location', 'name', 'prereq_total', 'prereqs', 'questions', 'quotes', 'successor_total', 'successors', 'version']",
+   "ms": 0.1
+  },
+  {
+   "id": "C06",
+   "tool": "kg_card",
+   "name": "sh chemistry_xzxbx3_rjb_cpt329（ATP）→ 沪科版选必一",
+   "ok": true,
+   "detail": "loc=沪科版/选必一",
+   "ms": 0.1
+  },
+  {
+   "id": "C07",
+   "tool": "kg_card",
+   "name": "同一个 id 在 rjb → 选必三（版本边界）",
+   "ok": true,
+   "detail": "loc=人教版/选必三",
+   "ms": 0.1
+  },
+  {
+   "id": "C08",
+   "tool": "kg_card",
+   "name": "缺 concept 参数 → isError 兜底",
+   "ok": true,
+   "detail": "isError=True text=错误：'concept'",
+   "ms": 0.0
+  },
+  {
+   "id": "R01",
+   "tool": "kg_prereq_closure",
+   "name": "sh 二次函数 depth=1 → 只有「函数」depth=1",
+   "ok": true,
+   "detail": "{'target': {'id': 'math_9a_rjb_cpt16', 'name': '二次函数'}, 'count': 1, 'prereqs': [{'id': 'math_8b_rjb_cpt43', 'name': '函数', 'depth': 1}]}",
+   "ms": 0.0
+  },
+  {
+   "id": "R02",
+   "tool": "kg_prereq_closure",
+   "name": "rjb 一元二次方程：闭包 5 个前置（名字/深度/无重复）",
+   "ok": true,
+   "detail": "count=5 names=['一元一次方程', '一次函数', '乘方', '建立数学模型', '整式方程']",
+   "ms": 0.1
+  },
+  {
+   "id": "R03",
+   "tool": "kg_prereq_closure",
+   "name": "rjb 一元二次方程 depth=1 → 5 个直接前置、深度全为 1",
+   "ok": true,
+   "detail": "count=5 depths=[1]",
+   "ms": 0.0
+  },
+  {
+   "id": "R04",
+   "tool": "kg_prereq_closure",
+   "name": "kx 月相 → 2 个前置",
+   "ok": true,
+   "detail": "count=2 names={'太阳位置的变化', '太阳和月球'}",
+   "ms": 0.1
+  },
+  {
+   "id": "R05",
+   "tool": "kg_prereq_closure",
+   "name": "kx 用感官观察 → count 0 / prereqs []（不编前置）",
+   "ok": true,
+   "detail": "count=0 prereqs=[]",
+   "ms": 0.0
+  },
+  {
+   "id": "R06",
+   "tool": "kg_prereq_closure",
+   "name": "不存在的概念 → isError",
+   "ok": true,
+   "detail": "isError=True",
+   "ms": 0.1
+  },
+  {
+   "id": "R07",
+   "tool": "kg_prereq_closure",
+   "name": "结构字段：target{id,name} / count / prereqs",
+   "ok": true,
+   "detail": "keys=['count', 'prereqs', 'target'] target={'id': 'math_9a_rjb_cpt16', 'name': '二次函数'}",
+   "ms": 0.0
+  },
+  {
+   "id": "Q01",
+   "tool": "kg_questions",
+   "name": "sh 生态因素：题目 sh_a_0 存在，答案字母与选项对得上",
+   "ok": true,
+   "detail": "n=1 q=sh_a_0 ans=C",
+   "ms": 0.0
+  },
+  {
+   "id": "Q02",
+   "tool": "kg_questions",
+   "name": "kx 月相：kx_c_18，答案 D = 「月相」",
+   "ok": true,
+   "detail": "[('kx_c_18', 'D')]",
+   "ms": 0.0
+  },
+  {
+   "id": "Q03",
+   "tool": "kg_questions",
+   "name": "sh 二次函数 本身无题 → []（include_prereqs 默认 false）",
+   "ok": true,
+   "detail": "got=[]",
+   "ms": 0.0
+  },
+  {
+   "id": "Q04",
+   "tool": "kg_questions",
+   "name": "sh 一元二次方程 include_prereqs=true → 拿到前置的 2 道题",
+   "ok": true,
+   "detail": "ids=['sh_a_74', 'sh_a_82'] nodes={'math_8a_rjb_cpt76', 'math_7a_rjb_cpt23'}",
+   "ms": 0.1
+  },
+  {
+   "id": "Q05",
+   "tool": "kg_questions",
+   "name": "limit=1 生效（include_prereqs=true）",
+   "ok": true,
+   "detail": "len=1",
+   "ms": 0.0
+  },
+  {
+   "id": "Q06",
+   "tool": "kg_questions",
+   "name": "没题的概念 → [] 非错误（不硬出题）",
+   "ok": true,
+   "detail": "got=[]",
+   "ms": 0.0
+  },
+  {
+   "id": "Q07",
+   "tool": "kg_questions",
+   "name": "不存在的概念 → isError",
+   "ok": true,
+   "detail": "isError=True",
+   "ms": 0.1
+  },
+  {
+   "id": "Q08",
+   "tool": "kg_questions",
+   "name": "题目结构字段齐全（含 options 4 项/answer/explanation/from）",
+   "ok": true,
+   "detail": "missing=[]",
+   "ms": 0.0
+  },
+  {
+   "id": "E01",
+   "tool": "dispatch",
+   "name": "未知工具名 → isError（不崩溃）",
+   "ok": true,
+   "detail": "isError=True text=错误：未知工具：kg_unknown_tool",
+   "ms": 0.0
+  }
+ ]
+}

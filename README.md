@@ -74,7 +74,8 @@ cat data/DATASETS.json      # 机器可读（含每个数据集的字段表和�
 `python3 src/kg_query.py mcp` 当 stdio MCP Server 挂上（零依赖只读 CLI + MCP，工具：
 `kg_search` / `kg_card` / `kg_prereq_closure` / `kg_questions`，详见 agent-data.md）。
 带真值与出处的 golden 24 题评测集在 `eval/agent-qa.jsonl`（含 4 道拒答题），
-跑 `python3 src/eval_agent.py` 验收（当前 24/24）。
+跑 `python3 src/eval_agent.py` 验收（当前 24/24）；4 个 MCP 工具的协议/契约评测见
+`src/eval_mcp.py`（34 条用例，基线 34/34 落在 `eval/mcp-baseline.json`）。
 
 ---
 
