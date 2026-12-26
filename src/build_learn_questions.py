@@ -260,8 +260,37 @@ def build(tag):
 
     pool_def = sorted(defs.items())
     pool_men = sorted(mentions.items())
-    if len(pool_def) < 8:
-        return [], 0, 0, 0
+
+    # ── 题型 C：学习内容摘要配对（小学科学）──────────────────
+    # kx 没有「教材原话层」（rd 为空 → 上面两个池子都是 0）。
+    # 小学科学的教材页 OCR 第一句摘要在 `d` 里
+    # （「观察蚂蚁，认识触角、眼、足等外形特征」）——
+    # 用它出「描述 → 概念」的配对题，这是 kx 目前唯一的题源。
+    desc_pool = []
+    if tag == "kx":
+        for n in nodes:
+            dd = (n.get("d") or "").strip()
+            if not (8 <= len(dd) <= 120):
+                continue
+            if re.search(r"\\[A-Za-z]+|\\\\", dd):
+                continue
+            nm = n["n"]
+            masked = mask_name(dd, nm)
+            # mask_name 对单字概念名不挖（阈值 len≥2）—— 这里手工挖掉一次
+            if masked == dd and len(nm) < 2 and dd.count(nm) == 1:
+                masked = dd.replace(nm, MASK)
+            if masked.count(MASK) > 1:
+                continue
+            if masked == dd and nm in dd:
+                continue
+            # 摘要里提到了别的概念名 → 会误导，跳过
+            if any(x["n"] != nm and len(x["n"]) >= 2 and x["n"] in dd for x in nodes):
+                continue
+            desc_pool.append((n["id"], dd, masked))
+    desc_pool.sort()
+
+    if len(pool_def) < 8 and not desc_pool:
+        return [], 0, 0, 0, 0
 
     rng = random.Random(20261027)
     out = []
@@ -369,14 +398,63 @@ def build(tag):
         })
         stats["B 概念配对"] += 1
 
-    return out, len(pool_def), len(pool_men), len(pool_def) + len(pool_men)
+    # ── 题型 C：学习内容摘要配对（小学科学）──
+    for uid, dd, masked in desc_pool:
+        n = by_id[uid]
+        nm = n["n"]
+        # 干扰项：同年级优先，其次全站；不能是题干里出现过的词（会误选）
+        same, others = [], []
+        for x in nodes:
+            if x["id"] == uid or len(x["n"]) < 2:
+                continue
+            other_nm = x["n"]
+            if other_nm in dd or other_nm == nm or nm in other_nm:
+                continue
+            (same if x.get("g") == n.get("g") else others).append(other_nm)
+        rng.shuffle(same)
+        rng.shuffle(others)
+        picked = []
+        for c in same + others:
+            if c in picked:
+                continue
+            picked.append(c)
+            if len(picked) >= 3:
+                break
+        if len(picked) < 3:
+            stats["C 干扰项不够"] += 1
+            continue
+        opts = [nm] + picked
+        if len(set(opts)) != 4:
+            stats["C 选项重复"] += 1
+            continue
+        order = list(range(4))
+        rng.shuffle(order)
+        letters = "ABCD"
+        hint = f"（{MASK} 处隐去了概念名）" if masked != dd else ""
+        out.append({
+            "id": f"{tag}_c_{len(out)}",
+            "type": "choice",
+            "edition": tag, "nodeId": uid,
+            "concept": nm,
+            "grade": n.get("g"),
+            "book": n.get("b", ""),
+            "stem": f"教材里这样描述一项学习内容：「{masked}」——它说的是哪个概念？{hint}",
+            "options": [opts[i] for i in order],
+            "answer": letters[order.index(0)],
+            "explanation": f"教材原话：「{dd}」",
+            "from": "教材摘要",
+        })
+        stats["C 概念配对"] += 1
+
+    return out, len(pool_def), len(pool_men), len(pool_def) + len(pool_men), len(desc_pool)
 
 
 def main() -> int:
     allq = []
     for tag, label in VERSIONS:
-        qs, nd, nm_, _ = build(tag)
-        print(f"[{tag}] {label}：可用定义句 {nd} · 提及句 {nm_} → {len(qs)} 道题")
+        qs, nd, nm_, _, ndesc = build(tag)
+        extra = f" · 摘要 {ndesc}" if ndesc else ""
+        print(f"[{tag}] {label}：可用定义句 {nd} · 提及句 {nm_}{extra} → {len(qs)} 道题")
         allq += qs
 
     OUT.write_text("".join(json.dumps(q, ensure_ascii=False) + "\n" for q in allq), encoding="utf-8")

@@ -104,12 +104,13 @@ jobs:
       - name: 全站页面文本体检（LaTeX 残留 / 裸 Markdown / 死链）
         run: python3 src/check_page_text.py
 
-      - name: 浏览器端到端测试（上海站 · 上海选书 · 学习页 · 数据一览）
+      - name: 浏览器端到端测试（上海站 · 上海选书 · 学习页 · 数据一览 · 前置诊断）
         run: |
           node src/test_shanghai_books.mjs
           node src/test_shanghai_site.mjs
           node src/test_learn_site.mjs
           node src/test_data_browser.mjs
+          node src/test_diagnose.mjs
 
       - name: 留档（校验报告 + 环剪枝账本）
         uses: actions/upload-artifact@v4
